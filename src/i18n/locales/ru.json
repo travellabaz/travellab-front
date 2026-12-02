@@ -1359,5 +1359,11 @@
     "connecting": "С пересадкой",
     "from": "от {{price}} AZN",
     "searchAll": "Искать все авиабилеты"
+  },
+  "contact": {
+    "waGreeting": "Здравствуйте, пишу через сайт.",
+    "waButton": "Написать в WhatsApp",
+    "waHero": "Написать в WhatsApp",
+    "call": "Позвонить: +994 51 343 36 65"
   }
 }

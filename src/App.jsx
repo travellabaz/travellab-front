@@ -1,5 +1,7 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
+import { WhatsAppTargetProvider } from './context/WhatsAppTargetContext';
 import Nav from './components/Nav';
 import MobileTabBar from './components/MobileTabBar';
 import GoogleOneTap from './components/GoogleOneTap';
@@ -153,7 +155,7 @@ export default function App() {
   ) : undefined;
 
   return (
-    <>
+    <WhatsAppTargetProvider>
       <Nav />
       <MobileTabBar />
       <div className="tpwl-main" style={showHero ? undefined : { display: 'none' }}>
@@ -174,6 +176,7 @@ export default function App() {
       <Footer />
       <AttributionFooter />
       <CookieBanner />
+      <FloatingWhatsApp />
 
       <AuthModal />
       <AddPhoneModal />
@@ -183,6 +186,6 @@ export default function App() {
       <CartDrawer />
       <WishlistDrawer />
       {!suppressOneTap && <GoogleOneTap />}
-    </>
+    </WhatsAppTargetProvider>
   );
 }

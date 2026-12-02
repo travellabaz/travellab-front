@@ -1351,5 +1351,11 @@
     "connecting": "Connecting",
     "from": "from {{price}} AZN",
     "searchAll": "Search all flights"
+  },
+  "contact": {
+    "waGreeting": "Hello, I am writing via the website.",
+    "waButton": "Message us on WhatsApp",
+    "waHero": "Message us on WhatsApp",
+    "call": "Call: +994 51 343 36 65"
   }
 }

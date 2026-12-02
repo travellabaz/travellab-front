@@ -260,7 +260,12 @@ function writeRedirects(inactiveTourIds, shopProducts, slugHistory, blogPosts, a
   });
 
   const allLines = [...inactiveLines, ...shopLines, ...blogLines, ...vizaLines, ...tourSubLines].join('\n');
-  fs.writeFileSync(redirectsPath, allLines ? `${allLines}\n${existing}` : existing);
+  // the host rules (http://travellab.az/* ...) stay first: a path 301 matched on the bare host
+  // would otherwise answer first and the host redirect would be a second hop
+  const hostRules = existing.split('\n').filter((line) => /^https?:\/\//.test(line));
+  const rest = existing.split('\n').filter((line) => !/^https?:\/\//.test(line)).join('\n');
+  const head = [...hostRules, ...(allLines ? [allLines] : [])].join('\n');
+  fs.writeFileSync(redirectsPath, head ? `${head}\n${rest}` : rest);
   console.log(`wrote ${inactiveLines.length} inactive-tour, ${shopLines.length} shop, ${blogLines.length} blog, ${vizaLines.length} viza and ${tourSubLines.length} tour-subcat slug redirects to dist/_redirects`);
 }
 

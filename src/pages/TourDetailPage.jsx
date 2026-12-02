@@ -5,6 +5,7 @@ import Link from '../components/LocalizedLink';
 import { useTours } from '../context/ToursContext';
 import { useModals } from '../context/ModalContext';
 import { useCart } from '../context/CartContext';
+import { usePageWhatsApp } from '../context/WhatsAppTargetContext';
 import { isMobile } from '../utils/managers';
 import { extractMinPrice, formatPrice } from '../utils/price';
 import { isTourExpired } from '../utils/tourDate';
@@ -78,6 +79,9 @@ export default function TourDetailPage() {
   // Telegram notification, so the manager can match the two (and a second
   // tap on the same button isn't announced twice, see TourRequestService).
   const requestCode = useMemo(() => generateRequestCode(), [id]);
+
+  // the floating WhatsApp button opens this tour's manager, like the "WhatsApp yaz" button
+  usePageWhatsApp(manager?.phone, tour ? t('common.tourInterestMessage', { title: tour.title }) : null);
 
   // What a tour package records about this tour (utils/tourPackage.js) —
   // computed before the early returns below since the package hook needs

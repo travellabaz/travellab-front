@@ -1,3 +1,8 @@
+# one 301 to the main host from every other host form (not http -> https -> www in two steps)
+http://travellab.az/*  https://www.travellab.az/:splat  301!
+https://travellab.az/*  https://www.travellab.az/:splat  301!
+http://www.travellab.az/*  https://www.travellab.az/:splat  301!
+
 # Netlify reads these top to bottom; a rule never shadows a prerendered page (no "!"), so these
 # only answer URLs the build did not write. prerender.mjs puts its 301s (old slugs, finished
 # tours) above these lines.

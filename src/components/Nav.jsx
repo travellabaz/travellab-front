@@ -10,6 +10,7 @@ import { useAuth } from '../context/AuthContext';
 import { useModals } from '../context/ModalContext';
 import { useCart } from '../context/CartContext';
 import { SUPPORTED_LANGUAGES } from '../i18n';
+import { SITE_PHONE } from '../utils/whatsappContact';
 import { getLocaleFromPathname, buildLocalizedPath } from '../utils/locale';
 import useScrollDirection from '../hooks/useScrollDirection';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
@@ -261,6 +262,12 @@ export default function Nav() {
       </ul>
       {mobileMenu}
       <div className="tl-nav-right">
+        <a className="tl-nav-phone" href={`tel:+${SITE_PHONE}`} aria-label={t('contact.call')}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+          </svg>
+          <span className="tl-nav-phone-text">+994 51 343 36 65</span>
+        </a>
         {/* On mobile (≤900px), a logged-out visitor with an empty cart
             has no reason to see an empty cart icon — hidden via
             .tl-nav-cart-hide-mobile-guest below, replaced by the login
