@@ -7,6 +7,7 @@ import { BLOG_CATEGORIES } from '../data/blog/categories';
 import { CATEGORY_SERVICE_LINKS } from '../data/blog/categoryServiceLinks';
 import { formatDateAz } from '../utils/date';
 import { slugify } from '../utils/slugify';
+import { FLIGHT_PRICES_AS_OF, getFlightRouteBySlug } from '../data/flightRoutes';
 import { getLocaleFromPathname } from '../utils/locale';
 import Breadcrumb from '../components/Breadcrumb';
 import FaqSection from '../components/FaqSection';
@@ -69,6 +70,40 @@ function renderParagraph(text) {
   }
   if (lastIndex < text.length) parts.push(text.slice(lastIndex));
   return parts;
+}
+
+// { type: "flightLinks", routes: ["baki-istanbul", ...] } — the flight search, the routes hub and
+// the routes' "from" prices, read from flightRoutes.js (the /ucuslar pages' data), so the post
+// never quotes an older price than those pages, with the month the prices are from
+function FlightLinksBlock({ routes, lang }) {
+  const { t } = useTranslation();
+  const asOf = new Intl.DateTimeFormat(lang === 'az' ? 'az-Latn-AZ' : lang, { month: 'long', year: 'numeric' }).format(
+    new Date(`${FLIGHT_PRICES_AS_OF}-15T12:00:00Z`)
+  );
+  const found = (routes || []).map(getFlightRouteBySlug).filter((route) => route && route.priceFromAzn);
+  return (
+    <>
+      <p>
+        {t('blog.flightLinks.lead')} <Link to="/search">{t('blog.flightLinks.search')}</Link>
+        {t('blog.flightLinks.or')} <Link to="/ucuslar">{t('blog.flightLinks.hub')}</Link>.
+      </p>
+      {found.length > 0 && (
+        <p>
+          {t('blog.flightLinks.routes')}{' '}
+          {found.map((route, i) => (
+            <span key={route.slug}>
+              <Link to={`/ucuslar/${route.slug}`}>
+                {t('flights.baku')} – {t(`flightCities.${route.cityKey}`, route.cityKey)}
+              </Link>{' '}
+              {t('blog.flightLinks.from', { price: route.priceFromAzn })}
+              {i < found.length - 1 ? ', ' : '. '}
+            </span>
+          ))}
+          <em>{t('blog.flightLinks.asOf', { date: asOf })}</em>
+        </p>
+      )}
+    </>
+  );
 }
 
 export default function BlogPostPage() {
@@ -201,6 +236,7 @@ export default function BlogPostPage() {
                   </figure>
                 );
               }
+              if (block.type === 'flightLinks') return <FlightLinksBlock key={i} routes={block.routes} lang={lang} />;
               return <p key={i}>{renderParagraph(block.text)}</p>;
             })}
           </div>

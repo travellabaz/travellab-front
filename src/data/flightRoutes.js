@@ -78,6 +78,10 @@ const ROUTES = [
   { cityKey: 'Tel-Əviv', iata: 'TLV', searchTerm: 'Tel Aviv', status: 'direct', distanceKm: 1649, durationMin: 195, weeklyFrequency: 18, priceFromAzn: 270, priceToAzn: 450, airlines: ['AZAL', 'Israir', 'Arkia'] },
 ];
 
+// the month priceFromAzn/priceToAzn above were checked: shown next to these prices wherever
+// they are quoted (the blog's flight blocks), so a reader knows how fresh they are
+export const FLIGHT_PRICES_AS_OF = '2026-11';
+
 export const FLIGHT_ROUTES = ROUTES.map((r) => ({ ...r, slug: `baki-${slugify(r.cityKey)}` }));
 
 export function getFlightRouteBySlug(slug) {

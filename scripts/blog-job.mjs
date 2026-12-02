@@ -314,7 +314,7 @@ function refreshPromptFor(lang, post, query) {
       : `Это старая статья блога Travellab. В Google она на 5–20 месте по запросу «${query}». ОБНОВИ её: усиль title (макс. ${LIMITS.maxTitle} символов, ${year} год), замени старые годы на ${year}, добавь 1 новый раздел h2 под этот запрос, напиши "faq" на 4–6 вопросов (если нет), metaDescription (макс. ${LIMITS.maxDescription}, в конце «Бесплатная консультация в WhatsApp»). Ссылки сохрани, факты не выдумывай.`;
   return `${intro}
 
-${JSON.stringify({ title: content.title, metaDescription: content.metaDescription, excerpt: content.excerpt, body: content.body.filter((b) => b.type !== 'img'), faq: post.faq || [] })}
+${JSON.stringify({ title: content.title, metaDescription: content.metaDescription, excerpt: content.excerpt, body: content.body.filter((b) => b.type === 'p' || b.type === 'h2'), faq: post.faq || [] })}
 
 ${lang === 'az' ? 'Cavab YALNIZ JSON' : 'Ответ ТОЛЬКО JSON'}: {"title":"","metaDescription":"","excerpt":"","slug":"","imageQuery":"","imageAlt":"","body":[{"type":"p","text":""},{"type":"h2","text":""}],"faq":[{"q":"","a":""}]}`;
 }
@@ -542,6 +542,8 @@ async function refreshPost(posts, drafts) {
     const photos = old.body.filter((b) => b.type === 'img');
     const body = [...draft.body];
     photos.forEach((photo, i) => body.splice(Math.floor(((i + 1) * body.length) / (photos.length + 1)), 0, photo));
+    // a flight block (search, routes and their current prices) stays at the top of the post
+    body.unshift(...old.body.filter((b) => b.type === 'flightLinks'));
     result[lang] = {
       ...old,
       title: draft.title.trim(),

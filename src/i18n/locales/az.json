@@ -888,7 +888,16 @@
     "tourCtaText": "Aviabilet, otel və transfer daxil hazır tur paketlərinə baxın →",
     "notAvailableInLanguage": "Bu yazı hazırda yalnız Azərbaycan dilində mövcuddur.",
     "faqTag": "Suallar",
-    "faqTitle": "Tez-tez verilən suallar"
+    "faqTitle": "Tez-tez verilən suallar",
+    "flightLinks": {
+      "lead": "Bilet axtarırsınız?",
+      "search": "Bakıdan ucuz aviabilet axtarın",
+      "or": " və ya",
+      "hub": "Bakıdan bütün istiqamətlərə baxın",
+      "routes": "Populyar istiqamətlər və birtərəfli qiymətlər:",
+      "from": "— {{price}} AZN-dan",
+      "asOf": "Qiymətlər {{date}} üçündür, aktual qiymətlər axtarışdadır."
+    }
   },
   "korporativ": {
     "heroTag": "KORPORATİV SƏYAHƏT",

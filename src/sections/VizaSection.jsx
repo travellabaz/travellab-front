@@ -9,7 +9,8 @@ import { pushDataLayer } from '../utils/analytics';
 // initialCountry: pre-selects the dropdown when arriving from a
 // per-country page (VizaCountryPage.jsx) — the visa request itself still
 // works exactly the same either way, this just saves a click.
-export default function VizaSection({ initialCountry = '' }) {
+// heading: the page's H1 on a country page ("Almaniya vizası"); the home page keeps its H2
+export default function VizaSection({ initialCountry = '', heading = null }) {
   const { t } = useTranslation();
   const [form, setForm] = useState({ country: initialCountry, name: '', surname: '', phone: '', date: '', note: '' });
   const [pax, setPax] = useState(1);
@@ -94,7 +95,7 @@ export default function VizaSection({ initialCountry = '' }) {
         <div className="tl-section-header">
           <div>
             <div className="tl-tag">{t('viza.tag')}</div>
-            <h2 className="tl-title">{t('viza.title')}</h2>
+            {heading ? <h1 className="tl-title">{heading}</h1> : <h2 className="tl-title">{t('viza.title')}</h2>}
           </div>
         </div>
         <p style={{ color: 'var(--tl-gray-600)', fontSize: 14, maxWidth: 600, margin: '-16px 0 28px', lineHeight: 1.6 }}>

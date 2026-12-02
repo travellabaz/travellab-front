@@ -56,7 +56,7 @@ export default function VizaCountryPage() {
           />
         </div>
       </section>
-      <VizaSection initialCountry={country.name} />
+      <VizaSection initialCountry={country.name} heading={t('viza.countryPageBreadcrumb', { country: countryNameAcc })} />
       <FaqSection
         tag={t('toursFaq.tag')}
         title={t('viza.countryPageFaqTitle', { country: countryNameAcc })}

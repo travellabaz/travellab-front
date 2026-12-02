@@ -15,6 +15,15 @@
     "metaDescription": "Travellab ekspertləri ilə Azərbaycandan ucuz bilet tapmaq və büdcəli səyahət etməyin sirrləri. Heydər Əliyev Hava Limanından sərfəli uçuş bələdçisi.",
     "body": [
       {
+        "type": "flightLinks",
+        "routes": [
+          "baki-istanbul",
+          "baki-dubay",
+          "baki-tbilisi",
+          "baki-antalya"
+        ]
+      },
+      {
         "type": "p",
         "text": "Səyahət etmək hər zaman böyük maliyyə xərcləri tələb edən əlçatmaz bir xəyal olmaq məcburiyyətində deyil. Xüsusilə son illərdə Azərbaycan vətəndaşları üçün dünya daha əlçatan olub, lakin düzgün planlama aparılmadıqda kiçik bir tətil belə büdcəyə ağır zərbə vura bilər. Əgər məqsədiniz həm yeni ölkələr kəşf etmək, həm də cibinizə qənaət etməkdirsə, prosesə sadəcə bilet axtarışı ilə deyil, bütöv bir strategiya ilə yanaşmalısınız. Travellab olaraq illərdir müşahidə edirik ki, səyahətçilərin ən çox səhv etdiyi məqam xərcləri sistemsiz şəkildə idarə etməyə çalışmaqdır. Bakı Heydər Əliyev Beynəlxalq Hava Limanından (GYD) uçarkən və ya qonşu Gürcüstan üzərindən marşrut qurarkən tətbiq edə biləcəyiniz elə incə detallar var ki, onlar sayəsində ümumi xərclərinizi 30-40% azalda bilərsiniz. Bu yazıda sizə heç bir yerdə yazılmamış praktiki üsulları, yerli reallıqlara uyğun məsləhətləri və büdcəli səyahətin qızıl qaydalarını detallı şəkildə izah edəcəyik."
       },
@@ -132,6 +141,15 @@
     "excerpt": "Ищете дешевые авиабилеты из Баку? Эксперты туристического агентства Travellab делятся секретами бюджетных путешествий и экономии.",
     "metaDescription": "Практическое руководство от Travellab: как купить дешевые авиабилеты из Баку, сэкономить на перелетах и спланировать бюджетное путешествие без переплат.",
     "body": [
+      {
+        "type": "flightLinks",
+        "routes": [
+          "baki-istanbul",
+          "baki-dubay",
+          "baki-tbilisi",
+          "baki-antalya"
+        ]
+      },
       {
         "type": "p",
         "text": "Каждый заядлый путешественник знает, что грамотно спланированная поездка начинается отнюдь не с выбора отеля, а с охоты за билетами. Когда речь заходит про дешевые авиабилеты из Баку, многие сразу опускают руки, считая дальние направления непозволительной роскошью. Однако международный аэропорт Гейдар Алиев (GYD) ежедневно отправляет десятки рейсов в самые разные уголки планеты, и при правильном подходе можно существенно сократить транспортные расходы. Наша команда в туристическом агентстве Travellab регулярно помогает путешественникам находить оптимальные маршруты и доказывает, что мир намного ближе, чем кажется. В этой статье мы подробно разберем проверенные методики, которые помогут вам летать чаще и тратить при этом в разы меньше."
@@ -303,12 +321,13 @@
     "metaDescription": "Compare fares from Baku to 30+ destinations and book in minutes. 6 proven tips to pay less for flights from Baku in 2026 — with real price examples.",
     "body": [
       {
-        "type": "p",
-        "text": "Looking for a ticket right now? [Search cheap flights from Baku](/en/search) and compare fares from all airlines in one place, or browse [all routes from Baku](/en/ucuslar) with typical prices and flight times."
-      },
-      {
-        "type": "p",
-        "text": "Popular routes and typical one-way fares: [Baku – Istanbul](/en/ucuslar/baki-istanbul) from 160 AZN, [Baku – Dubai](/en/ucuslar/baki-dubay) from 260 AZN, [Baku – Tbilisi](/en/ucuslar/baki-tbilisi) from 90 AZN, [Baku – Antalya](/en/ucuslar/baki-antalya) from 180 AZN."
+        "type": "flightLinks",
+        "routes": [
+          "baki-istanbul",
+          "baki-dubay",
+          "baki-tbilisi",
+          "baki-antalya"
+        ]
       },
       {
         "type": "p",

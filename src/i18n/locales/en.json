@@ -888,7 +888,16 @@
     "tourCtaText": "See ready-made tour packages — flight, hotel and transfer included →",
     "notAvailableInLanguage": "This post is currently only available in Azerbaijani.",
     "faqTag": "FAQ",
-    "faqTitle": "Frequently asked questions"
+    "faqTitle": "Frequently asked questions",
+    "flightLinks": {
+      "lead": "Looking for a ticket right now?",
+      "search": "Search cheap flights from Baku",
+      "or": " or",
+      "hub": "browse all routes from Baku",
+      "routes": "Popular routes and typical one-way fares:",
+      "from": "from {{price}} AZN",
+      "asOf": "Prices as of {{date}}; current fares are in the search."
+    }
   },
   "korporativ": {
     "heroTag": "CORPORATE TRAVEL",
