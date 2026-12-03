@@ -9,10 +9,18 @@ export default function useScrollTopOnRouteChange() {
   const isFirst = useRef(true);
 
   useEffect(() => {
-    if (isFirst.current) {
-      isFirst.current = false;
-      return;
+    const first = isFirst.current;
+    isFirst.current = false;
+    // a link to a block of a page (/labpoint#nece-isleyir) lands on that block, also on the first paint
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const timer = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 50);
+      return () => clearTimeout(timer);
+    }
+    if (first) {
+      return undefined;
     }
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-  }, [location.pathname]);
+    return undefined;
+  }, [location.pathname, location.hash]);
 }

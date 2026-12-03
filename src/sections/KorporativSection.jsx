@@ -226,7 +226,7 @@ function CorpVideoCard() {
 function CorpLabpointPromo() {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
-  const shareUrl = 'https://travellab-point.az/';
+  const shareUrl = 'https://www.travellab.az/labpoint';
 
   const share = () => {
     navigator.clipboard.writeText(shareUrl);

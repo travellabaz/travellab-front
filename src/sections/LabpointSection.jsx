@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import Link from '../components/LocalizedLink';
 import { useAuth } from '../context/AuthContext';
 import SeoBodyText from '../components/SeoBodyText';
 import { STATS } from '../config/companyInfo';
@@ -147,7 +148,7 @@ export default function LabpointSection({ asH1 = false }) {
 
   const points = isAuthenticated ? Number(profile.points || 0).toLocaleString('en-US').replace(/,/g, ' ') : DEMO_POINTS;
   const azn = isAuthenticated ? profile.azn : DEMO_AZN;
-  const shareUrl = (isAuthenticated && profile.referralLink) || 'https://travellab-point.az/';
+  const shareUrl = (isAuthenticated && profile.referralLink) || 'https://www.travellab.az/labpoint';
 
   const share = () => {
     navigator.clipboard.writeText(shareUrl);
@@ -165,7 +166,7 @@ export default function LabpointSection({ asH1 = false }) {
             <p className="tl-lp-desc">{t('labpoint.desc')}</p>
             <div className="tl-lp-actions">
               <a
-                href="https://travellab-point.az/"
+                href="https://travellab-point.az/userregister"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="tl-lp-btn tl-lp-btn-primary"
@@ -173,15 +174,11 @@ export default function LabpointSection({ asH1 = false }) {
                 {t('labpoint.createCard')}
                 {ARROW}
               </a>
-              <a
-                href="https://travellab-point.az/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tl-lp-btn tl-lp-btn-outline"
-              >
+              {/* the explanation lives on our own /labpoint, not on travellab-point.az */}
+              <Link to="/labpoint#nece-isleyir" className="tl-lp-btn tl-lp-btn-outline">
                 {t('labpoint.moreInfo')}
                 {ARROW}
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -244,7 +241,7 @@ export default function LabpointSection({ asH1 = false }) {
               t('labpoint.usersBenefit4'),
             ]}
             btnLabel={t('labpoint.usersBtn')}
-            btnHref="https://travellab-point.az/"
+            btnHref="https://travellab-point.az/userregister"
             videoSrc="/videos/labpoint/users-teaser.mp4"
             videoPoster="/images/labpoint/users-cover.jpg"
           />
@@ -267,7 +264,7 @@ export default function LabpointSection({ asH1 = false }) {
           />
         </div>
 
-        <div className="tl-lp-explainer">
+        <div className="tl-lp-explainer" id="nece-isleyir">
           <div className="tl-lp-explainer-text">
             <h3 className="tl-lp-explainer-title">{t('labpoint.videoTitle')}</h3>
             <p className="tl-lp-explainer-desc">{t('labpoint.videoDesc')}</p>
@@ -286,7 +283,7 @@ export default function LabpointSection({ asH1 = false }) {
         <div className="tl-lp-influencers">
           <div className="tl-lp-influencers-head">
             <div className="tl-lp-influencers-title">{t('labpoint.influencersRowTitle')}</div>
-            <a href="https://travellab-point.az/" target="_blank" rel="noopener noreferrer" className="tl-lp-influencers-more">
+            <a href="https://travellab-point.az/influencer" target="_blank" rel="noopener noreferrer" className="tl-lp-influencers-more">
               {t('labpoint.influencersRowMore')} {ARROW}
             </a>
           </div>
@@ -321,7 +318,7 @@ export default function LabpointSection({ asH1 = false }) {
           </span>
           <div className="tl-lp-cta-text">{t('labpoint.ctaTitle')}</div>
           <div className="tl-lp-cta-actions">
-            <a href="https://travellab-point.az/" target="_blank" rel="noopener noreferrer" className="tl-lp-cta-btn tl-lp-cta-btn-light">
+            <a href="https://travellab-point.az/userregister" target="_blank" rel="noopener noreferrer" className="tl-lp-cta-btn tl-lp-cta-btn-light">
               {t('labpoint.ctaUserBtn')}
             </a>
             <a href="https://travellab-point.az/influencer" target="_blank" rel="noopener noreferrer" className="tl-lp-cta-btn tl-lp-cta-btn-outline">

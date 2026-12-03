@@ -405,10 +405,10 @@ function indexedLangsOf(entry) {
 
 function buildHreflangTags(entry, availableLangs, extraQuery = '') {
   const tags = availableLangs.map(
-    (lang) => `<link rel="alternate" hreflang="${lang}" href="${BASE_URL}${buildLocalizedPath(entryBarePath(entry, lang), lang)}${extraQuery}" />`
+    (lang) => `<link rel="alternate" hreflang="${lang}" data-hreflang="${lang}" href="${BASE_URL}${buildLocalizedPath(entryBarePath(entry, lang), lang)}${extraQuery}" />`
   );
   if (availableLangs.includes(DEFAULT_LANGUAGE)) {
-    tags.push(`<link rel="alternate" hreflang="x-default" href="${BASE_URL}${entryBarePath(entry, DEFAULT_LANGUAGE)}${extraQuery}" />`);
+    tags.push(`<link rel="alternate" hreflang="x-default" data-hreflang="x-default" href="${BASE_URL}${entryBarePath(entry, DEFAULT_LANGUAGE)}${extraQuery}" />`);
   }
   return tags.join('\n  ');
 }
