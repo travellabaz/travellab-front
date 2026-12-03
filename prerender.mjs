@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import i18next from 'i18next';
 import { PAGE_META, BASE_URL } from './src/data/pageMeta.js';
+import { writeIndexNowFiles } from './scripts/indexnow.mjs';
 import { VIZA_COUNTRIES, vizaCountrySlug } from './src/data/vizaCountries.js';
 import { TOUR_SEARCH_COUNTRIES } from './src/data/tourSearchCountries.js';
 import { TOUR_SUBCATEGORIES, TOUR_PARENT_SLUGS, getActiveSubcategories, filterToursForSubcategory, tourParentSlug, tourSubSlug } from './src/data/tourSubcategories.js';
@@ -771,6 +772,7 @@ async function main() {
     `\n</urlset>\n`;
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap);
   console.log(`wrote dist/sitemap.xml (${urlEntries.length} URL entries, ${activeTours.length} live tours)`);
+  await writeIndexNowFiles(distDir, BASE_URL, urlEntries.map((u) => u.match(/<loc>([^<]+)<\/loc>/)[1]));
 
   // Prices exactly as this build shows them — site-backend's
   // ShopProductCatalog resolves a tour request's Shop items from this
