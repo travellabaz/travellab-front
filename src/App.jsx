@@ -1,3 +1,4 @@
+import AdminSeoText from './components/AdminSeoText';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -173,6 +174,7 @@ export default function App() {
           {localeRouteChildren()}
         </Route>
       </Routes>
+      <AdminSeoText />
       <Footer />
       <AttributionFooter />
       <CookieBanner />

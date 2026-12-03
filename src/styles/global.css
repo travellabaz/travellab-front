@@ -15309,3 +15309,11 @@ body.tl-cart-open .tl-tourp-stickybar {
     display: none;
   }
 }
+.tl-admin-seo {
+  padding: 8px 0 32px;
+}
+.tl-admin-seo h2 {
+  font-size: 18px;
+  margin: 12px 0 6px;
+  color: var(--tl-navy);
+}
