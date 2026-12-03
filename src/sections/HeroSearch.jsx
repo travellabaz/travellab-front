@@ -4,10 +4,6 @@ import Link, { useLocalizedNavigate } from '../components/LocalizedLink';
 import { HOTELS_URL } from './HotelsSection';
 import { useAuth } from '../context/AuthContext';
 import { useModals } from '../context/ModalContext';
-import { useLocation } from 'react-router-dom';
-import { useWhatsAppTarget } from '../context/WhatsAppTargetContext';
-import { stripLocalePrefix } from '../utils/locale';
-import { waLink } from '../utils/whatsappContact';
 
 const PILLS_SCROLL_SPEED = 0.6; // px per animation frame
 const PILLS_END_PAUSE_MS = 900; // pause once fully revealed, before scrolling back
@@ -58,9 +54,6 @@ const HERO_PHOTO_SRCS = [
 // visible: the hero is shown on this route. It stays mounted (hidden) everywhere else, and there its
 // title must not be an <h1> — every page has its own H1 (SEO: one H1 per page).
 export default function HeroSearch({ title, visible = true }) {
-  const location = useLocation();
-  const isHome = stripLocalePrefix(location.pathname) === '/';
-  const { number: waNumber } = useWhatsAppTarget();
   const [photoIndex, setPhotoIndex] = useState(0);
   const { isAuthenticated } = useAuth();
   const { openAuth } = useModals();
@@ -162,11 +155,6 @@ export default function HeroSearch({ title, visible = true }) {
           <div className="tl-hero-badge">{PLANE_ICON} {t('hero.badge')}</div>
           {visible ? <h1>{heroTitle}</h1> : <div className="tl-hero-heading">{heroTitle}</div>}
           <p>{t('hero.subtitle')}</p>
-          {isHome && (
-            <a className="tl-hero-wa" href={waLink(waNumber, t('contact.waGreeting'))} target="_blank" rel="noopener noreferrer">
-              {t('contact.waHero')}
-            </a>
-          )}
         </div>
         {/* Quick-search-type switcher — pinned to the bottom-left of the
             hero, right above the search form. More get added here as they

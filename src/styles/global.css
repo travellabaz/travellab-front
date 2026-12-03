@@ -15294,19 +15294,6 @@ body.tl-cart-open .tl-tourp-stickybar {
     height: 52px;
   }
 }
-.tl-hero-wa {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 11px 20px;
-  border-radius: 999px;
-  background: #25d366;
-  color: #fff;
-  font-weight: 700;
-  font-size: 15px;
-  text-decoration: none;
-}
 .tl-nav-phone {
   display: inline-flex;
   align-items: center;
