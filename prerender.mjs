@@ -64,6 +64,7 @@ const SEO_KEY_BY_PATH = {
   '/viza': 'viza',
   '/hediyye-karti': 'giftCard',
   '/korporativ': 'korporativ',
+  '/privacy': 'privacy',
   '/endirimler': 'endirimler',
   '/shop': 'shop',
   '/ucuslar': 'flightRoutes',

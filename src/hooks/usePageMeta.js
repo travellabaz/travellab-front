@@ -38,6 +38,7 @@ const SEO_KEY_BY_PATH = {
   '/viza': 'viza',
   '/hediyye-karti': 'giftCard',
   '/korporativ': 'korporativ',
+  '/privacy': 'privacy',
   '/endirimler': 'endirimler',
   '/shop': 'shop',
   // Login-gated account page — not in PAGE_META/prerender.mjs's static

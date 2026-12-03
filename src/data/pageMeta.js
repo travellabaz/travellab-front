@@ -75,6 +75,10 @@ export const PAGE_META = {
     desc: 'Şirkətiniz üçün aviabilet, otel, tədbir və viza həlləri. LabPoint Korporativ bonus proqramı ilə hər səfərdən qazanın. Müraciət edin!',
     image: '/images/korporativ/hero-poster.jpg',
   },
+  '/privacy': {
+    title: 'Gizlilik Siyasəti — Travellab',
+    desc: 'Travellab-ın gizlilik siyasəti: hansı şəxsi məlumatları topladığımız, necə istifadə və qoruduğumuz, hüquqlarınız.',
+  },
   '/endirimler': {
     title: 'Endirimlər - Labpoint Balansı ilə Tur Endirimləri | Travellab',
     desc: 'Labpoint balansınızla tur qiymətlərindən endirim əldə edin. Qeydiyyatdan keçin və Travellab-da endirimli turları kəşf edin.',
