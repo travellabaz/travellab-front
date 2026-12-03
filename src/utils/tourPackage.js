@@ -1,5 +1,8 @@
 import { BASE_URL } from '../data/pageMeta';
 import { formatPrice } from './price';
+import { stripEmoji } from './text';
+
+export { stripEmoji };
 import { productSlug } from '../data/shop';
 
 // "Tur paketi" — Shop products bought alongside one specific tour, at the
@@ -74,14 +77,6 @@ export function packageSummary(pkg) {
   return { items, count, total, savings, currency: items[0]?.currency || 'AZN' };
 }
 
-// Tour titles come straight from Instagram captions — flags, mics,
-// sparkles etc. Managers asked for plain text in the WhatsApp message.
-export function stripEmoji(text) {
-  return (text || '')
-    .replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{200D}\u{20E3}]/gu, '')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-}
 
 // The structured request — sent as-is to POST /tour-requests (Shop
 // team's Telegram notification, see api/tourRequests.js); the WhatsApp

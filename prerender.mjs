@@ -18,7 +18,7 @@ import { VIZA_COUNTRIES, vizaCountrySlug } from './src/data/vizaCountries.js';
 import { TOUR_SEARCH_COUNTRIES } from './src/data/tourSearchCountries.js';
 import { TOUR_SUBCATEGORIES, TOUR_PARENT_SLUGS, getActiveSubcategories, filterToursForSubcategory, tourParentSlug, tourSubSlug } from './src/data/tourSubcategories.js';
 import { FLIGHT_ROUTES } from './src/data/flightRoutes.js';
-import { truncate } from './src/utils/text.js';
+import { truncate, withPlainTitle } from './src/utils/text.js';
 import { destinationParams, toAccusative } from './src/utils/ruGrammar.js';
 import { slugify } from './src/utils/slugify.js';
 import { isTourExpired } from './src/utils/tourDate.js';
@@ -118,7 +118,7 @@ async function fetchActiveTours() {
     const res = await fetch(TOURS_API_URL);
     if (!res.ok) throw new Error(`tours request failed: ${res.status}`);
     const tours = await res.json();
-    return (tours || []).filter((t) => t.id);
+    return (tours || []).filter((t) => t.id).map(withPlainTitle);
   } catch (err) {
     // Never fail the whole build over this — a sitemap/prerender missing
     // tour pages for one run is much better than a broken deploy.
