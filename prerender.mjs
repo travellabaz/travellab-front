@@ -403,7 +403,7 @@ function indexedLangsOf(entry) {
   if (AZ_ONLY_KINDS.has(entry.kind)) return entry.langs.filter((l) => l === DEFAULT_LANGUAGE);
   // a post's noindexed languages are left out of its hreflang alternates too
   if (entry.kind === 'blog' && entry.post) return entry.langs.filter((l) => isBlogPostIndexable(entry.post, l));
-  return entry.kind === 'static' ? entry.langs.filter((l) => isPathIndexedInLang(entry.bareRoutePath, l)) : entry.langs;
+  return entry.langs.filter((l) => isPathIndexedInLang(entry.bareRoutePath, l));
 }
 
 function buildHreflangTags(entry, availableLangs, extraQuery = '') {

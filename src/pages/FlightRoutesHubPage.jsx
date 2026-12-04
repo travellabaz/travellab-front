@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import Link from '../components/LocalizedLink';
 import Breadcrumb from '../components/Breadcrumb';
-import { FLIGHT_ROUTES } from '../data/flightRoutes';
+import { FLIGHT_ROUTES, routePriceFromAzn } from '../data/flightRoutes';
 
 // "/ucuslar": every Baku route we have a page for, so the section has a real page of its own
 // (it used to answer a soft 404) and Google finds all the routes from one place.
@@ -24,7 +24,7 @@ export default function FlightRoutesHubPage() {
                 </span>
                 <span className="tl-flight-hub-meta">
                   {route.status === 'direct' ? t('flightsHub.direct') : t('flightsHub.connecting')}
-                  {route.priceFromAzn ? ` · ${t('flightsHub.from', { price: route.priceFromAzn })}` : ''}
+                  {routePriceFromAzn(route) ? ` · ${t('flightsHub.from', { price: routePriceFromAzn(route) })}` : ''}
                 </span>
               </Link>
             ))}

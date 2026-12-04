@@ -1,4 +1,5 @@
 import { slugify } from '../utils/slugify.js';
+import FLIGHT_PRICES from './flightPrices.js';
 
 // Single source of truth for the /ucuslar/:route landing pages
 // (FlightRoutePage.jsx) AND their static generation (prerender.mjs) —
@@ -97,6 +98,14 @@ const ROUTES = [
 export const FLIGHT_PRICES_AS_OF = '2026-11';
 
 export const FLIGHT_ROUTES = ROUTES.map((r) => ({ ...r, slug: `baki-${slugify(r.cityKey)}` }));
+
+// "from ... AZN" of a route: the cheapest fare Travelpayouts saw (scripts/flight-prices.mjs, refreshed
+// on every build); no fare there, no price. Until the API is connected, the researched priceFromAzn.
+export function routePriceFromAzn(route) {
+  if (!route) return null;
+  if (FLIGHT_PRICES.source === 'travelpayouts') return FLIGHT_PRICES.prices?.[route.iata] ?? null;
+  return route.priceFromAzn ?? null;
+}
 
 export function getFlightRouteBySlug(slug) {
   return FLIGHT_ROUTES.find((r) => r.slug === slug) || null;

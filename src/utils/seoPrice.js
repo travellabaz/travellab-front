@@ -1,5 +1,6 @@
 import { extractMinPrice, toAzn } from './price.js';
 import { isTourExpired } from './tourDate.js';
+import { routePriceFromAzn } from '../data/flightRoutes.js';
 
 // The lowest price of the live tours, compared in AZN (tours are priced in USD, EUR or AZN)
 export function minTourPrice(tours) {
@@ -19,5 +20,6 @@ export function priceParams(price) {
 }
 
 export function flightPrice(route) {
-  return route?.priceFromAzn ? { amount: route.priceFromAzn, currency: 'AZN' } : null;
+  const amount = routePriceFromAzn(route);
+  return amount ? { amount, currency: 'AZN' } : null;
 }
