@@ -12,7 +12,7 @@ import { isPathIndexedInLang } from '../data/pageLangs';
 import { getParentBySlug, getSubcategory, tourParentSlug, tourSubSlug, filterToursForSubcategory } from '../data/tourSubcategories';
 import { getFlightRouteBySlug } from '../data/flightRoutes';
 import { minTourPrice, priceParams, flightPrice } from '../utils/seoPrice';
-import { getProductBySku } from '../data/shop';
+import { getProductBySku, getProductBySlug, getCategoryBySlug } from '../data/shop';
 import { isTourExpired } from '../utils/tourDate';
 import { destinationParams, toAccusative } from '../utils/ruGrammar';
 import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from '../i18n';
@@ -48,7 +48,15 @@ const SEO_KEY_BY_PATH = {
   // default every other unmatched path gets.
   '/hesab/sifarislerim': 'ordersPage',
   '/ucuslar': 'flightRoutes',
+  // the search itself and an offer found in it: a real title, kept out of Google (NOINDEX_PATHS)
+  '/tours/search': 'tourSearch',
+  '/tours/search/offer': 'tourSearch',
+  '/events/payment/success': 'events',
+  '/events/payment/error': 'events',
 };
+
+// pages with no value of their own in search results
+const NOINDEX_PATHS = new Set(['/tours/search', '/tours/search/offer', '/events/payment/success', '/events/payment/error']);
 
 // Mirrors the original tlActivatePage()'s per-page <title>/meta/canonical/
 // breadcrumb-JSON-LD updates, driven by the router location instead of
@@ -56,7 +64,8 @@ const SEO_KEY_BY_PATH = {
 // against the bare (unprefixed) path, and hreflang alternates are added
 // for the other two languages.
 // query parameters that keep a page indexable (filters of the lists)
-const INDEXABLE_PARAMS = new Set(['category', 'page', 'tab']);
+// none: a filtered list (/tours?category=...) is the same page for Google, its canonical has no query
+const INDEXABLE_PARAMS = new Set();
 
 export default function usePageMeta() {
   const location = useLocation();
@@ -88,7 +97,12 @@ export default function usePageMeta() {
     const tourForItinerary = tourItineraryMatch ? tours.find((t) => String(t.id) === tourItineraryMatch[1]) : null;
     const tourItineraryNotFound = !!tourItineraryMatch && !toursLoading && !tourForItinerary;
     const shopProductMatch = /^\/shop\/([^/]+)$/.exec(path);
-    const shopProduct = shopProductMatch ? getProductBySku(shopProductMatch[1]) : null;
+    // /shop/{slug} is a product (by its name slug, or the SKU of an old link) or a category, as
+    // ShopProductPage dispatches it; matching only the SKU left every product titled "page not found"
+    const shopProduct = shopProductMatch ? getProductBySlug(shopProductMatch[1]) || getProductBySku(shopProductMatch[1]) : null;
+    const shopCategory = shopProductMatch && !shopProduct ? getCategoryBySlug(shopProductMatch[1]) : null;
+    const shopName = shopProduct ? shopProduct.name.replace(/^(.+)\/(XS|S|M|L|XL)\s+öl[cç]üdə.*$/i, '$1').trim() : null;
+    const shopPrice = shopProduct ? shopProduct.standalonePrice ?? shopProduct.price : null;
     // Only true once the live tours list has actually loaded — while it's
     // still loading, tour is legitimately null for every tour ID, active
     // or not, and flashing noindex during that window would be wrong.
@@ -143,7 +157,13 @@ export default function usePageMeta() {
         : tourForItinerary
           ? { title: `${tourForItinerary.title} — ${t('tourItinerary.pageTitleSuffix')} | Travellab`, desc: t('tourItinerary.metaDesc', { title: tourForItinerary.title }) }
           : shopProduct
-          ? { title: `${shopProduct.name} — Travellab Shop`, desc: truncate(shopProduct.description, 160) || t('seo.shop.desc') }
+          ? {
+              // the same title and description prerender.mjs writes
+              title: `${shopName} - ${shopPrice} ${shopProduct.currency} | Travellab Shop`,
+              desc: t('seo.shopProductDesc', { name: shopName, price: shopPrice, currency: shopProduct.currency, feature: shopProduct.metaFeature || truncate(shopProduct.description, 60) || '' }).replace(/\s+/g, ' ').trim(),
+            }
+          : shopCategory
+          ? { title: t('seo.shopCategoryTitle', { category: shopCategory, year: new Date().getFullYear() }), desc: t('seo.shopCategoryDesc', { category: shopCategory }) }
           : vizaCountry
             ? { title: t('seo.vizaCountryTitle', { country: vizaCountryNameAcc, defaultValue: `${vizaCountryNameAcc} — Travellab` }), desc: t('seo.vizaCountryDesc', { country: vizaCountryNameAcc, defaultValue: '' }) }
             : tourSearchCountry
@@ -169,7 +189,7 @@ export default function usePageMeta() {
 
     const isHome = path === '/';
     const canonicalBarePath = blogPath || vizaPath || tourSubPath(lang) || path;
-    const localizedPath = buildLocalizedPath(canonicalBarePath, lang) + (isToursList ? location.search : '');
+    const localizedPath = buildLocalizedPath(canonicalBarePath, lang);
     const pageUrl = BASE_URL + (localizedPath === '' ? '/' : localizedPath);
     const image = post
       ? (post.coverImage.startsWith('http') ? post.coverImage : BASE_URL + post.coverImage)
@@ -207,8 +227,8 @@ export default function usePageMeta() {
     const itineraryStale = !!tourForItinerary && isTourExpired(tourForItinerary.description);
     // a blog post about nothing we sell, and the English posts, stay out of Google
     const blogNoindex = !!rawPost && !isBlogPostIndexable(rawPost, lang);
-    // a search with its own parameters (?date=, ?q=, ...) is not a page of its own for Google;
-    // only the list filters (?category=, ?page=) and the analytics tags are kept indexable
+    // any query (a search ?date=, a list filter ?category=) is not a page of its own for Google;
+    // only the analytics tags (utm_*) keep a page indexable
     const azOnlyNoindex =
       lang !== DEFAULT_LANGUAGE &&
       ((!!tourIdMatch && tourIdMatch[1] !== 'search') || !!tourItineraryMatch || !!shopProductMatch);
@@ -219,6 +239,7 @@ export default function usePageMeta() {
       'meta-robots',
       'content',
       tourNotFound || tourItineraryNotFound || itineraryStale || blogNoindex || searchParamsNoindex || azOnlyNoindex ||
+        NOINDEX_PATHS.has(path) ||
         !isPathIndexedInLang(path, lang)
         ? 'noindex, follow'
         : 'index, follow'
@@ -248,7 +269,7 @@ export default function usePageMeta() {
           : tourSubPath(l) || path;
     document.querySelectorAll('link[data-hreflang]').forEach((el) => el.remove());
     availableLangs.forEach((l) => {
-      const href = BASE_URL + (buildLocalizedPath(hreflangBarePath(l), l) || '/') + (isToursList ? location.search : '');
+      const href = BASE_URL + (buildLocalizedPath(hreflangBarePath(l), l) || '/');
       const link = document.createElement('link');
       link.rel = 'alternate';
       link.hreflang = l;
@@ -260,7 +281,7 @@ export default function usePageMeta() {
       const defaultLink = document.createElement('link');
       defaultLink.rel = 'alternate';
       defaultLink.hreflang = 'x-default';
-      defaultLink.href = BASE_URL + (hreflangBarePath(DEFAULT_LANGUAGE) || '/') + (isToursList ? location.search : '');
+      defaultLink.href = BASE_URL + (hreflangBarePath(DEFAULT_LANGUAGE) || '/');
       defaultLink.setAttribute('data-hreflang', 'x-default');
       document.head.appendChild(defaultLink);
     }
