@@ -1103,7 +1103,20 @@
     "Barselona": "Barcelona",
     "Berlin": "Berlin",
     "Münhen": "Munich",
-    "Tel-Əviv": "Tel Aviv"
+    "Tel-Əviv": "Tel Aviv",
+    "Abu-Dabi": "Abu Dhabi",
+    "Bodrum": "Bodrum",
+    "İzmir": "Izmir",
+    "Kazan": "Kazan",
+    "Minsk": "Minsk",
+    "Varşava": "Warsaw",
+    "Frankfurt": "Frankfurt",
+    "Bangkok": "Bangkok",
+    "Phuket": "Phuket",
+    "Kuala-Lumpur": "Kuala Lumpur",
+    "Seul": "Seoul",
+    "Pekin": "Beijing",
+    "Nyu-York": "New York"
   },
   "flights": {
     "baku": "Baku",
@@ -1116,7 +1129,8 @@
     "bodySeasonal": "Between {{origin}} and {{destination}}, a direct weekly charter flight runs during the winter season (January–February), with a flight time of about {{duration}} and one-way tickets typically priced {{priceFrom}}–{{priceTo}} AZN. The rest of the year, you can travel via a connection through {{connectingCities}}.",
     "bodyIndirect": "There's no direct flight from {{origin}} to {{destination}} — the best option is a connecting flight via {{connectingCities}}, with a total travel time of about {{duration}}. One-way ticket prices typically range from {{priceFrom}}–{{priceTo}} AZN.",
     "bodySuspended": "The {{origin}}–{{destination}} route is not currently operating — direct flights have been suspended since 2022 due to the closure of Ukrainian airspace to civil aviation. Contact us for up-to-date information once the situation changes.",
-    "bodyAirlines": "Main airlines flying to {{destination}}: {{airlines}}. Use the search panel above to find the best fare."
+    "bodyAirlines": "Main airlines flying to {{destination}}: {{airlines}}. Use the search panel above to find the best fare.",
+    "bodyBasic": "Compare fares of all airlines on the {{origin}}–{{destination}} route in the search above; tickets, hotels and transfers can be booked with Travellab."
   },
   "countries": {
     "Almaniya": "Germany",

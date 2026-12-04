@@ -1103,7 +1103,20 @@
     "Barselona": "Barselona",
     "Berlin": "Berlin",
     "Münhen": "Münhen",
-    "Tel-Əviv": "Tel-Əviv"
+    "Tel-Əviv": "Tel-Əviv",
+    "Abu-Dabi": "Abu-Dabi",
+    "Bodrum": "Bodrum",
+    "İzmir": "İzmir",
+    "Kazan": "Kazan",
+    "Minsk": "Minsk",
+    "Varşava": "Varşava",
+    "Frankfurt": "Frankfurt",
+    "Bangkok": "Banqkok",
+    "Phuket": "Phuket",
+    "Kuala-Lumpur": "Kuala-Lumpur",
+    "Seul": "Seul",
+    "Pekin": "Pekin",
+    "Nyu-York": "Nyu-York"
   },
   "flights": {
     "baku": "Bakı",
@@ -1116,7 +1129,8 @@
     "bodySeasonal": "{{origin}}-{{destination}} arasında qış mövsümündə (yanvar-fevral) həftəlik birbaşa xarter reysi həyata keçirilir, uçuş müddəti təxminən {{duration}}, bir tərəfə bilet qiyməti isə adətən {{priceFrom}}-{{priceTo}} AZN aralığındadır. İlin digər vaxtlarında {{connectingCities}} üzərindən qoşulma reysləri ilə səyahət etmək mümkündür.",
     "bodyIndirect": "{{origin}} ilə {{destination}} arasında birbaşa reys yoxdur — ən əlverişli seçim {{connectingCities}} üzərindən qoşulma reysidir, ümumi səyahət müddəti təxminən {{duration}}. Bir tərəfə bilet qiyməti adətən {{priceFrom}}-{{priceTo}} AZN aralığında dəyişir.",
     "bodySuspended": "{{origin}}-{{destination}} marşrutu hazırda fəaliyyət göstərmir — Ukrayna hava məkanının mülki aviasiya üçün bağlanması səbəbindən bu istiqamətə birbaşa reyslər 2022-ci ildən dayandırılıb. Vəziyyət dəyişən kimi aktual məlumat üçün bizimlə əlaqə saxlayın.",
-    "bodyAirlines": "{{destination}} istiqamətinə uçan əsas aviaşirkətlər: {{airlines}}. Ən sərfəli bileti tapmaq üçün yuxarıdakı axtarış panelindən istifadə edin."
+    "bodyAirlines": "{{destination}} istiqamətinə uçan əsas aviaşirkətlər: {{airlines}}. Ən sərfəli bileti tapmaq üçün yuxarıdakı axtarış panelindən istifadə edin.",
+    "bodyBasic": "{{origin}}–{{destination}} istiqamətində bütün aviaşirkətlərin qiymətlərini yuxarıdakı axtarışda müqayisə edin; bilet, otel və transferi Travellab-dan sifariş edə bilərsiniz."
   },
   "countries": {
     "Almaniya": "Almaniya",

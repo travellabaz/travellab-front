@@ -3,15 +3,45 @@ import SeoBodyText from './SeoBodyText';
 import FaqSection from './FaqSection';
 import { seoTextBlocks, inlineParts } from '../data/seoTexts';
 import { useAdminSeoEntry } from '../hooks/useAdminSeoText';
+import Link from './LocalizedLink';
+import { getVizaCountryBySlug, vizaCountrySlug } from '../data/vizaCountries';
+import { getParentBySlug, getSubcategory, tourParentSlug, tourSubSlug } from '../data/tourSubcategories';
+import { BLOG_POSTS, allSlugsOf, postSlugForLocale } from '../data/blog';
 
-const Inline = ({ text }) =>
-  inlineParts(text).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : <span key={i}>{part.text}</span>));
+// A link is written with the AZ address; on RU/EN pages it gets the language prefix (LocalizedLink) and,
+// where that language has its own slug (visas, tour subcategories, blog posts), that slug, so it does
+// not go through a 301.
+const pageLink = (href, lang) => {
+  const viza = /^\/viza\/([^/?#]+)$/.exec(href);
+  const country = viza && getVizaCountryBySlug(viza[1]);
+  if (country) return `/viza/${vizaCountrySlug(country, lang)}`;
+  const sub = /^\/tours\/([^/?#]+)\/([^/?#]+)$/.exec(href);
+  const parent = sub && getParentBySlug(sub[1]);
+  const subcategory = parent && getSubcategory(parent, sub[2]);
+  if (subcategory) return `/tours/${tourParentSlug(parent, lang)}/${tourSubSlug(subcategory, lang)}`;
+  const blog = /^\/blog\/([^/?#]+)$/.exec(href);
+  const post = blog && BLOG_POSTS.find((p) => allSlugsOf(p).has(blog[1]));
+  if (post) return `/blog/${postSlugForLocale(post, lang)}`;
+  return href;
+};
+
+const Inline = ({ text, lang }) =>
+  inlineParts(text).map((part, i) =>
+    part.href ? (
+      <Link key={i} to={pageLink(part.href, lang)}>{part.text}</Link>
+    ) : part.bold ? (
+      <strong key={i}>{part.text}</strong>
+    ) : (
+      <span key={i}>{part.text}</span>
+    )
+  );
 
 // The CRM's SEO content of the current page, above the footer: its FAQ (with FAQPage schema) and
 // its text. They replace the page's own FAQ and built-in SEO text (FaqSection and SeoBodyText
 // hide themselves when the CRM has one).
 export default function AdminSeoText() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
   const entry = useAdminSeoEntry();
   if (!entry || (!entry.text && entry.faq.length === 0)) return null;
   return (
@@ -27,11 +57,11 @@ export default function AdminSeoText() {
                 ) : block.type === 'ul' || block.type === 'ol' ? (
                   <block.type key={i}>
                     {block.items.map((item, j) => (
-                      <li key={j}><Inline text={item} /></li>
+                      <li key={j}><Inline text={item} lang={lang} /></li>
                     ))}
                   </block.type>
                 ) : (
-                  <p key={i}><Inline text={block.text} /></p>
+                  <p key={i}><Inline text={block.text} lang={lang} /></p>
                 )
               )}
             </SeoBodyText>

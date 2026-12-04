@@ -68,7 +68,6 @@ const ROUTES = [
   { cityKey: 'Hurqada', iata: 'HRG', searchTerm: 'Hurghada', status: 'indirect', connectingCityKeys: ['Qahirə', 'İstanbul'], connectingAirlines: ['EgyptAir', 'Turkish Airlines'], durationMin: 360, priceFromAzn: 150, priceToAzn: 350 },
   { cityKey: 'Qahirə', iata: 'CAI', searchTerm: 'Cairo', status: 'seasonal', distanceKm: 2039, durationMin: 240, weeklyFrequency: 1, priceFromAzn: 270, priceToAzn: 590, airlines: ['AZAL'], connectingCityKeys: ['İstanbul', 'Dubay'], connectingAirlines: ['Turkish Airlines', 'FlyDubai'] },
   { cityKey: 'Sankt-Peterburq', iata: 'LED', searchTerm: 'Saint Petersburg', status: 'direct', distanceKm: 2549, durationMin: 240, weeklyFrequency: 3, priceFromAzn: 560, priceToAzn: 840, airlines: ['AZAL'] },
-  { cityKey: 'Kiyev', iata: 'KBP', searchTerm: 'Kyiv', status: 'suspended', distanceKm: 1846 },
   { cityKey: 'Almatı', iata: 'ALA', searchTerm: 'Almaty', status: 'direct', distanceKm: 2247, durationMin: 195, weeklyFrequency: 14, priceFromAzn: 220, priceToAzn: 420, airlines: ['AZAL', 'Air Astana'] },
   { cityKey: 'Daşkənd', iata: 'TAS', searchTerm: 'Tashkent', status: 'direct', distanceKm: 1617, durationMin: 175, weeklyFrequency: 12, priceFromAzn: 245, priceToAzn: 540, airlines: ['AZAL', 'Uzbekistan Airways'] },
   { cityKey: 'Vyana', iata: 'VIE', searchTerm: 'Vienna', status: 'direct', distanceKm: 2772, durationMin: 260, weeklyFrequency: 3, priceFromAzn: 180, priceToAzn: 450, airlines: ['AZAL'] },
@@ -76,6 +75,21 @@ const ROUTES = [
   { cityKey: 'Berlin', iata: 'BER', searchTerm: 'Berlin', status: 'direct', distanceKm: 3055, durationMin: 270, weeklyFrequency: 4, priceFromAzn: 198, priceToAzn: 470, airlines: ['AZAL'] },
   { cityKey: 'Münhen', iata: 'MUC', searchTerm: 'Munich', status: 'indirect', connectingCityKeys: ['İstanbul'], connectingAirlines: ['Turkish Airlines'], durationMin: 400, priceFromAzn: 500, priceToAzn: 750 },
   { cityKey: 'Tel-Əviv', iata: 'TLV', searchTerm: 'Tel Aviv', status: 'direct', distanceKm: 1649, durationMin: 195, weeklyFrequency: 18, priceFromAzn: 270, priceToAzn: 450, airlines: ['AZAL', 'Israir', 'Arkia'] },
+  // added 2026-12 with the SEO team's texts (their IATA codes); figures not researched yet, so no
+  // durationMin/distance/prices: the page shows the CRM text and a plain sentence, the title no price
+  { cityKey: 'Abu-Dabi', iata: 'AUH', searchTerm: 'Abu Dhabi', status: 'direct', airlines: ['Air Arabia Abu Dhabi', 'Etihad Airways'] },
+  { cityKey: 'Bodrum', iata: 'BJV', searchTerm: 'Bodrum', status: 'seasonal', airlines: ['AZAL', 'AJet'] },
+  { cityKey: 'İzmir', iata: 'ADB', searchTerm: 'Izmir', status: 'direct', airlines: ['AZAL', 'Pegasus'] },
+  { cityKey: 'Kazan', iata: 'KZN', searchTerm: 'Kazan', status: 'indirect' },
+  { cityKey: 'Minsk', iata: 'MSQ', searchTerm: 'Minsk', status: 'direct', airlines: ['AZAL', 'Belavia'] },
+  { cityKey: 'Varşava', iata: 'WAW', searchTerm: 'Warsaw', status: 'direct', airlines: ['LOT Polish Airlines'] },
+  { cityKey: 'Frankfurt', iata: 'FRA', searchTerm: 'Frankfurt', status: 'direct', airlines: ['Lufthansa'] },
+  { cityKey: 'Bangkok', iata: 'BKK', searchTerm: 'Bangkok', status: 'indirect' },
+  { cityKey: 'Phuket', iata: 'HKT', searchTerm: 'Phuket', status: 'indirect' },
+  { cityKey: 'Kuala-Lumpur', iata: 'KUL', searchTerm: 'Kuala Lumpur', status: 'indirect' },
+  { cityKey: 'Seul', iata: 'ICN', searchTerm: 'Seoul', status: 'indirect' },
+  { cityKey: 'Pekin', iata: 'PEK', searchTerm: 'Beijing', status: 'direct', airlines: ['AZAL'] },
+  { cityKey: 'Nyu-York', iata: 'NYC', searchTerm: 'New York', status: 'indirect' },
 ];
 
 // the month priceFromAzn/priceToAzn above were checked: shown next to these prices wherever

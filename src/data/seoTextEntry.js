@@ -58,10 +58,16 @@ export function seoTextBlocks(text) {
   return blocks;
 }
 
-// "a **b** c" -> [{ text: 'a ' }, { text: 'b', bold: true }, { text: ' c' }]
+// "a **b** [c](/viza/almaniya)" -> [{ text: 'a ' }, { text: 'b', bold: true }, { text: ' ' }, { text: 'c', href: '/viza/almaniya' }];
+// only links inside the site ("/...") become links, anything else stays plain text
 export function inlineParts(text) {
   return text
-    .split(/(\*\*[^*]+\*\*)/)
+    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/)
     .filter(Boolean)
-    .map((part) => (part.startsWith('**') && part.endsWith('**') ? { text: part.slice(2, -2), bold: true } : { text: part }));
+    .map((part) => {
+      if (part.startsWith('**') && part.endsWith('**')) return { text: part.slice(2, -2), bold: true };
+      const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+      if (link) return /^\/(?!\/)/.test(link[2]) ? { text: link[1], href: link[2] } : { text: link[1] };
+      return { text: part };
+    });
 }

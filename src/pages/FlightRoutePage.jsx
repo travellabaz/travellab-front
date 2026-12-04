@@ -51,6 +51,9 @@ export default function FlightRoutePage() {
   const origin = t('flights.baku');
   const destination = t(`flightCities.${route.cityKey}`, route.cityKey);
   const duration = formatFlightDuration(route.durationMin, i18n.language);
+  // a route added without researched figures (duration, distance, prices) gets a plain sentence
+  // instead of a text with empty numbers; its real text comes from the CRM ("SEO mətnləri")
+  const detailed = route.durationMin != null;
 
   return (
     <main className="tpwl-main">
@@ -70,7 +73,8 @@ export default function FlightRoutePage() {
         <div className="tl-section">
           <SeoBodyText key={route.slug}>
             {route.status === 'suspended' && <p>{t('flights.bodySuspended', { origin, destination })}</p>}
-            {route.status === 'direct' && (
+            {!detailed && route.status !== 'suspended' && <p>{t('flights.bodyBasic', { origin, destination })}</p>}
+            {detailed && route.status === 'direct' && (
               <p>
                 {t('flights.bodyDirect', {
                   origin,
@@ -83,7 +87,7 @@ export default function FlightRoutePage() {
                 })}
               </p>
             )}
-            {route.status === 'seasonal' && (
+            {detailed && route.status === 'seasonal' && (
               <p>
                 {t('flights.bodySeasonal', {
                   origin,
@@ -95,7 +99,7 @@ export default function FlightRoutePage() {
                 })}
               </p>
             )}
-            {route.status === 'indirect' && (
+            {detailed && route.status === 'indirect' && (
               <p>
                 {t('flights.bodyIndirect', {
                   origin,

@@ -3,6 +3,11 @@ http://travellab.az/*  https://www.travellab.az/:splat  301!
 https://travellab.az/*  https://www.travellab.az/:splat  301!
 http://www.travellab.az/*  https://www.travellab.az/:splat  301!
 
+# Bakı–Kiyev: no flights (Ukrainian airspace closed), the page is gone
+/ucuslar/baki-kiyev  /ucuslar  301
+/ru/ucuslar/baki-kiyev  /ru/ucuslar  301
+/en/ucuslar/baki-kiyev  /en/ucuslar  301
+
 # Netlify reads these top to bottom; a rule never shadows a prerendered page (no "!"), so these
 # only answer URLs the build did not write. prerender.mjs puts its 301s (old slugs, finished
 # tours) above these lines.
