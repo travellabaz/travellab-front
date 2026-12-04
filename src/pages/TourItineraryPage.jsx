@@ -12,6 +12,7 @@ import { postTourRequest } from '../api/tourRequests';
 import { getTourCategory } from '../utils/tourCategory';
 import { findDestinationGuidePost } from '../utils/tourBlogMatch';
 import Breadcrumb from '../components/Breadcrumb';
+import { cdnImage } from '../utils/cdnImage';
 
 const PHONE_ICON = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -140,7 +141,7 @@ export default function TourItineraryPage() {
 
           <div className="tl-itin">
             {tour.imageUrl && (
-              <div className="tl-tourp-hero" role="img" aria-label={tour.title} style={{ backgroundImage: `url('${tour.imageUrl}')` }}>
+              <div className="tl-tourp-hero" role="img" aria-label={tour.title} style={{ backgroundImage: `url('${cdnImage(tour.imageUrl, 1200)}')` }}>
                 {expired && <span className="tl-badge tl-badge-off">{t('tourCard.expired')}</span>}
               </div>
             )}

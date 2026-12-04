@@ -1,18 +1,22 @@
 import SEO_TEXTS from './seoTexts.json';
+import { seoTextEntry } from './seoTextEntry';
+import { getVizaCountryBySlug } from './vizaCountries';
 
-// The page-end SEO texts written in the CRM ("SEO mətnləri"): the CRM commits src/data/seoTexts.json,
-// Netlify rebuilds, and the text is in the prerendered HTML. Shape: { "/viza/almaniya": { az, ru, en } },
-// keyed by the path without the language prefix. Plain text: paragraphs split by an empty line,
-// a line starting with "## " is a subheading.
-export function adminSeoText(barePath, lang) {
-  const text = SEO_TEXTS[barePath]?.[lang];
-  return typeof text === 'string' && text.trim() ? text.trim() : null;
+export { seoTextBlocks, inlineParts } from './seoTextEntry';
+
+// The page SEO content written in the CRM ("SEO mətnləri"): the CRM commits src/data/seoTexts.json,
+// Netlify rebuilds, and it is in the prerendered HTML. Keyed by the path without the language prefix.
+// A visa page has its own slug in RU and EN (/ru/viza/germaniya); the CRM keys it by the AZ one.
+function seoTextKey(barePath) {
+  const viza = /^\/viza\/([^/]+)$/.exec(barePath);
+  const country = viza && getVizaCountryBySlug(viza[1]);
+  return country ? `/viza/${country.slug}` : barePath;
 }
 
-export function seoTextBlocks(text) {
-  return text
-    .split(/\n\s*\n/)
-    .map((block) => block.trim())
-    .filter(Boolean)
-    .map((block) => (block.startsWith('## ') ? { type: 'h2', text: block.slice(3).trim() } : { type: 'p', text: block }));
+export function adminSeoEntry(barePath, lang) {
+  return seoTextEntry(SEO_TEXTS, seoTextKey(barePath), lang);
+}
+
+export function adminSeoText(barePath, lang) {
+  return adminSeoEntry(barePath, lang)?.text || null;
 }

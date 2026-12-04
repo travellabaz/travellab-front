@@ -26,9 +26,16 @@ export default function ToursSection() {
           </div>
         </div>
 
+        {/* same-size grey cards while the tours load, so the page below does not jump (CLS) */}
         {loading && (
-          <div style={{ textAlign: 'center', padding: 32, color: 'var(--tl-gray-400)', fontSize: 13 }}>
-            {t('toursSection.loading')}
+          <div className="tl-tours-scroller" aria-busy="true" aria-label={t('toursSection.loading')}>
+            <div id="tl-tours-grid" className="tl-pkg-grid">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="tl-pkg-card tl-pkg-card-skeleton" aria-hidden="true">
+                  <div className="tl-pkg-img" />
+                </div>
+              ))}
+            </div>
           </div>
         )}
         {!loading && empty && (

@@ -4,3 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# The Image CDN (/.netlify/images) may resize the tour photos that come from Instagram's CDN
+[images]
+  remote_images = ["https://[a-z0-9.-]+\\.cdninstagram\\.com/.*", "https://[a-z0-9.-]+\\.fbcdn\\.net/.*"]

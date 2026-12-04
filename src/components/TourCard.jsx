@@ -8,6 +8,7 @@ import { contactManager, managerLabel } from '../utils/managers';
 import { extractMinPrice, formatPrice, calcReward, formatPoints, calcBalanceDiscount } from '../utils/price';
 import { isTourExpired } from '../utils/tourDate';
 import { toTourCartItem } from '../utils/tourCartItem';
+import { cdnImage } from '../utils/cdnImage';
 
 export default function TourCard({ tour }) {
   const { t } = useTranslation();
@@ -33,7 +34,7 @@ export default function TourCard({ tour }) {
         style={{
           fontSize: 0,
           ...(tour.imageUrl
-            ? { backgroundImage: `url('${tour.imageUrl}')`, backgroundSize: 'cover', backgroundPosition: 'center' }
+            ? { backgroundImage: `url('${cdnImage(tour.imageUrl, 560)}')`, backgroundSize: 'cover', backgroundPosition: 'center' }
             : {}),
         }}
       >

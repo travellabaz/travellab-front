@@ -21,6 +21,7 @@ import Accordion from '../components/Accordion';
 import TourCard from '../components/TourCard';
 import TourStickyBar from '../components/TourStickyBar';
 import { getTourCategory } from '../utils/tourCategory';
+import { cdnImage } from '../utils/cdnImage';
 
 const S = (p) => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -297,7 +298,7 @@ export default function TourDetailPage() {
             <div className="tl-tourp-layout">
             <div className="tl-tourp-main">
               {tour.imageUrl && (
-                <div className="tl-tourp-hero" role="img" aria-label={tour.title} style={{ backgroundImage: `url('${tour.imageUrl}')` }}>
+                <div className="tl-tourp-hero" role="img" aria-label={tour.title} style={{ backgroundImage: `url('${cdnImage(tour.imageUrl, 1200)}')` }}>
                   {expired && <span className="tl-badge tl-badge-off">{t('tourCard.expired')}</span>}
                 </div>
               )}

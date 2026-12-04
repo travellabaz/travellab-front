@@ -1,11 +1,15 @@
 import { useState } from 'react';
+import { useAdminSeoEntry } from '../hooks/useAdminSeoText';
 
 // Generic FAQ accordion + its FAQPage JSON-LD, built from the same `items`
 // array so the visible copy and the structured data can never drift apart.
-export default function FaqSection({ tag = 'Suallar', title = 'Tez-tez verilən suallar', items }) {
+export default function FaqSection({ tag = 'Suallar', title = 'Tez-tez verilən suallar', items, admin = false }) {
   const [openIndex, setOpenIndex] = useState(null);
+  // an FAQ written in the CRM for this page takes the built-in one's place (see AdminSeoText)
+  const adminEntry = useAdminSeoEntry();
+  const replaced = !admin && (adminEntry?.faq.length ?? 0) > 0;
 
-  if (!items || items.length === 0) return null;
+  if (replaced || !items || items.length === 0) return null;
 
   const faqLd = {
     '@context': 'https://schema.org',

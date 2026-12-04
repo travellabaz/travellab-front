@@ -13,7 +13,9 @@ import { getParentBySlug, getSubcategory, tourParentSlug, tourSubSlug, filterTou
 import { getFlightRouteBySlug } from '../data/flightRoutes';
 import { minTourPrice, priceParams, flightPrice } from '../utils/seoPrice';
 import { getProductBySku, getProductBySlug, getCategoryBySlug } from '../data/shop';
+import { adminSeoEntry } from '../data/seoTexts';
 import { isTourExpired } from '../utils/tourDate';
+import { TOUR_CATEGORIES } from '../utils/tourCategory';
 import { destinationParams, toAccusative } from '../utils/ruGrammar';
 import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from '../i18n';
 import { getLocaleFromPathname, stripLocalePrefix, buildLocalizedPath } from '../utils/locale';
@@ -142,7 +144,9 @@ export default function usePageMeta() {
     // other query-param view on this site already has.
     const isToursList = path === '/tours';
     const category = isToursList ? new URLSearchParams(location.search).get('category') || '' : null;
-    const categoryMetaKey = category || 'all';
+    // an unknown ?category= (ekzotik) falls back to the whole list's title, the way ToursPage does
+    const categoryMetaKey =
+      TOUR_CATEGORIES.find((c) => c.name.toLocaleLowerCase('az') === (category || '').toLocaleLowerCase('az'))?.name || 'all';
 
     // /events/:eventId has no dedicated meta of its own (the event's real
     // name is only known client-side, inside TicketNetworkEventsPage's own
@@ -184,6 +188,11 @@ export default function usePageMeta() {
                   : seoKey
                     ? { title: t(`seo.${seoKey}.title`), desc: t(`seo.${seoKey}.desc`) }
                     : { title: t('notFound.title') + ' — Travellab', desc: t('notFound.desc') };
+
+    // a title and description written in the CRM ("SEO mətnləri") win, the way prerender.mjs does it
+    const adminMeta = adminSeoEntry(path, lang);
+    if (adminMeta?.title) page.title = adminMeta.title;
+    if (adminMeta?.description) page.desc = adminMeta.description;
 
     const pageImage = seoKey ? PAGE_META[path === '/' ? '/' : path]?.image : undefined;
 
@@ -233,7 +242,7 @@ export default function usePageMeta() {
       lang !== DEFAULT_LANGUAGE &&
       ((!!tourIdMatch && tourIdMatch[1] !== 'search') || !!tourItineraryMatch || !!shopProductMatch);
     const searchParamsNoindex = [...new URLSearchParams(location.search).keys()].some(
-      (key) => !INDEXABLE_PARAMS.has(key) && !key.startsWith('utm_')
+      (key) => !INDEXABLE_PARAMS.has(key) && !/^(utm_|gclid$|fbclid$|gbraid$|wbraid$|yclid$|msclkid$)/.test(key)
     );
     setMeta(
       'meta-robots',

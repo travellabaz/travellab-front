@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { truncate } from '../utils/text';
+import { cdnImage } from '../utils/cdnImage';
 
 const API_BASE = 'https://backend.travellab-point.az/site-backend/v1';
 const MONTHS = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'İyun', 'İyul', 'Avq', 'Sen', 'Okt', 'Noy', 'Dek'];
@@ -137,7 +138,7 @@ export default function EventsSection({ asH1 = false }) {
                     style={{
                       fontSize: 0,
                       ...(ev.imageUrl
-                        ? { backgroundImage: `url('${ev.imageUrl}')`, backgroundSize: 'cover', backgroundPosition: 'center' }
+                        ? { backgroundImage: `url('${cdnImage(ev.imageUrl, 560)}')`, backgroundSize: 'cover', backgroundPosition: 'center' }
                         : {}),
                     }}
                   />

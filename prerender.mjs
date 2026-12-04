@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import i18next from 'i18next';
 import { PAGE_META, BASE_URL } from './src/data/pageMeta.js';
 import { writeIndexNowFiles } from './scripts/indexnow.mjs';
+import { seoTextEntry } from './src/data/seoTextEntry.js';
 import { VIZA_COUNTRIES, vizaCountrySlug } from './src/data/vizaCountries.js';
 import { TOUR_SEARCH_COUNTRIES } from './src/data/tourSearchCountries.js';
 import { TOUR_SUBCATEGORIES, TOUR_PARENT_SLUGS, getActiveSubcategories, filterToursForSubcategory, tourParentSlug, tourSubSlug } from './src/data/tourSubcategories.js';
@@ -509,6 +510,7 @@ async function main() {
     routeEntries.push({ bareRoutePath: `/shop/${category.slug}`, kind: 'shopCategory', category, langs: LANGUAGES });
   }
 
+  const ADMIN_SEO_TEXTS = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'src/data/seoTexts.json'), 'utf8'));
   let renderCount = 0;
   for (const entry of routeEntries) {
     const { bareRoutePath, kind, langs } = entry;
@@ -596,6 +598,11 @@ async function main() {
         const withImage = category.products.find((p) => p.images[0]);
         image = withImage ? withImage.images[0] : DEFAULT_OG_IMAGE;
       }
+
+      // a title and description written in the CRM ("SEO mətnləri") win over the built-in ones
+      const adminMeta = seoTextEntry(ADMIN_SEO_TEXTS, bareRoutePath, lang);
+      if (adminMeta?.title) title = adminMeta.title;
+      if (adminMeta?.description) desc = adminMeta.description;
 
       const appHtml = render(localizedRoutePath || '/');
 

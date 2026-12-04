@@ -105,7 +105,10 @@ export default function StoriesSection() {
     };
   }, []);
 
-  if (!categories || categories.length === 0) return null;
+  // while stories.json loads, an empty block of the loaded one's height holds its place, so the
+  // tours below do not jump down when it arrives (CLS)
+  if (categories === null) return <section className="tl-story-section tl-story-placeholder" aria-hidden="true" />;
+  if (categories.length === 0) return null;
 
   const recentMix = buildStoryMix(categories, RECENT_MIX_LIMIT);
 

@@ -15323,3 +15323,55 @@ body.tl-cart-open .tl-tourp-stickybar {
   margin: 12px 0 6px;
   color: var(--tl-navy);
 }
+.tl-admin-seo ul,
+.tl-admin-seo ol {
+  padding-left: 20px;
+  margin: 6px 0 12px;
+}
+.tl-admin-seo li {
+  margin: 3px 0;
+  line-height: 1.6;
+}
+
+/* CLS: the Travelpayouts form fills #tpwl-search after its script loads; its height is reserved
+   up front (measured on the live site: 405px on phones, 356px on tablets, 146px on desktop) so
+   the page below does not jump down when it appears. */
+#tpwl-search:empty {
+  min-height: 405px;
+}
+@media (min-width: 660px) {
+  #tpwl-search:empty {
+    min-height: 356px;
+  }
+}
+@media (min-width: 1085px) {
+  #tpwl-search:empty {
+    min-height: 146px;
+  }
+}
+
+/* CLS: the home tour cards come from the API after the page loads; until then grey cards of the
+   same size hold their place */
+.tl-pkg-card-skeleton {
+  height: 482px;
+  cursor: default;
+  background: var(--tl-gray-50);
+}
+.tl-pkg-card-skeleton:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--tl-gray-200);
+}
+.tl-pkg-card-skeleton .tl-pkg-img {
+  background: var(--tl-gray-100);
+}
+
+/* CLS: the stories block's height while stories.json loads (measured on the live site) */
+.tl-story-placeholder {
+  min-height: 470px;
+}
+@media (max-width: 560px) {
+  .tl-story-placeholder {
+    min-height: 456px;
+  }
+}
