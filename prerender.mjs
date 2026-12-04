@@ -416,7 +416,9 @@ function buildHreflangTags(entry, availableLangs, extraQuery = '') {
 }
 
 async function main() {
-  const { render } = await import(path.join(ssrDir, 'entry-server.js'));
+  const { render, preloadAllPosts } = await import(path.join(ssrDir, 'entry-server.js'));
+  // the blog texts are separate chunks: loaded once here, so render() has them synchronously
+  await preloadAllPosts();
   const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
   // The home route ('/') writes its prerendered output to this same
   // dist/index.html below (outDir === distDir for isHome) — but

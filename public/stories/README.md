@@ -39,3 +39,9 @@ Viewing order (see `src/utils/storyFeed.js`): each time a category is
 opened its stories are shuffled, and after every 4 of them one story from
 a random other category is shown. Endirimlər is never shuffled (it's
 sorted by nearest departure).
+
+Videos also carry a `"poster"`: one frame of the video as a small JPG next to it
+(`turistler/002.poster.jpg`). The story cards show the poster and the video loads
+only when the story is opened, so the home page stays light. Make it with
+`ffmpeg -ss 0.5 -i turistler/002.mp4 -frames:v 1 -vf scale=540:-2 -q:v 5 turistler/002.poster.jpg`.
+Without a poster the card stays empty until the story is opened.

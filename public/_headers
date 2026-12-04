@@ -1,0 +1,15 @@
+# Static files: the browser keeps them instead of asking again on every visit (PageSpeed audit).
+# /assets/* names carry a content hash, a new build gives new names: cached for a year, immutable.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos, videos and fonts keep their names when replaced, so a year would show an old photo to
+# returning visitors; 30 days, then the browser revalidates in the background.
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/stories/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/videos/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/fonts/*
+  Cache-Control: public, max-age=31536000

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Link from '../components/LocalizedLink';
-import { BLOG_POSTS, getPostBySlug, getPostsForLocale } from '../data/blog';
+import { BLOG_POSTS, getPostBySlug, getPostsForLocale, readFullPost } from '../data/blog';
 import { BLOG_CATEGORIES } from '../data/blog/categories';
 import { CATEGORY_SERVICE_LINKS } from '../data/blog/categoryServiceLinks';
 import { formatDateAz } from '../utils/date';
@@ -152,16 +152,18 @@ export default function BlogPostPage() {
     );
   }
 
+  // the text of the post (body, FAQ) is its own chunk: loads here, suspends until then
+  const { body, faq } = readFullPost(post, lang);
   const localePosts = getPostsForLocale(lang);
   const relatedPosts = localePosts.filter((p) => p.slug !== post.slug && p.category === relatedCategory).slice(0, 3);
 
-  const wordCount = post.body
+  const wordCount = body
     .filter((b) => b.type === 'p')
     .reduce((sum, b) => sum + b.text.trim().split(/\s+/).length, 0);
   // Slug collisions (two identically-worded h2s in one post) are extremely
   // unlikely given these are long-form generated articles — not worth a
   // dedupe pass for a same-page anchor.
-  const headings = post.body
+  const headings = body
     .map((b, i) => (b.type === 'h2' ? { id: slugify(b.text), text: b.text, index: i } : null))
     .filter(Boolean);
   // at the top of every post with sections: Google may show them as jump links
@@ -222,7 +224,7 @@ export default function BlogPostPage() {
             </nav>
           )}
           <div className="tl-article-body">
-            {post.body.map((block, i) => {
+            {body.map((block, i) => {
               if (block.type === 'h2') return <h2 key={i} id={slugify(block.text)}>{block.text}</h2>;
               if (block.type === 'img') {
                 return (
@@ -241,8 +243,8 @@ export default function BlogPostPage() {
             })}
           </div>
 
-          {Array.isArray(post.faq) && post.faq.length > 0 && (
-            <FaqSection tag={t('blog.faqTag')} title={t('blog.faqTitle')} items={post.faq} />
+          {Array.isArray(faq) && faq.length > 0 && (
+            <FaqSection tag={t('blog.faqTag')} title={t('blog.faqTitle')} items={faq} />
           )}
 
           {(post.tourCta || post.category === TRIP_GUIDE_CATEGORY) && (

@@ -1,12 +1,42 @@
-// Every post is a standalone JSON file under ./posts — that's what both the
-// React app (via this glob) and the plain-Node prerender script (via a
-// direct fs.readdirSync, see prerender.mjs) read from. No backend: a new
-// post is just a new file, committed and pushed like any other change.
-const modules = import.meta.glob('./posts/*.json', { eager: true });
+// Every post is a standalone JSON file under ./posts — what both the React app and the plain-Node
+// prerender script (fs.readdirSync, see prerender.mjs) read. No backend: a new post is a new file.
+// The app keeps only the posts without their texts in its main bundle (virtual:blog-meta, see
+// vite.config.js); a post's text is its own chunk, loaded when its page is shown (readFullPost).
+import BLOG_META from 'virtual:blog-meta';
 
-export const BLOG_POSTS = Object.values(modules)
-  .map((m) => m.default)
-  .sort((a, b) => new Date(b.date) - new Date(a.date));
+const FULL_POSTS = import.meta.glob('./posts/*.json');
+const fullBySlug = new Map();
+const loading = new Map();
+
+export const BLOG_POSTS = [...BLOG_META].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+function loadFullPost(slug) {
+  if (fullBySlug.has(slug)) return Promise.resolve(fullBySlug.get(slug));
+  if (!loading.has(slug)) {
+    const load = FULL_POSTS[`./posts/${slug}.json`];
+    loading.set(
+      slug,
+      (load ? load() : Promise.resolve({ default: null })).then((module) => {
+        fullBySlug.set(slug, module.default);
+        return module.default;
+      })
+    );
+  }
+  return loading.get(slug);
+}
+
+// The whole post (with its text) in that language. Not loaded yet: suspends (throws the loading
+// promise) — the post page sits in App's <Suspense>, which keeps the prerendered HTML meanwhile.
+export function readFullPost(post, locale) {
+  if (!fullBySlug.has(post.slug)) throw loadFullPost(post.slug);
+  const full = fullBySlug.get(post.slug);
+  return full ? localizePost(full, locale) : post;
+}
+
+// the prerender renders every post page synchronously: all texts are loaded before it starts
+export function preloadAllPosts() {
+  return Promise.all(BLOG_POSTS.map((post) => loadFullPost(post.slug)));
+}
 
 // Two post shapes coexist: older posts (pre-trilingual) are flat AZ-only
 // objects (title/excerpt/body directly on the post); newer posts carry an

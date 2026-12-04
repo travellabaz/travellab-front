@@ -1,3 +1,4 @@
+import { cdnImage } from '../utils/cdnImage';
 import { useTranslation } from 'react-i18next';
 
 export const HOTELS_URL = 'https://backend.travellab-point.az/site-backend/v1/go/hotels';
@@ -81,7 +82,7 @@ export default function HotelsSection({ asH1 = false }) {
           </div>
 
           <div className="tl-hotel-collage">
-            <img className="tl-hotel-collage-photo" src="/images/hotels/hero-pool.jpg" alt="" />
+            <img className="tl-hotel-collage-photo" src={cdnImage('/images/hotels/hero-pool.jpg', 900)} alt="" loading="lazy" />
 
             <div className="tl-hotel-badge-reach">
               <span className="tl-hotel-badge-reach-icon" aria-hidden="true">{FEAT_ICONS.globe}</span>
@@ -93,7 +94,7 @@ export default function HotelsSection({ asH1 = false }) {
             </div>
 
             <div className="tl-hotel-badge-photo">
-              <img src="/images/hotels/hero-room.jpg" alt="" />
+              <img src={cdnImage('/images/hotels/hero-room.jpg', 600)} alt="" loading="lazy" />
               <span className="tl-hotel-badge-photo-dash" aria-hidden="true" />
             </div>
 

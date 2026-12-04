@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Link from '../components/LocalizedLink';
 import ShopBenefitsStrip from '../components/ShopBenefitsStrip';
 import ImageCarousel from '../components/ImageCarousel';
+import { cdnImage } from '../utils/cdnImage';
 import { getBestsellerGroups, getCategories, getProductGroups, productSlug } from '../data/shop';
 
 const SPOTLIGHT_ROTATE_MS = 3200;
@@ -31,7 +32,7 @@ function CategorySpotlight({ items }) {
     <div className="tl-shop-spotlight" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <Link to={`/shop/${productSlug(current.group.defaultVariant)}`} className="tl-shop-spotlight-media" title={current.group.name}>
         {current.group.defaultVariant.images[0] && (
-          <img src={current.group.defaultVariant.images[0]} alt={current.group.name} loading="lazy" />
+          <img src={cdnImage(current.group.defaultVariant.images[0], 800)} width="800" height="800" alt={current.group.name} loading="lazy" />
         )}
         <span className="tl-shop-spotlight-badge">{current.category}</span>
       </Link>
@@ -101,7 +102,7 @@ export default function ShopSection() {
               {bestsellers.map((g) => (
                 <Link to={`/shop/${productSlug(g.defaultVariant)}`} className="tl-shop-bestseller-item" key={g.id}>
                   <span className="tl-shop-bestseller-thumb">
-                    {g.defaultVariant.images[0] && <img src={g.defaultVariant.images[0]} alt={g.name} loading="lazy" />}
+                    {g.defaultVariant.images[0] && <img src={cdnImage(g.defaultVariant.images[0], 160)} width="160" height="160" alt={g.name} loading="lazy" />}
                   </span>
                   <span>
                     <strong>{g.name}</strong>

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Link, { useLocalizedNavigate } from '../components/LocalizedLink';
 import { HOTELS_URL } from './HotelsSection';
 import { useAuth } from '../context/AuthContext';
+import { cdnImage } from '../utils/cdnImage';
 import { useModals } from '../context/ModalContext';
 
 const PILLS_SCROLL_SPEED = 0.6; // px per animation frame
@@ -143,7 +144,8 @@ export default function HeroSearch({ title, visible = true }) {
           className="tl-hero-photo"
           role="img"
           aria-label={photo.alt}
-          style={{ backgroundImage: `url('${photo.src}')` }}
+          // a phone gets an 800px photo, a desktop 1600px (see .tl-hero-photo)
+          style={{ '--hero-photo': `url('${cdnImage(photo.src, 1600)}')`, '--hero-photo-m': `url('${cdnImage(photo.src, 800)}')` }}
         />
         <div className="tl-hero-bg" />
         <div className="tl-hero-grid" />

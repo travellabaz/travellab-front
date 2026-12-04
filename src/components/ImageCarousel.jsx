@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { cdnImage } from '../utils/cdnImage';
 import Link from './LocalizedLink';
 
 const AUTO_ADVANCE_MS = 5000;
@@ -23,7 +24,7 @@ export default function ImageCarousel({ images, alt, linkTo }) {
 
   const go = (delta) => setIndex((i) => (i + delta + images.length) % images.length);
 
-  const frame = <img src={images[index]} alt={alt} />;
+  const frame = <img src={cdnImage(images[index], 900)} alt={alt} loading="lazy" />;
 
   return (
     <div className="tl-image-carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>

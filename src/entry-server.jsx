@@ -11,6 +11,8 @@ import { WishlistProvider } from './context/WishlistContext';
 import { initI18n } from './i18n';
 import { getLocaleFromPathname } from './utils/locale';
 
+export { preloadAllPosts } from './data/blog';
+
 // Used only at build time by prerender.mjs — renders each route to a
 // static HTML string so crawlers and link-preview bots (which don't run
 // JS) get real content instead of an empty <div id="root">.

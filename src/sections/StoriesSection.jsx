@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import StoryIcon from '../utils/storyIcons.jsx';
 import StoryViewer from '../components/StoryViewer';
 import { isCategoryViewed } from '../utils/storyViewed';
+import { cdnImage } from '../utils/cdnImage';
 import { API_BASE } from '../api/client';
 
 // The one category (Endirimlər) that isn't file-based content — see
@@ -166,7 +167,12 @@ export default function StoriesSection() {
                   onClick={() => openStory(categories.indexOf(category), story.id)}
                 >
                   {story.type === 'video' ? (
-                    <video src={story.media_url} className="tl-story-recent-card-media" muted preload="metadata" />
+                    story.poster ? (
+                      // a frame of the video: the video itself loads only when the story is opened
+                      <img src={cdnImage(story.poster, 360)} alt="" className="tl-story-recent-card-media" loading="lazy" />
+                    ) : (
+                      <video src={story.media_url} className="tl-story-recent-card-media" muted preload="none" />
+                    )
                   ) : (
                     <img src={story.media_url} alt="" className="tl-story-recent-card-media" loading="lazy" />
                   )}

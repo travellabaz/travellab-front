@@ -1836,8 +1836,14 @@ body:not(.tl-subpage) .tl-about-extra {
 .tl-hero-photo {
   position: absolute;
   inset: 0;
+  background-image: var(--hero-photo);
   background-size: cover;
   background-position: center;
+}
+@media (max-width: 768px) {
+  .tl-hero-photo {
+    background-image: var(--hero-photo-m);
+  }
 }
 
 .tl-hero-bg {

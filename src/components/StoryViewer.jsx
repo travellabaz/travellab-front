@@ -243,6 +243,7 @@ function StorySlide({
             <video
               ref={videoRef}
               src={story.media_url}
+              poster={story.poster}
               className="tl-story-viewer-media-el"
               muted={muted}
               playsInline

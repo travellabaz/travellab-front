@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import AdminSeoText from './components/AdminSeoText';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -162,6 +163,9 @@ export default function App() {
       <div className="tpwl-main" style={showHero ? undefined : { display: 'none' }}>
         <HeroSearch title={heroTitle} visible={showHero} />
       </div>
+      {/* a page whose code or data is still loading (a blog post's text) suspends here; on the first
+          load React keeps the prerendered HTML until it arrives */}
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/ru/*" element={<LocaleFrame lang="ru" />}>
           {localeRouteChildren()}
@@ -174,6 +178,7 @@ export default function App() {
           {localeRouteChildren()}
         </Route>
       </Routes>
+      </Suspense>
       <AdminSeoText />
       <Footer />
       <AttributionFooter />

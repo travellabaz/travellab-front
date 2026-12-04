@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import Link from './LocalizedLink';
 import ColorDots from './ColorDots';
 import { useWishlist } from '../context/WishlistContext';
+import { cdnImage, cdnSrcSet } from '../utils/cdnImage';
 import { productSlug, toCartItem } from '../data/shop';
 
 // `group` — one entry from getProductGroups(): { name, colors, variants,
@@ -19,7 +20,15 @@ export default function ProductCard({ group }) {
     <div className="tl-product-card">
       <Link to={href} className="tl-product-card-media">
         {variant.images[0] ? (
-          <img src={variant.images[0]} alt={`${group.name} - Travellab Shop`} loading="lazy" />
+          <img
+            src={cdnImage(variant.images[0], 600)}
+            srcSet={cdnSrcSet(variant.images[0], [300, 600])}
+            sizes="(max-width: 600px) 50vw, 300px"
+            width="600"
+            height="600"
+            alt={`${group.name} - Travellab Shop`}
+            loading="lazy"
+          />
         ) : (
           <span className="tl-product-card-noimg" aria-hidden="true" />
         )}
