@@ -1371,7 +1371,7 @@
     "intro": "Bakıdan ən çox uçulan istiqamətlər bir yerdə: birbaşa reys və aktarmalı uçuşlar, təxmini qiymətlər. İstiqaməti seçin — reys, uçuş müddəti və aviaşirkətlər haqqında məlumata baxın və sərfəli bileti tapın.",
     "direct": "Birbaşa reys",
     "connecting": "Aktarmalı",
-    "from": "{{price}} AZN-dan",
+    "from": "{{price}} AZN-dən",
     "searchAll": "Bütün aviabiletləri axtar"
   },
   "contact": {

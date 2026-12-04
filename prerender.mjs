@@ -15,6 +15,7 @@ import i18next from 'i18next';
 import { PAGE_META, BASE_URL } from './src/data/pageMeta.js';
 import { writeIndexNowFiles } from './scripts/indexnow.mjs';
 import { seoTextEntry } from './src/data/seoTextEntry.js';
+import { pricedFlightMeta } from './src/utils/flightMeta.js';
 import { VIZA_COUNTRIES, vizaCountrySlug } from './src/data/vizaCountries.js';
 import { TOUR_SEARCH_COUNTRIES } from './src/data/tourSearchCountries.js';
 import { TOUR_SUBCATEGORIES, TOUR_PARENT_SLUGS, getActiveSubcategories, filterToursForSubcategory, tourParentSlug, tourSubSlug } from './src/data/tourSubcategories.js';
@@ -603,6 +604,13 @@ async function main() {
       const adminMeta = seoTextEntry(ADMIN_SEO_TEXTS, bareRoutePath, lang);
       if (adminMeta?.title) title = adminMeta.title;
       if (adminMeta?.description) desc = adminMeta.description;
+      // the SEO team's flight title/description get the fresh Travelpayouts price (their format)
+      if (kind === 'flightRoute' && adminMeta) {
+        const city = t(`flightCities.${entry.flightRoute.cityKey}`, entry.flightRoute.cityKey);
+        const priced = pricedFlightMeta(entry.flightRoute, lang, city, adminMeta.title, adminMeta.description);
+        if (priced?.title) title = priced.title;
+        if (priced?.desc) desc = priced.desc;
+      }
 
       const appHtml = render(localizedRoutePath || '/');
 

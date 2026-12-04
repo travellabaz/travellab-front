@@ -14,6 +14,7 @@ import { getFlightRouteBySlug } from '../data/flightRoutes';
 import { minTourPrice, priceParams, flightPrice } from '../utils/seoPrice';
 import { getProductBySku, getProductBySlug, getCategoryBySlug } from '../data/shop';
 import { adminSeoEntry } from '../data/seoTexts';
+import { pricedFlightMeta } from '../utils/flightMeta';
 import { isTourExpired } from '../utils/tourDate';
 import { TOUR_CATEGORIES } from '../utils/tourCategory';
 import { destinationParams, toAccusative } from '../utils/ruGrammar';
@@ -193,6 +194,12 @@ export default function usePageMeta() {
     const adminMeta = adminSeoEntry(path, lang);
     if (adminMeta?.title) page.title = adminMeta.title;
     if (adminMeta?.description) page.desc = adminMeta.description;
+    if (flightRoute && adminMeta) {
+      const city = t(`flightCities.${flightRoute.cityKey}`, flightRoute.cityKey);
+      const priced = pricedFlightMeta(flightRoute, lang, city, adminMeta.title, adminMeta.description);
+      if (priced?.title) page.title = priced.title;
+      if (priced?.desc) page.desc = priced.desc;
+    }
 
     const pageImage = seoKey ? PAGE_META[path === '/' ? '/' : path]?.image : undefined;
 

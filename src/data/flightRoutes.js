@@ -107,6 +107,16 @@ export function routePriceFromAzn(route) {
   return route.priceFromAzn ?? null;
 }
 
+// a Travelpayouts fare no older than 3 days, or null: the CRM title/description of a route carry
+// a price only when it is this fresh (src/utils/flightMeta.js)
+const API_PRICE_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
+export function freshApiPriceAzn(route, now = Date.now()) {
+  if (!route || FLIGHT_PRICES.source !== 'travelpayouts' || !FLIGHT_PRICES.fetchedAt) return null;
+  if (now - new Date(FLIGHT_PRICES.fetchedAt).getTime() > API_PRICE_MAX_AGE_MS) return null;
+  const amount = FLIGHT_PRICES.prices?.[route.iata];
+  return amount ? Math.round(amount) : null;
+}
+
 export function getFlightRouteBySlug(slug) {
   return FLIGHT_ROUTES.find((r) => r.slug === slug) || null;
 }
