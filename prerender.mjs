@@ -19,6 +19,7 @@ import { TOUR_SEARCH_COUNTRIES } from './src/data/tourSearchCountries.js';
 import { TOUR_SUBCATEGORIES, TOUR_PARENT_SLUGS, getActiveSubcategories, filterToursForSubcategory, tourParentSlug, tourSubSlug } from './src/data/tourSubcategories.js';
 import { FLIGHT_ROUTES } from './src/data/flightRoutes.js';
 import { truncate, withPlainTitle } from './src/utils/text.js';
+import { minTourPrice, priceParams, flightPrice } from './src/utils/seoPrice.js';
 import { destinationParams, toAccusative } from './src/utils/ruGrammar.js';
 import { slugify } from './src/utils/slugify.js';
 import { isTourExpired } from './src/utils/tourDate.js';
@@ -548,13 +549,18 @@ async function main() {
         image = DEFAULT_OG_IMAGE;
       } else if (kind === 'tourSubcategory') {
         const place = t(`tourSubcategoryLabels.${entry.sub.name}`, entry.sub.name);
-        title = t('seo.tourSubcategoryTitle', { place });
-        desc = t('seo.tourSubcategoryDesc', { place });
+        // the lowest live price in the title (SEO roadmap p.4); without one, the plain title
+        const priced = priceParams(minTourPrice(filterToursForSubcategory(activeTours, entry.parentName, entry.sub)));
+        title = priced ? t('seo.tourSubcategoryTitlePrice', { place, ...priced }) : t('seo.tourSubcategoryTitle', { place });
+        desc = priced ? t('seo.tourSubcategoryDescPrice', { place, ...priced }) : t('seo.tourSubcategoryDesc', { place });
         image = DEFAULT_OG_IMAGE;
       } else if (kind === 'flightRoute') {
         const destinationName = t(`flightCities.${entry.flightRoute.cityKey}`, entry.flightRoute.cityKey);
-        title = t('seo.flightRouteTitle', { origin: t('flights.baku'), destination: destinationName });
-        desc = t('seo.flightRouteDesc', { destination: destinationName });
+        const priced = priceParams(flightPrice(entry.flightRoute));
+        title = priced
+          ? t('seo.flightRouteTitlePrice', { origin: t('flights.baku'), destination: destinationName, ...priced })
+          : t('seo.flightRouteTitle', { origin: t('flights.baku'), destination: destinationName });
+        desc = priced ? t('seo.flightRouteDescPrice', { destination: destinationName, ...priced }) : t('seo.flightRouteDesc', { destination: destinationName });
         image = DEFAULT_OG_IMAGE;
       } else if (kind === 'tour') {
         tour = toursById[entry.tourId];

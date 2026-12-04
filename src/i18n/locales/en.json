@@ -1060,6 +1060,10 @@
     "flightRouteDesc": "Flight prices, travel time and frequency from Baku to {{destination}}. Find the best deal with Travellab and book now!",
     "tourSubcategoryTitle": "{{place}} Tour - Affordable Packages | Travellab",
     "tourSubcategoryDesc": "Affordable tour packages from Baku to {{place}}. Flight, hotel and transfer included. Book now!",
+    "tourSubcategoryTitlePrice": "{{place}} Tour from {{price}} | Travellab",
+    "tourSubcategoryDescPrice": "Tours from Baku to {{place}} from {{price}}. Flight, hotel and transfer included. Message us on WhatsApp to book your place!",
+    "flightRouteTitlePrice": "{{origin}}–{{destination}} Flights from {{price}} | Travellab",
+    "flightRouteDescPrice": "Flights from Baku to {{destination}} from {{price}}. Travel time, frequency and airlines. Find the best fare with Travellab!",
     "flightRoutes": {
       "title": "Flights from Baku — 30 routes and prices | Travellab",
       "desc": "Flights from Baku to Istanbul, Dubai, Antalya, Moscow and 30 more routes: direct and connecting flights, prices. Good-value tickets with Travellab."

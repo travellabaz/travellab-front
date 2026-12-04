@@ -9,8 +9,9 @@ import { truncate } from '../utils/text';
 import { getVizaCountryBySlug, vizaCountrySlug } from '../data/vizaCountries';
 import { getTourSearchCountryBySlug } from '../data/tourSearchCountries';
 import { isPathIndexedInLang } from '../data/pageLangs';
-import { getParentBySlug, getSubcategory, tourParentSlug, tourSubSlug } from '../data/tourSubcategories';
+import { getParentBySlug, getSubcategory, tourParentSlug, tourSubSlug, filterToursForSubcategory } from '../data/tourSubcategories';
 import { getFlightRouteBySlug } from '../data/flightRoutes';
+import { minTourPrice, priceParams, flightPrice } from '../utils/seoPrice';
 import { getProductBySku } from '../data/shop';
 import { isTourExpired } from '../utils/tourDate';
 import { destinationParams, toAccusative } from '../utils/ruGrammar';
@@ -115,6 +116,9 @@ export default function usePageMeta() {
     const tourSubParent = tourSubMatch ? getParentBySlug(tourSubMatch[1]) : null;
     const tourSub = tourSubParent ? getSubcategory(tourSubParent, tourSubMatch[2]) : null;
     const tourSubPlace = tourSub ? t(`tourSubcategoryLabels.${tourSub.name}`, tourSub.name) : null;
+    // the lowest live price in the title, as prerender.mjs writes it
+    const tourSubPriced = tourSub ? priceParams(minTourPrice(filterToursForSubcategory(tours, tourSubParent, tourSub))) : null;
+    const flightPriced = flightRoute ? priceParams(flightPrice(flightRoute)) : null;
     const tourSubParentLabel = tourSubParent ? t(`tourCategoryLabels.${tourSubParent}`) : null;
     const tourSubPath = (l) =>
       tourSub && tourSubParent ? `/tours/${tourParentSlug(tourSubParent, l)}/${tourSubSlug(tourSub, l)}` : null;
@@ -148,9 +152,13 @@ export default function usePageMeta() {
                   desc: t('seo.tourSearchCountryDesc', { ...destinationParams(tourSearchCountryName, lang), defaultValue: '' }),
                 }
               : flightRoute
-                ? { title: t('seo.flightRouteTitle', { origin: t('flights.baku'), destination: flightRouteDestination, defaultValue: `${flightRouteDestination} — Travellab` }), desc: t('seo.flightRouteDesc', { destination: flightRouteDestination, defaultValue: '' }) }
+                ? flightPriced
+                  ? { title: t('seo.flightRouteTitlePrice', { origin: t('flights.baku'), destination: flightRouteDestination, ...flightPriced }), desc: t('seo.flightRouteDescPrice', { destination: flightRouteDestination, ...flightPriced }) }
+                  : { title: t('seo.flightRouteTitle', { origin: t('flights.baku'), destination: flightRouteDestination, defaultValue: `${flightRouteDestination} — Travellab` }), desc: t('seo.flightRouteDesc', { destination: flightRouteDestination, defaultValue: '' }) }
                 : tourSub
-                ? { title: t('seo.tourSubcategoryTitle', { place: tourSubPlace }), desc: t('seo.tourSubcategoryDesc', { place: tourSubPlace }) }
+                ? tourSubPriced
+                  ? { title: t('seo.tourSubcategoryTitlePrice', { place: tourSubPlace, ...tourSubPriced }), desc: t('seo.tourSubcategoryDescPrice', { place: tourSubPlace, ...tourSubPriced }) }
+                  : { title: t('seo.tourSubcategoryTitle', { place: tourSubPlace }), desc: t('seo.tourSubcategoryDesc', { place: tourSubPlace }) }
                 : isToursList
                   ? { title: t(`tourCategoryMeta.${categoryMetaKey}.title`), desc: t(`tourCategoryMeta.${categoryMetaKey}.desc`) }
                   : seoKey

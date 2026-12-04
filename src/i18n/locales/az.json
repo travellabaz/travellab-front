@@ -1060,6 +1060,10 @@
     "flightRouteDesc": "Bakıdan {{destination}} istiqamətinə aviabilet qiymətləri, uçuş müddəti və reys tezliyi haqqında məlumat. Ən sərfəli təklifi Travellab ilə indi tapın və bron edin!",
     "tourSubcategoryTitle": "{{place}} Turu - Sərfəli Paketlər | Travellab",
     "tourSubcategoryDesc": "{{place}} üçün Bakıdan sərfəli tur paketləri. Aviabilet, otel və transfer daxil. İndi bron edin!",
+    "tourSubcategoryTitlePrice": "{{place}} turu — {{price}}-{{suffix}} | Travellab",
+    "tourSubcategoryDescPrice": "{{place}} turları Bakıdan {{price}}-{{suffix}} başlayan qiymətlərlə. Aviabilet, otel və transfer daxil. WhatsApp-a yazın, yer saxlayaq!",
+    "flightRouteTitlePrice": "{{origin}}-{{destination}} aviabiletləri — {{price}}-{{suffix}} | Travellab",
+    "flightRouteDescPrice": "Bakıdan {{destination}} aviabiletləri {{price}}-{{suffix}} başlayır. Uçuş müddəti, reys tezliyi və aviaşirkətlər. Ən sərfəli bileti Travellab-da tapın!",
     "flightRoutes": {
       "title": "Bakıdan aviabiletlər — 30 istiqamət, qiymətlər | Travellab",
       "desc": "Bakıdan İstanbul, Dubay, Antalya, Moskva və digər 30 istiqamətə aviabiletlər: birbaşa reyslər, aktarmalar, qiymətlər. Sərfəli bilet üçün Travellab."

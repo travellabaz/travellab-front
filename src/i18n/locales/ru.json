@@ -1060,6 +1060,10 @@
     "flightRouteDesc": "Цены на авиабилеты, время в пути и частота рейсов из Баку в {{destination}}. Найдите самое выгодное предложение с Travellab прямо сейчас!",
     "tourSubcategoryTitle": "Тур в {{place}} - выгодные пакеты | Travellab",
     "tourSubcategoryDesc": "Выгодные турпакеты из Баку в {{place}}. Авиабилет, отель и трансфер включены. Бронируйте сейчас!",
+    "tourSubcategoryTitlePrice": "Тур в {{place}} — от {{price}} | Travellab",
+    "tourSubcategoryDescPrice": "Туры из Баку в {{place}} от {{price}}. Авиабилет, отель и трансфер включены. Напишите в WhatsApp — забронируем место!",
+    "flightRouteTitlePrice": "Авиабилеты {{origin}}–{{destination}} от {{price}} | Travellab",
+    "flightRouteDescPrice": "Авиабилеты из Баку в {{destination}} от {{price}}. Время в пути, частота рейсов и авиакомпании. Найдите самый выгодный билет на Travellab!",
     "flightRoutes": {
       "title": "Авиабилеты из Баку — 30 направлений, цены | Travellab",
       "desc": "Авиабилеты из Баку в Стамбул, Дубай, Анталию, Москву и ещё 30 направлений: прямые рейсы, пересадки, цены. Выгодные билеты с Travellab."
