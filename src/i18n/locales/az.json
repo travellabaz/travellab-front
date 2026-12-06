@@ -1380,5 +1380,19 @@
     "waHero": "WhatsApp-da yazın",
     "call": "Zəng edin: +994 51 343 36 65"
   },
-  "seoFaqTitle": "Tez-tez verilən suallar"
+  "seoFaqTitle": "Tez-tez verilən suallar",
+  "tourRoute": {
+    "priceFrom": "{{price}}-{{suffix}}",
+    "datesTitle": "Yaxın tarixlər və qiymətlər",
+    "noDatesTitle": "Tarix və qiyməti hesablayaq",
+    "noDatesDesc": "Hazırda bu turun açıq tarixi yoxdur. WhatsApp-a yazın, menecerimiz sizə uyğun tarixləri və qiyməti hesablasın.",
+    "usualMonths": "Bu tur adətən bu aylarda təşkil olunur: {{months}}.",
+    "waButton": "WhatsApp-a yazın",
+    "waMessage": "Salam, {{name}} ilə maraqlanıram.",
+    "waMessageQuote": "Salam, {{name}} üçün tarix və qiyməti hesablaya bilərsiniz?",
+    "programTitle": "Proqram",
+    "notIncludedTitle": "Qiymətə daxil deyil",
+    "titleSuffix": "turu",
+    "hotelsTitle": "Otellər"
+  }
 }

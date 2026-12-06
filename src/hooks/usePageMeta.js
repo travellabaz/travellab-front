@@ -15,6 +15,8 @@ import { minTourPrice, priceParams, flightPrice } from '../utils/seoPrice';
 import { getProductBySku, getProductBySlug, getCategoryBySlug } from '../data/shop';
 import { adminSeoEntry } from '../data/seoTexts';
 import { pricedFlightMeta } from '../utils/flightMeta';
+import { getLiveRoute } from '../data/tourRoutes';
+import { tourRouteMeta } from '../utils/tourRouteMeta';
 import { isTourExpired } from '../utils/tourDate';
 import { TOUR_CATEGORIES } from '../utils/tourCategory';
 import { destinationParams, toAccusative } from '../utils/ruGrammar';
@@ -95,7 +97,9 @@ export default function usePageMeta() {
     // (an old link) points its canonical + og:url at /en/blog/<en-slug>.
     const blogPath = rawPost ? `/blog/${postSlugForLocale(rawPost, lang)}` : null;
     const tourIdMatch = /^\/tours\/([^/]+)$/.exec(path);
-    const tour = tourIdMatch ? tours.find((t) => String(t.id) === tourIdMatch[1]) : null;
+    // a permanent tour route page (/tours/istanbul-turu), see TourIdPage
+    const tourRoute = tourIdMatch ? getLiveRoute(tourIdMatch[1]) : null;
+    const tour = tourIdMatch && !tourRoute ? tours.find((t) => String(t.id) === tourIdMatch[1]) : null;
     const tourItineraryMatch = /^\/tours\/([^/]+)\/itinerary$/.exec(path);
     const tourForItinerary = tourItineraryMatch ? tours.find((t) => String(t.id) === tourItineraryMatch[1]) : null;
     const tourItineraryNotFound = !!tourItineraryMatch && !toursLoading && !tourForItinerary;
@@ -112,7 +116,7 @@ export default function usePageMeta() {
     // Server-side (prerender.mjs) already 301s a stale tour ID at build
     // time; this covers the same case for any visit that lands on this ID
     // between builds, once the client confirms it's really gone.
-    const tourNotFound = !!tourIdMatch && !toursLoading && !tour;
+    const tourNotFound = !!tourIdMatch && !tourRoute && !toursLoading && !tour;
     const vizaCountryMatch = /^\/viza\/([^/]+)$/.exec(path);
     const vizaCountry = vizaCountryMatch ? getVizaCountryBySlug(vizaCountryMatch[1]) : null;
     const vizaCountryName = vizaCountry ? t(`countries.${vizaCountry.name}`, vizaCountry.name) : null;
@@ -155,7 +159,9 @@ export default function usePageMeta() {
     // "page not found" default every other unmatched path gets.
     const isEventDetail = /^\/events\/[^/]+$/.test(path);
     const seoKey = SEO_KEY_BY_PATH[path] || (isEventDetail ? 'events' : undefined);
-    const page = post
+    const page = tourRoute
+      ? tourRouteMeta(tourRoute, lang, lang === 'ru' ? tourRoute.introRu : tourRoute.introAz)
+      : post
       ? { title: `${post.title} — Travellab`, desc: post.metaDescription || post.excerpt }
       : tour
         ? { title: tour.metaTitle || `${tour.title} — Travellab`, desc: tour.metaDescription || truncate(tour.description, 160) }
@@ -207,7 +213,9 @@ export default function usePageMeta() {
     const canonicalBarePath = blogPath || vizaPath || tourSubPath(lang) || path;
     const localizedPath = buildLocalizedPath(canonicalBarePath, lang);
     const pageUrl = BASE_URL + (localizedPath === '' ? '/' : localizedPath);
-    const image = post
+    const image = tourRoute && tourRoute.image
+      ? tourRoute.image
+      : post
       ? (post.coverImage.startsWith('http') ? post.coverImage : BASE_URL + post.coverImage)
       : tour && tour.imageUrl
         ? tour.imageUrl
@@ -247,7 +255,7 @@ export default function usePageMeta() {
     // only the analytics tags (utm_*) keep a page indexable
     const azOnlyNoindex =
       lang !== DEFAULT_LANGUAGE &&
-      ((!!tourIdMatch && tourIdMatch[1] !== 'search') || !!tourItineraryMatch || !!shopProductMatch);
+      ((!!tourIdMatch && !tourRoute && tourIdMatch[1] !== 'search') || !!tourItineraryMatch || !!shopProductMatch);
     const searchParamsNoindex = [...new URLSearchParams(location.search).keys()].some(
       (key) => !INDEXABLE_PARAMS.has(key) && !/^(utm_|gclid$|fbclid$|gbraid$|wbraid$|yclid$|msclkid$)/.test(key)
     );

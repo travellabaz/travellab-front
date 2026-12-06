@@ -9,7 +9,8 @@ import { ToursProvider } from './context/ToursContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { initI18n } from './i18n';
-import { getLocaleFromPathname } from './utils/locale';
+import { getLocaleFromPathname, stripLocalePrefix } from './utils/locale';
+import { getLiveRoute, preloadRoute } from './data/tourRoutes';
 import './styles/global.css';
 
 const root = document.getElementById('root');
@@ -45,8 +46,15 @@ const app = (
 // prerender.mjs) — hydrate it instead of throwing it away. Routes that
 // weren't prerendered (there shouldn't be any, but just in case) fall
 // back to a plain client render.
-if (root.hasChildNodes()) {
-  hydrateRoot(root, app);
-} else {
-  createRoot(root).render(app);
-}
+// A tour route page's data is its own chunk: loaded before hydrating, so the page renders at once
+// instead of suspending while the providers already update (React error #421 on slow phones).
+const routeMatch = /^\/tours\/([^/]+)\/?$/.exec(stripLocalePrefix(window.location.pathname));
+const ready = routeMatch && getLiveRoute(routeMatch[1]) ? preloadRoute(routeMatch[1]).catch(() => {}) : Promise.resolve();
+
+ready.then(() => {
+  if (root.hasChildNodes()) {
+    hydrateRoot(root, app);
+  } else {
+    createRoot(root).render(app);
+  }
+});

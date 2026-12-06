@@ -1392,5 +1392,19 @@
     "waHero": "Написать в WhatsApp",
     "call": "Позвонить: +994 51 343 36 65"
   },
-  "seoFaqTitle": "Часто задаваемые вопросы"
+  "seoFaqTitle": "Часто задаваемые вопросы",
+  "tourRoute": {
+    "priceFrom": "от {{price}}",
+    "datesTitle": "Ближайшие даты и цены",
+    "noDatesTitle": "Рассчитаем даты и цену",
+    "noDatesDesc": "Сейчас открытых дат по этому туру нет. Напишите в WhatsApp — менеджер подберёт даты и рассчитает цену.",
+    "usualMonths": "Обычно этот тур проходит в эти месяцы: {{months}}.",
+    "waButton": "Написать в WhatsApp",
+    "waMessage": "Здравствуйте, интересует {{name}}.",
+    "waMessageQuote": "Здравствуйте, можете рассчитать даты и цену: {{name}}?",
+    "programTitle": "Программа",
+    "notIncludedTitle": "Не входит в цену",
+    "titleSuffix": "тур",
+    "hotelsTitle": "Отели"
+  }
 }

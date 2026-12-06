@@ -4,8 +4,8 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "node scripts/flight-prices.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node prerender.mjs",
+    "dev": "node scripts/tour-routes.mjs && vite",
+    "build": "node scripts/flight-prices.mjs && node scripts/tour-routes.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node prerender.mjs",
     "build:client-only": "vite build",
     "preview": "vite preview"
   },

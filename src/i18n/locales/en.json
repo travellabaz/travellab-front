@@ -1384,5 +1384,19 @@
     "waHero": "Message us on WhatsApp",
     "call": "Call: +994 51 343 36 65"
   },
-  "seoFaqTitle": "Frequently asked questions"
+  "seoFaqTitle": "Frequently asked questions",
+  "tourRoute": {
+    "priceFrom": "from {{price}}",
+    "datesTitle": "Upcoming dates and prices",
+    "noDatesTitle": "Let us quote dates and price",
+    "noDatesDesc": "There are no open dates for this tour right now. Write to us on WhatsApp and a manager will quote dates and a price.",
+    "usualMonths": "This tour usually runs in: {{months}}.",
+    "waButton": "Write on WhatsApp",
+    "waMessage": "Hello, I am interested in {{name}}.",
+    "waMessageQuote": "Hello, could you quote dates and a price for {{name}}?",
+    "programTitle": "Programme",
+    "notIncludedTitle": "Not included",
+    "titleSuffix": "tour",
+    "hotelsTitle": "Hotels"
+  }
 }

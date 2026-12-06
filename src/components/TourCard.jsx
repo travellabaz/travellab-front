@@ -9,6 +9,7 @@ import { extractMinPrice, formatPrice, calcReward, formatPoints, calcBalanceDisc
 import { isTourExpired } from '../utils/tourDate';
 import { toTourCartItem } from '../utils/tourCartItem';
 import { cdnImage } from '../utils/cdnImage';
+import { tourHref } from '../data/tourRoutes';
 
 export default function TourCard({ tour }) {
   const { t } = useTranslation();
@@ -25,7 +26,7 @@ export default function TourCard({ tour }) {
   return (
     <div
       className={`tl-pkg-card${expired ? ' tl-pkg-card-expired' : ''}`}
-      onClick={() => navigate(`/tours/${tour.id}`)}
+      onClick={() => navigate(tourHref(tour.id))}
     >
       <div
         className="tl-pkg-img"
@@ -84,7 +85,7 @@ export default function TourCard({ tour }) {
         )}
         <div className="tl-pkg-actions">
           <Link
-            to={`/tours/${tour.id}`}
+            to={tourHref(tour.id)}
             className="tl-btn-book"
             style={{ border: 'none', cursor: 'pointer', background: 'var(--tl-gray-100)', color: 'var(--tl-navy)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
             onClick={(e) => e.stopPropagation()}

@@ -2,6 +2,9 @@
 // Google showed /en/labpoint to Azerbaijani searchers instead of the AZ page.
 // Read by prerender.mjs and usePageMeta.js.
 import { getFlightRouteBySlug } from './flightRoutes.js';
+import TOUR_ROUTES from './generated/tourRoutes.js';
+
+const LIVE_ROUTE_SLUGS = new Set(TOUR_ROUTES.live.map((route) => route.slug));
 export const NOINDEX_LANGS_BY_PATH = {
   '/labpoint': ['en'],
 };
@@ -14,6 +17,16 @@ function isThinFlightRoutePage(barePath, lang) {
   return !!route && lang === 'en' && route.durationMin == null;
 }
 
+// a tour route page is written in AZ and RU only
+function isEnglishTourRoutePage(barePath, lang) {
+  const match = /^\/tours\/([^/]+)$/.exec(barePath);
+  return lang === 'en' && !!match && LIVE_ROUTE_SLUGS.has(match[1]);
+}
+
 export function isPathIndexedInLang(barePath, lang) {
-  return !(NOINDEX_LANGS_BY_PATH[barePath] || []).includes(lang) && !isThinFlightRoutePage(barePath, lang);
+  return (
+    !(NOINDEX_LANGS_BY_PATH[barePath] || []).includes(lang) &&
+    !isThinFlightRoutePage(barePath, lang) &&
+    !isEnglishTourRoutePage(barePath, lang)
+  );
 }

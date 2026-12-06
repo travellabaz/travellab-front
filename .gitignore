@@ -11,3 +11,6 @@ npm-debug.log*
 
 # Local Netlify folder
 .netlify
+
+# written before every build (scripts/tour-routes.mjs)
+src/data/generated

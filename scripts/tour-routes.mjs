@@ -1,0 +1,131 @@
+// The permanent tour route pages (/tours/{slug}) as this build shows them, from site-backend's
+// /v1/tours/routes, written to src/data/generated before the build:
+//  - tourRoutes.js: the live routes (no texts), every old post id -> its route or archive page
+//  - tourRoutes/<slug>.json: one route's page (texts, departures, photos), loaded by its page only
+// A route is live when the SEO team's filter keeps it AND its AZ/RU texts are written and checked.
+// Until then its page is not built and its old /tours/{id} pages stay as they are; the build that
+// finds its texts switches everything at once: the page, the 301s, the sitemap and the cards.
+// The API failing fails the build, so Netlify keeps serving the previous deploy.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { TOUR_SEARCH_COUNTRIES } from '../src/data/tourSearchCountries.js';
+import { slugify } from '../src/utils/slugify.js';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_DIR = path.join(ROOT, 'src/data/generated');
+const API = 'https://backend.travellab-point.az/site-backend';
+// the concert/sport selections a past event leads to, once they exist (SEO brief 3.5 D)
+const SELECTION_PATHS = {};
+
+function countryPath(countryAz) {
+  const wanted = slugify(countryAz || '');
+  const country = TOUR_SEARCH_COUNTRIES.find((c) => c.slug === wanted || slugify(c.nameAz) === wanted || c.nameAz === countryAz);
+  return country ? `/tours/search/${country.slug}` : '/tours';
+}
+
+function archivePath(target) {
+  if (!target) return '/tours';
+  const [kind, value] = [target.slice(0, target.indexOf(':')), target.slice(target.indexOf(':') + 1)];
+  if (kind === 'path') return value;
+  if (kind === 'country') return countryPath(value);
+  if (kind === 'selection') return SELECTION_PATHS[value] || '/tours';
+  return '/tours';
+}
+
+// two posts of one trip often repeat its dates: one row per date range, with the lowest prices
+function uniqueDepartures(departures) {
+  const byDates = new Map();
+  for (const d of departures) {
+    const key = `${d.startDate}|${d.endDate}`;
+    const low = (prices) => Math.min(...(Array.isArray(prices) ? prices : []).map((p) => p.amount || Infinity));
+    const seen = byDates.get(key);
+    if (!seen || low(d.prices) < low(seen.prices)) byDates.set(key, d);
+  }
+  return [...byDates.values()];
+}
+
+const json = (value) => {
+  if (!value) return null;
+  if (typeof value === 'object') return value;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
+};
+
+async function main() {
+  const res = await fetch(`${API}/v1/tours/routes`);
+  if (!res.ok) throw new Error(`tour routes request failed: ${res.status}`);
+  const routes = await res.json();
+  if (!Array.isArray(routes) || routes.length === 0) throw new Error('tour routes: empty answer');
+
+  fs.rmSync(OUT_DIR, { recursive: true, force: true });
+  fs.mkdirSync(path.join(OUT_DIR, 'tourRoutes'), { recursive: true });
+
+  const live = [];
+  const postToRoute = {};
+  const archive = {};
+  for (const route of routes) {
+    const contentAz = json(route.contentAz);
+    const contentRu = json(route.contentRu);
+    if (route.keep && route.indexable && contentAz && contentRu) {
+      const images = (route.images || []).map((src) => (src.startsWith('http') ? src : API + src));
+      live.push({
+        slug: route.slug,
+        type: route.type,
+        nameAz: route.nameAz,
+        nameRu: route.nameRu || route.nameAz,
+        countryAz: route.countryAz,
+        countryPath: countryPath(route.countryAz),
+        eventName: route.eventName,
+        state: route.state,
+        minPrice: route.minPrice || null,
+        image: images[0] || null,
+        introAz: contentAz.intro || '',
+        introRu: contentRu.intro || '',
+        updatedAt: route.updatedAt,
+      });
+      for (const id of route.postIds || []) postToRoute[id] = route.slug;
+      const page = {
+        slug: route.slug,
+        type: route.type,
+        nameAz: route.nameAz,
+        nameRu: route.nameRu || route.nameAz,
+        countryAz: route.countryAz,
+        countryPath: countryPath(route.countryAz),
+        places: route.places || [],
+        eventName: route.eventName,
+        state: route.state,
+        months: route.months,
+        monthsRu: route.monthsRu,
+        holidays: route.holidays || [],
+        departures: uniqueDepartures(route.departures || []),
+        minPrice: route.minPrice || null,
+        images,
+        updatedAt: route.updatedAt,
+        az: contentAz,
+        ru: contentRu,
+      };
+      fs.writeFileSync(path.join(OUT_DIR, 'tourRoutes', `${route.slug}.json`), JSON.stringify(page));
+    } else if (!route.keep) {
+      const target = archivePath(route.archiveTarget);
+      for (const id of route.postIds || []) archive[id] = target;
+    }
+  }
+  const index = { fetchedAt: new Date().toISOString(), live, postToRoute, archive };
+  fs.writeFileSync(
+    path.join(OUT_DIR, 'tourRoutes.js'),
+    `// written by scripts/tour-routes.mjs on every build\nexport default ${JSON.stringify(index, null, 1)};\n`
+  );
+  console.log(
+    `tour routes: ${live.length} live of ${routes.length} (${routes.filter((r) => r.keep).length} kept), ` +
+      `${Object.keys(postToRoute).length} posts lead to a route, ${Object.keys(archive).length} to an archive page`
+  );
+}
+
+main().catch((err) => {
+  console.error('tour routes:', err.message);
+  process.exit(1);
+});

@@ -16,6 +16,8 @@ import { PAGE_META, BASE_URL } from './src/data/pageMeta.js';
 import { writeIndexNowFiles } from './scripts/indexnow.mjs';
 import { seoTextEntry } from './src/data/seoTextEntry.js';
 import { pricedFlightMeta } from './src/utils/flightMeta.js';
+import TOUR_ROUTES from './src/data/generated/tourRoutes.js';
+import { tourRouteMeta, tourRouteHeading } from './src/utils/tourRouteMeta.js';
 import { VIZA_COUNTRIES, vizaCountrySlug } from './src/data/vizaCountries.js';
 import { TOUR_SEARCH_COUNTRIES } from './src/data/tourSearchCountries.js';
 import { TOUR_SUBCATEGORIES, TOUR_PARENT_SLUGS, getActiveSubcategories, filterToursForSubcategory, tourParentSlug, tourSubSlug } from './src/data/tourSubcategories.js';
@@ -264,13 +266,28 @@ function writeRedirects(inactiveTourIds, shopProducts, slugHistory, blogPosts, a
     );
   });
 
-  const allLines = [...inactiveLines, ...shopLines, ...blogLines, ...vizaLines, ...tourSubLines].join('\n');
+  // An old tour page whose route is live leads to the route's page, one whose route is archived to its
+  // country page or selection (SEO brief 3.5). Forced ("!"): the old page may still be prerendered
+  // somewhere in a cache; first in the file, before the plain finished-tour rules for the same ids.
+  // A route page has no EN: the English old pages lead to the AZ one.
+  const routeTarget = (target, lang) => buildLocalizedPath(target, target.startsWith('/tours/') && !target.startsWith('/tours/search') && lang === 'en' ? 'az' : lang);
+  const routeLines = [
+    ...Object.entries(TOUR_ROUTES.postToRoute).map(([id, slug]) => [id, `/tours/${slug}`]),
+    ...Object.entries(TOUR_ROUTES.archive),
+  ].flatMap(([id, target]) =>
+    LANGUAGES.flatMap((lang) => [
+      `${buildLocalizedPath(`/tours/${id}`, lang)}  ${routeTarget(target, lang)}  301!`,
+      `${buildLocalizedPath(`/tours/${id}/itinerary`, lang)}  ${routeTarget(target, lang)}  301!`,
+    ])
+  );
+  const allLines = [...routeLines, ...inactiveLines, ...shopLines, ...blogLines, ...vizaLines, ...tourSubLines].join('\n');
   // the host rules (http://travellab.az/* ...) stay first: a path 301 matched on the bare host
   // would otherwise answer first and the host redirect would be a second hop
   const hostRules = existing.split('\n').filter((line) => /^https?:\/\//.test(line));
   const rest = existing.split('\n').filter((line) => !/^https?:\/\//.test(line)).join('\n');
   const head = [...hostRules, ...(allLines ? [allLines] : [])].join('\n');
   fs.writeFileSync(redirectsPath, head ? `${head}\n${rest}` : rest);
+  console.log(`wrote ${routeLines.length} tour-route,`);
   console.log(`wrote ${inactiveLines.length} inactive-tour, ${shopLines.length} shop, ${blogLines.length} blog, ${vizaLines.length} viza and ${tourSubLines.length} tour-subcat slug redirects to dist/_redirects`);
 }
 
@@ -418,9 +435,10 @@ function buildHreflangTags(entry, availableLangs, extraQuery = '') {
 }
 
 async function main() {
-  const { render, preloadAllPosts } = await import(path.join(ssrDir, 'entry-server.js'));
+  const { render, preloadAllPosts, preloadAllRoutes } = await import(path.join(ssrDir, 'entry-server.js'));
   // the blog texts are separate chunks: loaded once here, so render() has them synchronously
   await preloadAllPosts();
+  await preloadAllRoutes();
   const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
   // The home route ('/') writes its prerendered output to this same
   // dist/index.html below (outDir === distDir for isHome) — but
@@ -488,7 +506,13 @@ async function main() {
   for (const route of FLIGHT_ROUTES) {
     routeEntries.push({ bareRoutePath: `/ucuslar/${route.slug}`, kind: 'flightRoute', flightRoute: route, langs: LANGUAGES });
   }
+  // the permanent tour route pages (AZ/RU), live once their texts are written (scripts/tour-routes.mjs)
+  for (const route of TOUR_ROUTES.live) {
+    routeEntries.push({ bareRoutePath: `/tours/${route.slug}`, kind: 'tourRoute', route, langs: ['az', 'ru'] });
+  }
   for (const tour of activeTours) {
+    // an old tour page whose route is live or archived is a 301 now (writeRedirects), not a page
+    if (TOUR_ROUTES.postToRoute[String(tour.id)] || TOUR_ROUTES.archive[String(tour.id)]) continue;
     routeEntries.push({ bareRoutePath: `/tours/${tour.id}`, kind: 'tour', tourId: String(tour.id), langs: LANGUAGES });
     // Itinerary page follows the exact same lifecycle as the product page
     // (both live only while the tour is still in activeTours) — it just
@@ -567,6 +591,9 @@ async function main() {
           : t('seo.flightRouteTitle', { origin: t('flights.baku'), destination: destinationName });
         desc = priced ? t('seo.flightRouteDescPrice', { destination: destinationName, ...priced }) : t('seo.flightRouteDesc', { destination: destinationName });
         image = DEFAULT_OG_IMAGE;
+      } else if (kind === 'tourRoute') {
+        ({ title, desc } = tourRouteMeta(entry.route, lang, lang === 'ru' ? entry.route.introRu : entry.route.introAz));
+        image = entry.route.image || DEFAULT_OG_IMAGE;
       } else if (kind === 'tour') {
         tour = toursById[entry.tourId];
         title = tour.metaTitle || `${tour.title} — Travellab`;
@@ -645,7 +672,13 @@ async function main() {
       const breadcrumbItems = [{ name: t('breadcrumb.home'), url: homeHref }];
       if (kind === 'blog') {
         breadcrumbItems.push({ name: t('footer.blog'), url: `${BASE_URL}${buildLocalizedPath('/blog', lang)}` }, { name: post.title, url: pageUrl });
-      } else if (kind === 'tour') {
+      } else if (kind === 'tourRoute') {
+        breadcrumbItems.push({ name: t('nav.tours'), url: `${BASE_URL}${buildLocalizedPath('/tours', lang)}` });
+        if (entry.route.countryPath && entry.route.countryPath !== '/tours') {
+          breadcrumbItems.push({ name: entry.route.countryAz, url: `${BASE_URL}${buildLocalizedPath(entry.route.countryPath, lang)}` });
+        }
+        breadcrumbItems.push({ name: tourRouteHeading(entry.route, lang), url: pageUrl });
+     } else if (kind === 'tour') {
         breadcrumbItems.push({ name: t('nav.tours'), url: `${BASE_URL}${buildLocalizedPath('/tours', lang)}` }, { name: tour.title, url: pageUrl });
       } else if (kind === 'tourItinerary') {
         breadcrumbItems.push(

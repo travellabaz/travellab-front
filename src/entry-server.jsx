@@ -12,6 +12,7 @@ import { initI18n } from './i18n';
 import { getLocaleFromPathname } from './utils/locale';
 
 export { preloadAllPosts } from './data/blog';
+export { preloadAllRoutes } from './data/tourRoutes';
 
 // Used only at build time by prerender.mjs — renders each route to a
 // static HTML string so crawlers and link-preview bots (which don't run

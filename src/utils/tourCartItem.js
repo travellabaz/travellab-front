@@ -1,4 +1,5 @@
 import { extractMinPrice } from './price';
+import { tourHref } from '../data/tourRoutes.js';
 
 // Cart/wishlist snapshot shape for a tour — mirrors data/shop's
 // toCartItem(product), kept separate since tours have no local data module
@@ -13,6 +14,6 @@ export function toTourCartItem(tour) {
     price: price ? price.amount : null,
     currency: price ? price.currency : 'AZN',
     image: tour.imageUrl || null,
-    url: `/tours/${tour.id}`,
+    url: tourHref(tour.id),
   };
 }
