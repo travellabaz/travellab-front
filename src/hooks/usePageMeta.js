@@ -210,7 +210,9 @@ export default function usePageMeta() {
     const pageImage = seoKey ? PAGE_META[path === '/' ? '/' : path]?.image : undefined;
 
     const isHome = path === '/';
-    const canonicalBarePath = blogPath || vizaPath || tourSubPath(lang) || path;
+    // an itinerary page is a part of its tour's page for Google: its canonical is the tour page
+    const itineraryTourPath = tourItineraryMatch ? `/tours/${tourItineraryMatch[1]}` : null;
+    const canonicalBarePath = blogPath || vizaPath || tourSubPath(lang) || itineraryTourPath || path;
     const localizedPath = buildLocalizedPath(canonicalBarePath, lang);
     const pageUrl = BASE_URL + (localizedPath === '' ? '/' : localizedPath);
     const image = tourRoute && tourRoute.image
@@ -290,7 +292,7 @@ export default function usePageMeta() {
         ? `/blog/${postSlugForLocale(rawPost, l)}`
         : vizaCountry
           ? `/viza/${vizaCountrySlug(vizaCountry, l)}`
-          : tourSubPath(l) || path;
+          : tourSubPath(l) || itineraryTourPath || path;
     document.querySelectorAll('link[data-hreflang]').forEach((el) => el.remove());
     availableLangs.forEach((l) => {
       const href = BASE_URL + (buildLocalizedPath(hreflangBarePath(l), l) || '/');

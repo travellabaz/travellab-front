@@ -645,7 +645,9 @@ async function main() {
       html = html.replace(/<html lang="[^"]*"/i, `<html lang="${lang}"`);
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)}</title>`);
       html = setAttrById(html, 'meta-desc', 'content', desc);
-      html = setAttrById(html, 'canonical', 'href', pageUrl);
+      // an itinerary page is a part of its tour's page for Google: canonical and hreflang point there
+      const canonicalUrl = kind === 'tourItinerary' ? BASE_URL + buildLocalizedPath(`/tours/${entry.tourId}`, lang) : pageUrl;
+      html = setAttrById(html, 'canonical', 'href', canonicalUrl);
       html = setAttrById(html, 'og-title', 'content', title);
       html = setAttrById(html, 'og-desc', 'content', desc);
       html = setAttrById(html, 'og-url', 'content', pageUrl);
@@ -665,7 +667,8 @@ async function main() {
         html = setAttrById(html, 'meta-robots', 'content', 'noindex, follow');
       }
 
-      const hreflangTags = buildHreflangTags(entry, langs.filter((l) => indexedLangsOf(entry).includes(l)));
+      const hreflangEntry = kind === 'tourItinerary' ? { ...entry, kind: 'tour', bareRoutePath: `/tours/${entry.tourId}` } : entry;
+      const hreflangTags = buildHreflangTags(hreflangEntry, langs.filter((l) => indexedLangsOf(entry).includes(l)));
       html = html.replace('</head>', `  ${hreflangTags}\n  </head>`);
 
       const homeHref = BASE_URL + (buildLocalizedPath('/', lang) || '/');
@@ -800,7 +803,8 @@ async function main() {
     // Noindexed itinerary pages (tour date has passed) shouldn't be listed
     // as indexable URLs — they still get their own static HTML above, just
     // not a sitemap entry.
-    .filter((entry) => !(entry.kind === 'tourItinerary' && isTourExpired(toursById[entry.tourId].description)))
+    // itinerary pages are never listed: their canonical is the tour's own page
+    .filter((entry) => entry.kind !== 'tourItinerary')
     // noindexed blog languages are not listed either (nor offered as alternates)
     .map((entry) =>
       entry.kind === 'blog'
