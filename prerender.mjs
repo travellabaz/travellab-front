@@ -628,7 +628,7 @@ async function main() {
         desc = priced ? t('seo.flightRouteDescPrice', { destination: destinationName, ...priced }) : t('seo.flightRouteDesc', { destination: destinationName });
         image = DEFAULT_OG_IMAGE;
       } else if (kind === 'tourRoute') {
-        ({ title, desc } = tourRouteMeta(entry.route, lang, lang === 'ru' ? entry.route.introRu : entry.route.introAz));
+        ({ title, desc } = tourRouteMeta(entry.route, lang));
         image = entry.route.image || DEFAULT_OG_IMAGE;
       } else if (kind === 'tour') {
         tour = toursById[entry.tourId];

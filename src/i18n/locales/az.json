@@ -338,8 +338,8 @@
     },
     "Asiya": {
       "title": "Asiya Turları - Sərfəli Tur Paketləri | Travellab",
-      "desc": "Tailand, Bali, Maldiv, BƏƏ və digər Asiya istiqamətlərinə hazır tur paketləri. Aviabilet, otel və transfer daxil.",
-      "p1": "Travellab səyahət agentliyi Tailand, Bali, Maldiv, BƏƏ (Dubay), Şri-Lanka və digər Asiya istiqamətlərinə hazır tur paketləri təklif edir. Hər tur paketinə aviabilet, otel gecələməsi və transfer daxildir — sərfəli qiymətlərlə, əlavə xərc olmadan.",
+      "desc": "Tayland, Bali, Maldiv, BƏƏ və digər Asiya istiqamətlərinə hazır tur paketləri. Aviabilet, otel və transfer daxil.",
+      "p1": "Travellab səyahət agentliyi Tayland, Bali, Maldiv, BƏƏ (Dubay), Şri-Lanka və digər Asiya istiqamətlərinə hazır tur paketləri təklif edir. Hər tur paketinə aviabilet, otel gecələməsi və transfer daxildir — sərfəli qiymətlərlə, əlavə xərc olmadan.",
       "p2": "Asiya turları isti dəniz, ekzotik təbiət və fərqli mədəniyyət axtaranlar üçün idealdır. Hər tur alışında Labpoint bonus xalları qazanır, növbəti səyahətinizdə istifadə edə bilərsiniz."
     },
     "İdman Turları": {
@@ -1027,7 +1027,7 @@
     },
     "viza": {
       "title": "Viza Xidmətləri - Sürətli və Etibarlı | Travellab",
-      "desc": "Türkiyə, Şengen, Dubay və digər ölkələr üçün viza xidməti. Sənəd hazırlığından təhvilə qədər tam dəstək. Sürətli və etibarlı proses."
+      "desc": "Şengen, ABŞ, Böyük Britaniya, Kanada və digər ölkələr üçün viza xidməti: sənədlər, müraciət, müsahibəyə hazırlıq."
     },
     "giftCard": {
       "title": "Hədiyyə Kartı - Səyahət Hədiyyə Edin | Travellab",
@@ -1059,7 +1059,7 @@
     "vizaCountryTitle": "{{country}} Vizası - Sənədlər və Şərtlər | Travellab",
     "vizaCountryDesc": "{{country}} vizası üçün lazımi sənədlər, müddət və qiymət. Travellab ilə sürətli və etibarlı viza xidməti. İndi müraciət edin!",
     "tourSearchCountryTitle": "{{country}} turları — canlı qiymətlər — Travellab",
-    "tourSearchCountryDesc": "{{country}} üçün canlı otel qiymətlərini axtarın — tarix, gecə sayı və ulduza görə filtrləyin, ən uyğun təklifi seçin.",
+    "tourSearchCountryDesc": "{{country}} turları: aktual tarixlər və qiymətlər, hazır paketlər, 24 aya qədər hissəli ödəniş.",
     "flightRouteTitle": "{{origin}}-{{destination}} Aviabiletləri - Qiymətlər və Cədvəl | Travellab",
     "flightRouteDesc": "Bakıdan {{destination}} istiqamətinə aviabilet qiymətləri, uçuş müddəti və reys tezliyi haqqında məlumat. Ən sərfəli təklifi Travellab ilə indi tapın və bron edin!",
     "tourSubcategoryTitle": "{{place}} Turu - Sərfəli Paketlər | Travellab",
@@ -1092,7 +1092,7 @@
     "Maldiv adaları": "Maldiv adaları",
     "Zanzibar": "Zanzibar",
     "Bali": "Bali",
-    "Şərm-əl-Şeyx": "Şərm-əl-Şeyx",
+    "Şərm-əl-Şeyx": "Şarm-əl-Şeyx",
     "Hurqada": "Hurqada",
     "Qahirə": "Qahirə",
     "Sankt-Peterburq": "Sankt-Peterburq",
@@ -1153,7 +1153,7 @@
     "Yaponiya": "Yaponiya",
     "Cənubi Koreya": "Cənubi Koreya",
     "Hindistan": "Hindistan",
-    "Tailand": "Tailand",
+    "Tailand": "Tayland",
     "Vyetnam": "Vyetnam",
     "Rusiya": "Rusiya",
     "Avstraliya": "Avstraliya",
@@ -1281,7 +1281,7 @@
     "Çexiya": "Çexiya",
     "Portuqaliya": "Portuqaliya",
     "Monteneqro": "Monteneqro",
-    "Tailand": "Tailand",
+    "Tailand": "Tayland",
     "Şri-Lanka": "Şri-Lanka",
     "Bali": "Bali",
     "BƏƏ": "BƏƏ",

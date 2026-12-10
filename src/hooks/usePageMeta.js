@@ -160,7 +160,7 @@ export default function usePageMeta() {
     const isEventDetail = /^\/events\/[^/]+$/.test(path);
     const seoKey = SEO_KEY_BY_PATH[path] || (isEventDetail ? 'events' : undefined);
     const page = tourRoute
-      ? tourRouteMeta(tourRoute, lang, lang === 'ru' ? tourRoute.introRu : tourRoute.introAz)
+      ? tourRouteMeta(tourRoute, lang)
       : post
       ? { title: `${post.title} — Travellab`, desc: post.metaDescription || post.excerpt }
       : tour

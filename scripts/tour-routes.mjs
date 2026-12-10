@@ -91,6 +91,13 @@ async function main() {
         introAz: (indexed && contentAz.intro) || '',
         introRu: (indexed && contentRu.intro) || '',
         updatedAt: route.updatedAt,
+        // the description's facts (tourRouteMeta): the nearest date and a few included items of a checked text
+        nextDeparture: (() => {
+          const d = uniqueDepartures(route.departures || []).sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)))[0];
+          return d ? { startDate: d.startDate, endDate: d.endDate || null } : null;
+        })(),
+        includedAz: indexed && Array.isArray(contentAz.included) ? contentAz.included.slice(0, 4) : [],
+        includedRu: indexed && Array.isArray(contentRu.included) ? contentRu.included.slice(0, 4) : [],
         // the slugs this page had before (sinqapur-malayziya-2-turu): each one 301s here
         previousSlugs: route.previousSlugs || [],
       });

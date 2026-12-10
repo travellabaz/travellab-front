@@ -6,24 +6,8 @@ import { BASE_URL } from '../data/pageMeta';
 import { waLink } from '../utils/whatsappContact';
 import { useWhatsAppTarget, usePageWhatsApp } from '../context/WhatsAppTargetContext';
 import { buildLocalizedPath } from '../utils/locale';
-import { tourRouteHeading } from '../utils/tourRouteMeta';
+import { tourRouteHeading, dateRange } from '../utils/tourRouteMeta';
 import { priceParams } from '../utils/seoPrice';
-
-const MONTHS = {
-  az: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'],
-  ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
-};
-
-// "18–24 noyabr 2026", "29 dekabr 2026 – 2 yanvar 2027": the same text on the server and in the browser
-function dateRange(start, end, lang) {
-  const months = MONTHS[lang] || MONTHS.az;
-  const [y1, m1, d1] = start.split('-').map(Number);
-  if (!end) return `${d1} ${months[m1 - 1]} ${y1}`;
-  const [y2, m2, d2] = end.split('-').map(Number);
-  if (y1 === y2 && m1 === m2) return `${d1}–${d2} ${months[m1 - 1]} ${y1}`;
-  if (y1 === y2) return `${d1} ${months[m1 - 1]} – ${d2} ${months[m2 - 1]} ${y1}`;
-  return `${d1} ${months[m1 - 1]} ${y1} – ${d2} ${months[m2 - 1]} ${y2}`;
-}
 
 const lowest = (prices) =>
   (Array.isArray(prices) ? prices : []).filter((p) => p && p.amount > 0).sort((a, b) => a.amount - b.amount)[0] || null;

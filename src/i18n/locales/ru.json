@@ -1059,7 +1059,7 @@
     "vizaCountryTitle": "Виза в {{country}} - Документы и условия | Travellab",
     "vizaCountryDesc": "Необходимые документы, сроки и стоимость визы в {{country}}. Быстрая и надёжная визовая услуга с Travellab. Подайте заявку сейчас!",
     "tourSearchCountryTitle": "Туры {{toCountry}} — актуальные цены — Travellab",
-    "tourSearchCountryDesc": "Ищите актуальные цены на отели {{inCountry}} — фильтруйте по дате, количеству ночей и звёздам, выберите лучшее предложение.",
+    "tourSearchCountryDesc": "Туры {{toCountry}}: актуальные даты и цены, готовые пакеты, рассрочка до 24 месяцев.",
     "flightRouteTitle": "Авиабилеты {{origin}}–{{destination}} - Цены и Расписание | Travellab",
     "flightRouteDesc": "Цены на авиабилеты, время в пути и частота рейсов из Баку в {{destination}}. Найдите самое выгодное предложение с Travellab прямо сейчас!",
     "tourSubcategoryTitle": "Тур в {{place}} - выгодные пакеты | Travellab",
