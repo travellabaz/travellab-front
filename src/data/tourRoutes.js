@@ -9,6 +9,7 @@ const loading = new Map();
 const LIVE_BY_SLUG = new Map(TOUR_ROUTES.live.map((route) => [route.slug, route]));
 
 export const LIVE_TOUR_ROUTES = TOUR_ROUTES.live;
+export const LIVE_ROUTE_SLUGS = new Set(LIVE_BY_SLUG.keys());
 
 export function getLiveRoute(slug) {
   return LIVE_BY_SLUG.get(slug) || null;

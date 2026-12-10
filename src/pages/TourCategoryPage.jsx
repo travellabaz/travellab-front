@@ -1,4 +1,4 @@
-import { useParams, useSearchParams, useLocation } from 'react-router-dom';
+import { useParams, useSearchParams, useLocation, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Link from '../components/LocalizedLink';
 import { useTours } from '../context/ToursContext';
@@ -10,7 +10,10 @@ import {
   getSubcategory,
   getActiveSubcategories,
   filterToursForSubcategory,
+  subcategoryTarget,
 } from '../data/tourSubcategories';
+import { LIVE_ROUTE_SLUGS } from '../data/tourRoutes';
+import { buildLocalizedPath } from '../utils/locale';
 import TourCard from '../components/TourCard';
 import ReviewsSection from '../sections/ReviewsSection';
 import FaqSection from '../components/FaqSection';
@@ -36,6 +39,13 @@ export default function TourCategoryPage() {
     { value: 'price_desc', label: t('toursPage.sortExpensive') },
     { value: 'date_asc', label: t('toursPage.sortDate') },
   ];
+
+  // a sub-category is no page any more: its route page (or country page) instead, as the server's 301
+  if (parentName && sub) {
+    const target = subcategoryTarget(sub, LIVE_ROUTE_SLUGS);
+    const isRoute = !target.startsWith('/tours/search') && target !== '/tours';
+    return <Navigate to={buildLocalizedPath(target, isRoute && lang === 'en' ? 'az' : lang)} replace />;
+  }
 
   if (!parentName || !sub) {
     return (

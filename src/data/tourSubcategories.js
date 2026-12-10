@@ -153,3 +153,53 @@ export function filterToursForSubcategory(tours, parentName, sub) {
     (t) => getTourCategory(t).name === parentName && tourMatchesSubcategory(t, sub)
   );
 }
+
+// The sub-category pages (/tours/turkiye/istanbul...) competed with the permanent route pages for the same
+// searches (SEO review, 2026-12): they are no pages any more, each leads (301 and its chips) to the first
+// of its routes whose page is live, else to its country's page or /tours.
+const SUB_TARGETS = {
+  'İstanbul': ['istanbul-turu', '/tours/search/turkiye'],
+  'Antalya': ['antalya-turu', 'antalya-kemer-beldibi-colakli-kizilagac-okurcalar-turu', '/tours/search/turkiye'],
+  'Bodrum': ['bodrum-turu', '/tours/search/turkiye'],
+  'Trabzon': ['trabzon-turu', 'trabzon-uzungol-turu', '/tours/search/turkiye'],
+  'Alanya': ['alanya-turu', '/tours/search/turkiye'],
+  'Kuşadası': ['kusadasi-turu', '/tours/search/turkiye'],
+  'Marmaris': ['marmaris-turu', 'marmaris-fethiye-turu', '/tours/search/turkiye'],
+  'Fethiye': ['fethiye-turu', '/tours/search/turkiye'],
+  'Kapadokiya': ['kapadokya-turu', 'istanbul-kapadokya-turu', '/tours/search/turkiye'],
+  'Macarıstan': ['budapest-turu', 'budapest-vyana-praqa-turu', '/tours'],
+  'Böyük Britaniya': ['london-turu', '/tours'],
+  'İtaliya': ['roma-turu', 'roma-florensiya-venesiya-turu', '/tours'],
+  'İspaniya': ['madrid-sevilya-barselona-turu', '/tours'],
+  'Fransa': ['paris-turu', '/tours'],
+  'Yunanıstan': ['afina-turu', '/tours/search/yunanistan'],
+  'Gürcüstan': ['tbilisi-turu', 'batumi-turu', 'tbilisi-batumi-turu', '/tours/search/gurcustan'],
+  'Çexiya': ['praqa-turu', '/tours'],
+  'Portuqaliya': ['/tours'],
+  'Monteneqro': ['monteneqro-turu', '/tours/search/monteneqro'],
+  'Tailand': ['tayland-turu', 'tayland-phuket-turu', '/tours/search/tailand'],
+  'Şri-Lanka': ['sri-lanka-turu', '/tours/search/sri-lanka'],
+  'Bali': ['bali-turu', '/tours/search/indoneziya'],
+  'BƏƏ': ['dubay-turu', '/tours/search/birlesmis-ereb-emirlikleri'],
+  'Maldiv': ['maldiv-turu', '/tours/search/maldiv-adalari'],
+  'Misir': ['misir-sarm-el-seyx-turu', '/tours/search/misir'],
+  'Vyetnam': ['hanoi-da-nang-ho-chi-minh-turu', 'phu-quoc-turu', '/tours'],
+  'Malayziya': ['kuala-lumpur-turu', '/tours/search/malayziya'],
+  'Qatar': ['doha-turu', '/tours'],
+  'Çin': ['pekin-turu', 'pekin-sanxay-turu', '/tours/search/cin'],
+  'Yaponiya': ['/tours/search/yaponiya'],
+};
+
+// where a sub-category leads: liveSlugs holds the slugs of the route pages built now
+export function subcategoryTarget(sub, liveSlugs) {
+  const candidates = SUB_TARGETS[sub.name] || ['/tours'];
+  const route = candidates.find((c) => !c.startsWith('/') && liveSlugs.has(c));
+  return route ? `/tours/${route}` : candidates.find((c) => c.startsWith('/')) || '/tours';
+}
+
+// every address a sub-category page ever had: /<parent in any language>/<sub in any language>, per language prefix
+export function subcategoryOldPaths(parentName, sub) {
+  const parents = [...new Set(Object.values(PARENT_SLUGS_BY_LANG[parentName] || {}))];
+  const subs = [...new Set([sub.slug, ...Object.values(sub.slugs || {})])];
+  return parents.flatMap((p) => subs.map((s) => `/tours/${p}/${s}`));
+}

@@ -29,8 +29,9 @@ const lowest = (prices) =>
   (Array.isArray(prices) ? prices : []).filter((p) => p && p.amount > 0).sort((a, b) => a.amount - b.amount)[0] || null;
 
 // The permanent page of a tour route (/tours/{slug}): built only once its AZ/RU texts are written
-// (scripts/tour-routes.mjs). Its dates and prices come from the route's live posts; a route between
-// departures keeps the page and asks for a WhatsApp message instead.
+// (scripts/tour-routes.mjs). Its dates, nights, hotels and prices come only from the current departures'
+// data, never from the texts (which may not name them); a route between departures keeps the page and
+// asks for a WhatsApp message instead.
 export default function TourRoutePage({ slug }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'ru' ? 'ru' : 'az';
@@ -152,20 +153,6 @@ export default function TourRoutePage({ slug }) {
                         <p>{day.text}</p>
                       </div>
                     ))}
-                  </div>
-                )}
-
-                {content.hotels?.length > 0 && (
-                  <div className="tl-tourp-block">
-                    <h2 className="tl-tourp-h2">{t('tourRoute.hotelsTitle')}</h2>
-                    <ul className="tl-route-list">
-                      {content.hotels.map((h, i) => (
-                        <li key={i}>
-                          <strong>{h.name}</strong>
-                          {h.text ? ` — ${h.text}` : ''}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 )}
 

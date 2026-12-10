@@ -20,7 +20,7 @@ import TOUR_ROUTES from './src/data/generated/tourRoutes.js';
 import { tourRouteMeta, tourRouteHeading } from './src/utils/tourRouteMeta.js';
 import { VIZA_COUNTRIES, vizaCountrySlug } from './src/data/vizaCountries.js';
 import { TOUR_SEARCH_COUNTRIES } from './src/data/tourSearchCountries.js';
-import { TOUR_SUBCATEGORIES, TOUR_PARENT_SLUGS, getActiveSubcategories, filterToursForSubcategory, tourParentSlug, tourSubSlug } from './src/data/tourSubcategories.js';
+import { TOUR_SUBCATEGORIES, filterToursForSubcategory, subcategoryTarget, subcategoryOldPaths } from './src/data/tourSubcategories.js';
 import { FLIGHT_ROUTES } from './src/data/flightRoutes.js';
 import { truncate, withPlainTitle } from './src/utils/text.js';
 import { minTourPrice, priceParams, flightPrice } from './src/utils/seoPrice.js';
@@ -233,17 +233,18 @@ function writeRedirects(inactiveTourIds, shopProducts, slugHistory, blogPosts, a
     })
   );
 
-  // Tour sub-category pages: /<lang>/tours/<az-parent>/<az-sub> ->
-  // /<lang>/tours/<lang-parent>/<lang-sub>.
-  const tourSubLines = Object.keys(TOUR_PARENT_SLUGS).flatMap((parentName) =>
-    getActiveSubcategories(activeTours || [], parentName).flatMap((sub) =>
-      LANGUAGES.filter((l) => l !== DEFAULT_LANGUAGE).flatMap((lang) => {
-        const oldPath = `/tours/${TOUR_PARENT_SLUGS[parentName]}/${sub.slug}`;
-        const newPath = `/tours/${tourParentSlug(parentName, lang)}/${tourSubSlug(sub, lang)}`;
-        if (oldPath === newPath) return [];
-        return [`${buildLocalizedPath(oldPath, lang)}  ${buildLocalizedPath(newPath, lang)}  301`];
-      })
-    )
+  // Tour sub-category pages (/tours/turkiye/istanbul, any language's spelling, any language prefix) lead to
+  // their route page, which they competed with (SEO review 2026-12), or their country page. A route page has
+  // no EN: the English ones lead to the AZ page. Forced: dist may still hold an old prerendered file.
+  const liveSlugs = new Set(TOUR_ROUTES.live.map((route) => route.slug));
+  const tourSubLines = Object.entries(TOUR_SUBCATEGORIES).flatMap(([parentName, subs]) =>
+    subs.flatMap((sub) => {
+      const target = subcategoryTarget(sub, liveSlugs);
+      const isRoute = target.startsWith('/tours/') && !target.startsWith('/tours/search');
+      return subcategoryOldPaths(parentName, sub).flatMap((oldPath) =>
+        LANGUAGES.map((lang) => `${buildLocalizedPath(oldPath, lang)}  ${buildLocalizedPath(target, isRoute && lang === 'en' ? 'az' : lang)}  301!`)
+      );
+    })
   );
 
   // Shop URLs moved from SKU (/shop/tb-020) to a name-derived slug
@@ -274,6 +275,8 @@ function writeRedirects(inactiveTourIds, shopProducts, slugHistory, blogPosts, a
   const routeLines = [
     ...Object.entries(TOUR_ROUTES.postToRoute).map(([id, slug]) => [id, `/tours/${slug}`]),
     ...Object.entries(TOUR_ROUTES.archive),
+    // a renamed route page: its old slug leads to the new one
+    ...TOUR_ROUTES.live.flatMap((route) => (route.previousSlugs || []).map((old) => [old, `/tours/${route.slug}`])),
   ].flatMap(([id, target]) =>
     LANGUAGES.flatMap((lang) => [
       `${buildLocalizedPath(`/tours/${id}`, lang)}  ${routeTarget(target, lang)}  301!`,
@@ -484,25 +487,7 @@ async function main() {
   for (const country of TOUR_SEARCH_COUNTRIES) {
     routeEntries.push({ bareRoutePath: `/tours/search/${country.slug}`, kind: 'tourSearchCountry', country, langs: LANGUAGES });
   }
-  // /tours/<parent>/<sub> — only the sub-categories that actually have a
-  // live tour right now (the client's "boş kateqoriya render olunmur"
-  // rule). Re-evaluated every build off the same activeTours list, so a
-  // sub-category page appears/disappears as tours come and go.
-  for (const [parentName, parentSlug] of Object.entries(TOUR_PARENT_SLUGS)) {
-    for (const sub of getActiveSubcategories(activeTours, parentName)) {
-      const barePathByLang = Object.fromEntries(
-        LANGUAGES.map((l) => [l, `/tours/${tourParentSlug(parentName, l)}/${tourSubSlug(sub, l)}`])
-      );
-      routeEntries.push({
-        bareRoutePath: `/tours/${parentSlug}/${sub.slug}`,
-        barePathByLang,
-        kind: 'tourSubcategory',
-        parentName,
-        sub,
-        langs: LANGUAGES,
-      });
-    }
-  }
+  // /tours/<parent>/<sub>: no pages any more, each one is a 301 to its route page (writeRedirects)
   for (const route of FLIGHT_ROUTES) {
     routeEntries.push({ bareRoutePath: `/ucuslar/${route.slug}`, kind: 'flightRoute', flightRoute: route, langs: LANGUAGES });
   }

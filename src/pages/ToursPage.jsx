@@ -4,7 +4,8 @@ import Link from '../components/LocalizedLink';
 import { useTours } from '../context/ToursContext';
 import { getLocaleFromPathname } from '../utils/locale';
 import { TOUR_CATEGORIES, getTourCategory } from '../utils/tourCategory';
-import { tourParentSlug, tourSubSlug, getActiveSubcategories } from '../data/tourSubcategories';
+import { tourParentSlug, getActiveSubcategories, subcategoryTarget } from '../data/tourSubcategories';
+import { LIVE_ROUTE_SLUGS } from '../data/tourRoutes';
 import TourCard from '../components/TourCard';
 import ReviewsSection from '../sections/ReviewsSection';
 import FaqSection from '../components/FaqSection';
@@ -124,7 +125,7 @@ export default function ToursPage() {
                 {subs.map((s) => (
                   <Link
                     key={s.slug}
-                    to={`/tours/${tourParentSlug(category, lang)}/${tourSubSlug(s, lang)}`}
+                    to={subcategoryTarget(s, LIVE_ROUTE_SLUGS)}
                     className="tl-blog-filter-pill"
                   >
                     {t(`tourSubcategoryLabels.${s.name}`, s.name)}

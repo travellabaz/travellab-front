@@ -86,6 +86,8 @@ async function main() {
         introAz: contentAz.intro || '',
         introRu: contentRu.intro || '',
         updatedAt: route.updatedAt,
+        // the slugs this page had before (sinqapur-malayziya-2-turu): each one 301s here
+        previousSlugs: route.previousSlugs || [],
       });
       for (const id of route.postIds || []) postToRoute[id] = route.slug;
       const page = {
