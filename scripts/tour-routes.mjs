@@ -70,7 +70,11 @@ async function main() {
   for (const route of routes) {
     const contentAz = json(route.contentAz);
     const contentRu = json(route.contentRu);
-    if (route.keep && route.indexable && contentAz && contentRu) {
+    // a kept route always has its page: the old /tours/{id} and sub-category pages 301 to it. Until its
+    // texts pass the check (SEO review 2026-12) it is 200 with noindex, out of the sitemap, and shows only
+    // the departures' data (dates, prices, hotels), photos and WhatsApp: none of the refused text
+    if (route.keep) {
+      const indexed = !!(route.indexable && contentAz && contentRu);
       const images = (route.images || []).map((src) => (src.startsWith('http') ? src : API + src));
       live.push({
         slug: route.slug,
@@ -83,8 +87,9 @@ async function main() {
         state: route.state,
         minPrice: route.minPrice || null,
         image: images[0] || null,
-        introAz: contentAz.intro || '',
-        introRu: contentRu.intro || '',
+        indexed,
+        introAz: (indexed && contentAz.intro) || '',
+        introRu: (indexed && contentRu.intro) || '',
         updatedAt: route.updatedAt,
         // the slugs this page had before (sinqapur-malayziya-2-turu): each one 301s here
         previousSlugs: route.previousSlugs || [],
@@ -107,8 +112,9 @@ async function main() {
         minPrice: route.minPrice || null,
         images,
         updatedAt: route.updatedAt,
-        az: contentAz,
-        ru: contentRu,
+        indexed,
+        az: indexed ? contentAz : {},
+        ru: indexed ? contentRu : {},
       };
       fs.writeFileSync(path.join(OUT_DIR, 'tourRoutes', `${route.slug}.json`), JSON.stringify(page));
     } else if (!route.keep) {
@@ -122,7 +128,7 @@ async function main() {
     `// written by scripts/tour-routes.mjs on every build\nexport default ${JSON.stringify(index, null, 1)};\n`
   );
   console.log(
-    `tour routes: ${live.length} live of ${routes.length} (${routes.filter((r) => r.keep).length} kept), ` +
+    `tour routes: ${live.length} pages (${live.filter((r) => r.indexed).length} indexed) of ${routes.length} (${routes.filter((r) => r.keep).length} kept), ` +
       `${Object.keys(postToRoute).length} posts lead to a route, ${Object.keys(archive).length} to an archive page`
   );
 }

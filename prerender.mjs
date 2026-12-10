@@ -421,6 +421,8 @@ function buildBreadcrumbJson(items) {
 const AZ_ONLY_KINDS = new Set(['tour', 'tourItinerary', 'shopProduct', 'shopCategory']);
 
 function indexedLangsOf(entry) {
+  // a route page whose texts have not passed the check: 200, noindex, out of the sitemap and hreflang
+  if (entry.kind === 'tourRoute' && !entry.route.indexed) return [];
   if (AZ_ONLY_KINDS.has(entry.kind)) return entry.langs.filter((l) => l === DEFAULT_LANGUAGE);
   // a post's noindexed languages are left out of its hreflang alternates too
   if (entry.kind === 'blog' && entry.post) return entry.langs.filter((l) => isBlogPostIndexable(entry.post, l));

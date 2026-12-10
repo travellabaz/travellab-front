@@ -37,10 +37,10 @@ export default function TourRoutePage({ slug }) {
   const lang = i18n.language === 'ru' ? 'ru' : 'az';
   const route = readFullRoute(slug);
   const { number } = useWhatsAppTarget();
-  const content = route?.[lang] || route?.az;
+  const content = (route?.[lang] || route?.az) || {};
   const heading = route ? tourRouteHeading(route, lang) : '';
   usePageWhatsApp(route ? number : null, route ? t('tourRoute.waMessage', { name: heading }) : null);
-  if (!route || !content) return null;
+  if (!route) return null;
 
   const departures = route.departures || [];
   const active = departures.length > 0;
@@ -53,7 +53,7 @@ export default function TourRoutePage({ slug }) {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
     name: heading,
-    description: content.intro,
+    ...(content.intro ? { description: content.intro } : {}),
     url: pageUrl,
     image: route.images.slice(0, 3),
     touristType: route.type === 'EVENT' ? 'Event' : 'Leisure',

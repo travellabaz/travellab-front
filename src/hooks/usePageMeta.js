@@ -258,13 +258,14 @@ export default function usePageMeta() {
     const azOnlyNoindex =
       lang !== DEFAULT_LANGUAGE &&
       ((!!tourIdMatch && !tourRoute && tourIdMatch[1] !== 'search') || !!tourItineraryMatch || !!shopProductMatch);
+    const routeNoindex = !!tourRoute && !tourRoute.indexed;
     const searchParamsNoindex = [...new URLSearchParams(location.search).keys()].some(
       (key) => !INDEXABLE_PARAMS.has(key) && !/^(utm_|gclid$|fbclid$|gbraid$|wbraid$|yclid$|msclkid$)/.test(key)
     );
     setMeta(
       'meta-robots',
       'content',
-      tourNotFound || tourItineraryNotFound || itineraryStale || blogNoindex || searchParamsNoindex || azOnlyNoindex ||
+      tourNotFound || tourItineraryNotFound || itineraryStale || blogNoindex || searchParamsNoindex || azOnlyNoindex || routeNoindex ||
         NOINDEX_PATHS.has(path) ||
         !isPathIndexedInLang(path, lang)
         ? 'noindex, follow'
