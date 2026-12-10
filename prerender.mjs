@@ -294,6 +294,54 @@ function writeRedirects(inactiveTourIds, shopProducts, slugHistory, blogPosts, a
   console.log(`wrote ${inactiveLines.length} inactive-tour, ${shopLines.length} shop, ${blogLines.length} blog, ${vizaLines.length} viza and ${tourSubLines.length} tour-subcat slug redirects to dist/_redirects`);
 }
 
+// dist/llms.txt (AZ) and dist/ru/llms.txt (RU), llmstxt.org, for AI search: written by every build from its
+// own pages (SEO brief, 2026-12), never by hand. Only the pages indexed in that language (the sitemap's), each
+// with its meta description: the company, contacts, main services, visa, flight, country and route pages. A
+// route page without checked texts (noindex) is left out until it gets index.
+const LLMS_TEXT = {
+  az: {
+    summary: 'Travellab — tam xidmətli səyahət agentliyi: aviabilet, otel, turlar, viza xidməti, korporativ səyahət və 24 aya qədər hissəli ödəniş. ATAA üzvü.',
+    contactTitle: 'Əlaqə',
+    contact: 'Ünvan: 40 Cəfər Cabbarlı küçəsi, Caspian Business Center, Bakı · Tel/WhatsApp: +994 51 343 36 65 · B.e.–Cümə 10:00–18:30, Şənbə 11:00–16:00',
+    sections: ['Xidmətlər', 'Viza xidməti', 'Aviabiletlər', 'Turlar'],
+  },
+  ru: {
+    summary: 'Travellab — туристическое агентство полного цикла: авиабилеты, отели, туры, визовая поддержка, корпоративные поездки и рассрочка до 24 месяцев. Член ATAA.',
+    contactTitle: 'Контакты',
+    contact: 'Адрес: ул. Джафара Джаббарлы, 40, Caspian Business Center, Баку · Тел./WhatsApp: +994 51 343 36 65 · Пн–Пт 10:00–18:30, Сб 11:00–16:00',
+    sections: ['Услуги', 'Визы', 'Авиабилеты', 'Туры'],
+  },
+};
+
+function writeLlmsTxt(pages, lang) {
+  const words = LLMS_TEXT[lang];
+  const name = (title) => title.replace(/\s*(?:\||—|-)\s*Travellab.*$/i, '').trim();
+  const line = (page) => `- [${name(page.title)}](${page.url}): ${page.desc}`;
+  const section = (heading, filter) => {
+    const rows = [...pages.entries()].filter(([, page]) => filter(page)).sort(([a], [b]) => a.localeCompare(b, 'az'));
+    return rows.length ? [`## ${heading}`, ...rows.map(([, page]) => line(page)), ''] : [];
+  };
+  const SERVICES = ['/', '/ucuslar', '/tours', '/viza', '/hotels', '/korporativ', '/hediyye-karti', '/labpoint', '/events'];
+  const services = SERVICES.filter((p) => pages.has(p)).map((p) => line(pages.get(p)));
+  const text = [
+    '# Travellab',
+    '',
+    `> ${words.summary}`,
+    '',
+    `## ${words.contactTitle}`,
+    words.contact,
+    '',
+    ...(services.length ? [`## ${words.sections[0]}`, ...services, ''] : []),
+    ...section(words.sections[1], (page) => page.kind === 'vizaCountry'),
+    ...section(words.sections[2], (page) => page.kind === 'flightRoute'),
+    ...section(words.sections[3], (page) => page.kind === 'tourSearchCountry' || page.kind === 'tourRoute'),
+  ].join('\n');
+  const file = lang === DEFAULT_LANGUAGE ? path.join(distDir, 'llms.txt') : path.join(distDir, lang, 'llms.txt');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text);
+  console.log(`wrote ${path.relative(distDir, file)} (${text.split('\n').filter((l) => l.startsWith('- ')).length} pages)`);
+}
+
 // Blog posts aren't in PAGE_META (that's a fixed route list) — they're one
 // JSON file per post, so the route list has to be built from whatever
 // files exist at build time instead of being hardcoded.
@@ -524,6 +572,7 @@ async function main() {
 
   const ADMIN_SEO_TEXTS = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'src/data/seoTexts.json'), 'utf8'));
   let renderCount = 0;
+  const llmsPages = { az: new Map(), ru: new Map() };
   for (const entry of routeEntries) {
     const { bareRoutePath, kind, langs } = entry;
 
@@ -635,6 +684,8 @@ async function main() {
       // an itinerary page is a part of its tour's page for Google: canonical and hreflang point there
       const canonicalUrl = kind === 'tourItinerary' ? BASE_URL + buildLocalizedPath(`/tours/${entry.tourId}`, lang) : pageUrl;
       html = setAttrById(html, 'canonical', 'href', canonicalUrl);
+      // the AZ title and description of every indexed page, for dist/llms.txt (writeLlmsTxt)
+      if ((lang === 'az' || lang === 'ru') && indexedLangsOf(entry).includes(lang)) llmsPages[lang].set(bareRoutePath, { kind, title, desc, url: pageUrl });
       html = setAttrById(html, 'og-title', 'content', title);
       html = setAttrById(html, 'og-desc', 'content', desc);
       html = setAttrById(html, 'og-url', 'content', pageUrl);
@@ -818,6 +869,8 @@ async function main() {
     urlEntries.join('\n') +
     `\n</urlset>\n`;
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap);
+  writeLlmsTxt(llmsPages.az, 'az');
+  writeLlmsTxt(llmsPages.ru, 'ru');
   console.log(`wrote dist/sitemap.xml (${urlEntries.length} URL entries, ${activeTours.length} live tours)`);
   await writeIndexNowFiles(distDir, BASE_URL, urlEntries.map((u) => u.match(/<loc>([^<]+)<\/loc>/)[1]));
 
