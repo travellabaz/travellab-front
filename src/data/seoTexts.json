@@ -727,6 +727,16 @@
       ]
     }
   },
+  "/ucuslar/baki-batumi": {
+    "az": {
+      "title": "Bakı Batumi Aviabilet 2026 — Sərfəli Qiymətlər | Travellab",
+      "description": "Bakı–Batumi aviabiletləri: yayda AZAL ilə birbaşa reyslər, il boyu Tbilisi və İstanbul üzərindən. Batumi istirahəti üçün bilet və otel Travellab-da."
+    },
+    "ru": {
+      "title": "Авиабилеты Баку — Батуми 2026 — выгодные цены | Travellab",
+      "description": "Билеты Баку–Батуми: летом прямые рейсы AZAL, круглый год через Тбилиси и Стамбул. Билеты и отели для отдыха в Батуми — в Travellab."
+    }
+  },
   "/ucuslar/baki-berlin": {
     "az": {
       "title": "Bakı Berlin Aviabilet 2026 — Sərfəli Qiymətlər | Travellab",
