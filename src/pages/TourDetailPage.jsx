@@ -21,6 +21,7 @@ import Accordion from '../components/Accordion';
 import TourCard from '../components/TourCard';
 import TourStickyBar from '../components/TourStickyBar';
 import { getTourCategory } from '../utils/tourCategory';
+import { tourHref } from '../data/tourRoutes';
 import { cdnImage } from '../utils/cdnImage';
 
 const S = (p) => (
@@ -53,15 +54,20 @@ const WA_ICON = (
   </svg>
 );
 
-export default function TourDetailPage() {
+// The old tour page. A route's permanent page (/tours/{slug}, TourRoutePage) shows it 1:1 for the route's
+// current post (givenTour), with the route's checked text under it (seoText); the links then lead to the
+// route's address, which the old ones 301 to.
+export default function TourDetailPage({ tour: givenTour = null, seoText = null }) {
   const { t } = useTranslation();
-  const { id } = useParams();
-  const { tours, loading } = useTours();
+  const params = useParams();
+  const id = givenTour ? String(givenTour.id) : params.id;
+  const { tours, loading: toursLoading } = useTours();
+  const loading = toursLoading && !givenTour;
   const { openAuth } = useModals();
   const { addItem, ensurePackage } = useCart();
   const sendTourRequest = useSendTourRequest();
 
-  const tour = tours.find((x) => String(x.id) === id);
+  const tour = givenTour || tours.find((x) => String(x.id) === id);
   const parsed = useMemo(() => (tour ? parseTourCaption(tour.description) : null), [tour]);
 
   const [hotelIdx, setHotelIdx] = useState(0);
@@ -92,7 +98,7 @@ export default function TourDetailPage() {
     ? {
         title: tour.title,
         image: tour.imageUrl || null,
-        url: `/tours/${tour.id}`,
+        url: tourHref(tour.id),
         dateText: parsed?.dateText || null,
         hotel: packageHotel ? { name: packageHotel.name } : null,
         price: packageHotel ? packageHotel.price : parsed?.total || extractMinPrice(tour.description) || null,
@@ -415,10 +421,11 @@ export default function TourDetailPage() {
                 )}
               </div>
 
-              <Link to={`/tours/${tour.id}/itinerary`} className="tl-tourp-itinerary-link">
+              {/* a route page has no itinerary page of its own: the old one 301s to the route page itself */}
+              {!givenTour && <Link to={`/tours/${tour.id}/itinerary`} className="tl-tourp-itinerary-link">
                 {t('tourDetail.viewItinerary')}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-              </Link>
+              </Link>}
 
               {introText && (
                 <div className="tl-tourp-block">
@@ -515,6 +522,12 @@ export default function TourDetailPage() {
           )}
         </div>
       </section>
+
+      {seoText && (
+        <section>
+          <div className="tl-section">{seoText}</div>
+        </section>
+      )}
 
       <TourPackageMobile cart={crossSellCart} />
 

@@ -56,9 +56,15 @@ const json = (value) => {
 };
 
 async function main() {
-  const res = await fetch(`${API}/v1/tours/routes`);
-  if (!res.ok) throw new Error(`tour routes request failed: ${res.status}`);
-  const routes = await res.json();
+  // TOUR_ROUTES_FILE: a saved answer instead of the API, to try a build before the backend is deployed
+  let routes;
+  if (process.env.TOUR_ROUTES_FILE) {
+    routes = JSON.parse(fs.readFileSync(process.env.TOUR_ROUTES_FILE, 'utf8'));
+  } else {
+    const res = await fetch(`${API}/v1/tours/routes`);
+    if (!res.ok) throw new Error(`tour routes request failed: ${res.status}`);
+    routes = await res.json();
+  }
   if (!Array.isArray(routes) || routes.length === 0) throw new Error('tour routes: empty answer');
 
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
@@ -74,6 +80,8 @@ async function main() {
     // texts pass the check (SEO review 2026-12) it is 200 with noindex, out of the sitemap, and shows only
     // the departures' data (dates, prices, hotels), photos and WhatsApp: none of the refused text
     if (route.keep) {
+      // a site-backend without the post's tour data: fail, Netlify keeps the deploy that is live
+      if (!route.tour) throw new Error(`route ${route.slug} has no tour (site-backend older than the route pages' 1:1 tour page)`);
       const indexed = !!(route.indexable && contentAz && contentRu);
       const images = (route.images || []).map((src) => (src.startsWith('http') ? src : API + src));
       live.push({
@@ -120,6 +128,8 @@ async function main() {
         images,
         updatedAt: route.updatedAt,
         indexed,
+        // the current post as a tour of the tours list: the page shows the old tour page of it
+        tour: route.tour ? { ...route.tour, imageUrl: images[0] || null, images } : null,
         az: indexed ? contentAz : {},
         ru: indexed ? contentRu : {},
       };
