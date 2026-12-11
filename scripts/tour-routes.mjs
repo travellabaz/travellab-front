@@ -130,6 +130,9 @@ async function main() {
         indexed,
         // the current post as a tour of the tours list: the page shows the old tour page of it
         tour: route.tour ? { ...route.tour, imageUrl: images[0] || null, images } : null,
+        // the current post's included list (the facts), for a caption whose own list is not found
+        included: Array.isArray(route.included) ? route.included.filter((x) => typeof x === 'string' && x.trim()) : [],
+        eventCategory: route.eventCategory || null,
         az: indexed ? contentAz : {},
         ru: indexed ? contentRu : {},
       };
@@ -137,6 +140,8 @@ async function main() {
     } else if (!route.keep) {
       const target = archivePath(route.archiveTarget);
       for (const id of route.postIds || []) archive[id] = target;
+      // its own address too: a page it once had (belek-turu...) leads where its posts lead
+      archive[route.slug] = target;
     }
   }
   const index = { fetchedAt: new Date().toISOString(), live, postToRoute, archive };

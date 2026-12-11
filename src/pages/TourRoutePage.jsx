@@ -5,7 +5,33 @@ import { readFullRoute } from '../data/tourRoutes';
 import { BASE_URL } from '../data/pageMeta';
 import { useTours } from '../context/ToursContext';
 import { buildLocalizedPath } from '../utils/locale';
-import { tourRouteHeading } from '../utils/tourRouteMeta';
+import { tourRouteHeading, dateRange } from '../utils/tourRouteMeta';
+import { useWhatsAppTarget } from '../context/WhatsAppTargetContext';
+import { waLink } from '../utils/whatsappContact';
+import { TOUR_SEARCH_COUNTRIES } from '../data/tourSearchCountries';
+
+// an icon of the old page's included list for a fact's text
+const INCLUDED_ICON = [
+  [/aviabilet|uçuş|reys|авиа|перел[её]т/i, '✈️'],
+  [/yük|baqaj|багаж|кладь/i, '🧳'],
+  [/otel|hotel|qonaqlama|gecələmə|прожив|отел/i, '🏨'],
+  [/yemə|qidalanma|səhər|nahar|şam|питани|завтрак|ужин/i, '🥐'],
+  [/transfer|трансфер/i, '🚗'],
+  [/bilet|giriş|ekskursiya|билет|экскурс/i, '🎟️'],
+  [/viza|sığorta|страхов|виза/i, '📃'],
+];
+const includedItem = (text) => ({ icon: (INCLUDED_ICON.find(([re]) => re.test(text)) || [null, '✅'])[1], text });
+
+// one name per country in the category (the model writes some two ways)
+const COUNTRY_NAME = {
+  'Birləşmiş Ərəb Əmirlikləri': 'BƏƏ',
+  'Maldiv adaları': 'Maldiv',
+  Amerika: 'ABŞ',
+  'Amerika Birləşmiş Ştatları': 'ABŞ',
+  İngiltərə: 'Böyük Britaniya',
+  Tailand: 'Tayland',
+  'Zanzibar (Tanzaniya)': 'Tanzaniya',
+};
 
 const lowest = (prices) =>
   (Array.isArray(prices) ? prices : []).filter((p) => p && p.amount > 0).sort((a, b) => a.amount - b.amount)[0] || null;
@@ -15,7 +41,8 @@ const lowest = (prices) =>
 // is the route's. Under it, the route's text written by the model, when it passed the check (else the page
 // is noindex, see scripts/tour-routes.mjs); the title, description, schema and sitemap stay the route's.
 export default function TourRoutePage({ slug }) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { number } = useWhatsAppTarget();
   const lang = i18n.language === 'ru' ? 'ru' : 'az';
   const route = readFullRoute(slug);
   const { tours } = useTours();
@@ -23,6 +50,30 @@ export default function TourRoutePage({ slug }) {
 
   // the tours list's copy of the post when it is there (the same data the old page had), else the route's
   const tour = tours.find((t) => String(t.id) === String(route.tour.id)) || route.tour;
+  const next = (route.departures || [])[0] || null;
+  const country = TOUR_SEARCH_COUNTRIES.find((c) => `/tours/search/${c.slug}` === route.countryPath);
+  const eventCategory = route.type === 'EVENT' ? (route.eventCategory === 'idman' ? 'İdman Turları' : 'Konsertlər') : null;
+  const view = {
+    heading: tourRouteHeading(route, lang),
+    noDates: !next,
+    dateText: next ? `${dateRange(next.startDate, next.endDate, lang)}${next.nights ? `, ${t('tourDetail.nightsCount', { n: next.nights })}` : ''}` : null,
+    destination: lang === 'ru' ? route.nameRu || route.nameAz : route.nameAz,
+    price: next ? lowest(next.prices) : null,
+    // the category is the route's country (its page), an event's its selection; never the caption's guess
+    category: eventCategory
+      ? { label: t(`tourCategoryLabels.${eventCategory}`), to: `/tours?category=${encodeURIComponent(eventCategory)}` }
+      : route.countryAz
+        ? {
+            label: (() => {
+              const name = COUNTRY_NAME[route.countryAz] || route.countryAz;
+              return lang === 'ru' ? t(`countries.${country ? country.nameAz : route.countryAz}`, name) : name;
+            })(),
+            to: route.countryPath || '/tours',
+          }
+        : null,
+    included: (route.included || []).map(includedItem),
+    waHref: waLink(number, t('tourRoute.waMessageNoDates', { name: tourRouteHeading(route, lang) })),
+  };
   const content = route.indexed ? route[lang] || route.az || {} : {};
   const heading = tourRouteHeading(route, lang);
   const pageUrl = BASE_URL + buildLocalizedPath(`/tours/${route.slug}`, lang);
@@ -57,7 +108,23 @@ export default function TourRoutePage({ slug }) {
       : {}),
   };
 
-  const paragraphs = [content.intro, ...(content.about || []), ...(content.program || []).map((day) => `${day.title}. ${day.text}`)].filter(Boolean);
+  // a sentence already said (the intro repeated at the first paragraph's start) is not said again
+  const said = new Set();
+  const paragraphs = [content.intro, ...(content.about || []), ...(content.program || []).map((day) => `${day.title}. ${day.text}`)]
+    .filter(Boolean)
+    .map((p) =>
+      p
+        .split(/(?<=[.!?])\s+/)
+        .filter((sentence) => {
+          const key = sentence.trim().toLowerCase();
+          if (key.length < 40) return true;
+          if (said.has(key)) return false;
+          said.add(key);
+          return true;
+        })
+        .join(' ')
+    )
+    .filter(Boolean);
   const seoText = paragraphs.length ? (
     <SeoBodyText key={route.slug}>
       {paragraphs.map((p, i) => (
@@ -68,7 +135,7 @@ export default function TourRoutePage({ slug }) {
 
   return (
     <>
-      <TourDetailPage tour={tour} seoText={seoText} />
+      <TourDetailPage tour={tour} seoText={seoText} route={view} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tripLd) }} />
     </>
   );

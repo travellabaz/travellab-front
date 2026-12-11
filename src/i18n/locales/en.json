@@ -1397,6 +1397,12 @@
     "programTitle": "Programme",
     "notIncludedTitle": "Not included",
     "titleSuffix": "tour",
-    "hotelsTitle": "Hotels"
+    "hotelsTitle": "Hotels",
+    "noDatesBlock": "The next dates of this tour are not announced yet. We will calculate the current date and price — write to us on WhatsApp",
+    "waMessageNoDates": "Hello, I am interested in {{name}}…",
+    "defaultConditions": [
+      "Prices are per person in a double room.",
+      "Prices are dynamic and may change depending on the date."
+    ]
   }
 }

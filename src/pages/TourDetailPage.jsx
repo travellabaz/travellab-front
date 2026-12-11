@@ -57,7 +57,11 @@ const WA_ICON = (
 // The old tour page. A route's permanent page (/tours/{slug}, TourRoutePage) shows it 1:1 for the route's
 // current post (givenTour), with the route's checked text under it (seoText); the links then lead to the
 // route's address, which the old ones 301 to.
-export default function TourDetailPage({ tour: givenTour = null, seoText = null }) {
+// route (from TourRoutePage): what the route knows better than the caption's free text — its H1, the
+// nearest departure's date/nights/price, its country as the category, the included list when the caption's is
+// not found — and noDates for a route with no upcoming date (no dates or prices, a WhatsApp block instead).
+// The layout and every block stay the old page's.
+export default function TourDetailPage({ tour: givenTour = null, seoText = null, route = null }) {
   const { t } = useTranslation();
   const params = useParams();
   const id = givenTour ? String(givenTour.id) : params.id;
@@ -137,7 +141,9 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
     );
   }
 
-  const expired = isTourExpired(tour.description);
+  // a route page is never "expired": a route between departures shows its no-dates block instead
+  const expired = route ? false : isTourExpired(tour.description);
+  const noDates = !!route?.noDates;
   // A real photo per city leg needs the carousel's actual images — with
   // just one (or none, before the backend change deploys), every leg card
   // would show the identical cover photo, which reads as a bug rather
@@ -147,9 +153,11 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
   const hotels = parsed?.hotels || [];
   const selectedHotel = hotels[hotelIdx] || null;
   const fallbackPrice = extractMinPrice(tour.description);
-  const currentPrice = selectedHotel
-    ? selectedHotel.price
-    : parsed?.total || fallbackPrice || null;
+  const currentPrice = noDates
+    ? null
+    : selectedHotel
+      ? selectedHotel.price
+      : route?.price || parsed?.total || fallbackPrice || null;
   const cashback = currentPrice ? Math.max(1, Math.round(currentPrice.amount * 0.01)) : null;
 
   // WhatsApp message carries the tour, the selected hotel + its price, and
@@ -177,7 +185,13 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
     : null;
 
   const category = getTourCategory(tour);
-  const categoryLabel = category.name !== 'Digər' ? t(`tourCategoryLabels.${category.name}`) : null;
+  const categoryLabel = route?.category ? route.category.label : category.name !== 'Digər' ? t(`tourCategoryLabels.${category.name}`) : null;
+  const categoryTo = route?.category ? route.category.to : `/tours?category=${encodeURIComponent(category.name)}`;
+  const included = parsed?.included?.length ? parsed.included : route?.included || [];
+  const conditions = parsed?.conditions?.length ? parsed.conditions : route ? t('tourRoute.defaultConditions', { returnObjects: true }) : [];
+  const meta = route
+    ? { dateText: noDates ? null : route.dateText, destination: route.destination, duration: null, venue: null }
+    : parsed;
 
   const similarTours = tours
     .filter((x) => x.id !== tour.id && getTourCategory(x).name === category.name)
@@ -186,7 +200,18 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
   // These blocks render twice — inline in the mobile single column (unchanged
   // position/behavior) and again inside the sticky desktop sidebar — so they're
   // built once here and toggled with .tl-tourp-mobile-only / .tl-tourp-desktop-only.
-  const priceCard = currentPrice && (
+  // a route between departures: no dates nor prices, a WhatsApp request instead (SEO brief 3.5 B)
+  const noDatesCard = noDates && (
+    <div className="tl-tourp-wachange">
+      <p>{t('tourRoute.noDatesBlock')}</p>
+      <a href={route.waHref} target="_blank" rel="noopener noreferrer" className="tl-tourp-wachange-btn">
+        {WA_ICON}
+        {t('tourRoute.waButton')}
+      </a>
+    </div>
+  );
+
+  const priceCard = noDates ? noDatesCard : currentPrice && (
     <div className="tl-tourp-total">
       <div>
         <span className="tl-tourp-total-label">{t('tourDetail.totalPrice')}</span>
@@ -248,7 +273,7 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
   // reordered-instead, and finally dropped entirely on mobile (each a
   // separate explicit ask), landing on: mobile relies solely on
   // TourStickyBar's WhatsApp CTA, this card doesn't render there at all.
-  const waChangeCard = waChangeHref && (
+  const waChangeCard = !noDates && waChangeHref && (
     <div className="tl-tourp-wachange">
       <h3>{t('tourDetail.whatsappRequestTitle')}</h3>
       <p>{t('tourDetail.whatsappRequestDesc')}</p>
@@ -295,8 +320,8 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
             items={[
               { name: t('tourDetail.home'), to: '/' },
               { name: t('tourDetail.tours'), to: '/tours' },
-              ...(categoryLabel ? [{ name: categoryLabel, to: `/tours?category=${encodeURIComponent(category.name)}` }] : []),
-              { name: tour.title },
+              ...(categoryLabel ? [{ name: categoryLabel, to: categoryTo }] : []),
+              { name: route?.heading || tour.title },
             ]}
           />
 
@@ -310,26 +335,27 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
               )}
 
               <div className="tl-tag">{categoryLabel || t('tourDetail.tours')}</div>
-              <h1 className="tl-tourp-title">{tour.title}</h1>
+              <h1 className="tl-tourp-title">{route?.heading || tour.title}</h1>
+              {route?.heading && <div className="tl-tourp-title">{tour.title}</div>}
 
-              {(parsed?.dateText || parsed?.destination || parsed?.duration || parsed?.venue) && (
+              {(meta?.dateText || meta?.destination || meta?.duration || meta?.venue) && (
                 <div className="tl-tourp-meta">
-                  {parsed.dateText && (
+                  {meta.dateText && (
                     <span>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
-                      {parsed.dateText}
+                      {meta.dateText}
                     </span>
                   )}
-                  {(parsed.destination || parsed.venue) && (
+                  {(meta.destination || meta.venue) && (
                     <span>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-                      {parsed.venue || parsed.destination}
+                      {meta.venue || meta.destination}
                     </span>
                   )}
-                  {parsed.duration && (
+                  {meta.duration && (
                     <span>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
-                      {parsed.duration}
+                      {meta.duration}
                     </span>
                   )}
                 </div>
@@ -353,8 +379,8 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
                           <h3 className="tl-tourp-city-name">{c.name}</h3>
                           <div className="tl-tourp-city-meta">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
-                            {c.dateRange && <span>{c.dateRange}</span>}
-                            {c.nights != null && <span>· {t('tourDetail.nightsCount', { n: c.nights })}</span>}
+                            {!noDates && c.dateRange && <span>{c.dateRange}</span>}
+                            {!noDates && c.nights != null && <span>· {t('tourDetail.nightsCount', { n: c.nights })}</span>}
                           </div>
                         </div>
                       </div>
@@ -365,7 +391,7 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
 
               {hotels.length > 0 && (
                 <div className="tl-tourp-block">
-                  <h2 className="tl-tourp-h2">{t('tourDetail.hotelsTitle')}</h2>
+                  <h2 className="tl-tourp-h2">{noDates ? t('tourRoute.hotelsTitle') : t('tourDetail.hotelsTitle')}</h2>
                   <div className="tl-tourp-hotels">
                     {hotels.map((h, i) => (
                       <button
@@ -379,7 +405,7 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
                           <strong>{h.name}</strong>
                           {h.location && <span>{h.location}</span>}
                         </span>
-                        <span className="tl-tourp-hotel-price">{formatPrice(h.price.amount, h.price.currency)}</span>
+                        {!noDates && <span className="tl-tourp-hotel-price">{formatPrice(h.price.amount, h.price.currency)}</span>}
                       </button>
                     ))}
                   </div>
@@ -390,11 +416,11 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
                   desktop — three independent blocks, not really a single
                   component, so just grouped in one grid wrapper. */}
               <div className="tl-tourp-triple">
-                {parsed?.included?.length > 0 && (
+                {included.length > 0 && (
                   <div className="tl-tourp-block">
                     <h2 className="tl-tourp-h2">{t('tourDetail.includedTitle')}</h2>
                     <div className="tl-tourp-incl">
-                      {parsed.included.map((it, i) => (
+                      {included.map((it, i) => (
                         <div className="tl-tourp-incl-item" key={i}>
                           <span className="tl-tourp-incl-ico">{INCLUDED_ICONS[it.icon] || <span style={{ fontSize: 18 }}>{it.icon}</span>}</span>
                           <span>{it.text}</span>
@@ -404,16 +430,17 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
                   </div>
                 )}
 
-                {currentPrice && (
+                {/* the installment and cards are the company's, on every route page with or without a price */}
+                {(currentPrice || route) && (
                   <div className="tl-tourp-block">
-                    <InstallmentCalculator basePrice={currentPrice.amount} currency={currentPrice.currency} />
+                    <InstallmentCalculator basePrice={currentPrice?.amount || 1} currency={currentPrice?.currency} />
                   </div>
                 )}
 
-                {parsed?.conditions?.length > 0 && (
+                {conditions.length > 0 && (
                   <Accordion title={t('tourDetail.conditionsTitle')}>
                     <ul className="tl-tourp-conditions">
-                      {parsed.conditions.map((c, i) => (
+                      {conditions.map((c, i) => (
                         <li key={i}>{c}</li>
                       ))}
                     </ul>
@@ -520,14 +547,10 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null 
               </div>
             </div>
           )}
+
+          {seoText && <div style={{ marginTop: 32 }}>{seoText}</div>}
         </div>
       </section>
-
-      {seoText && (
-        <section>
-          <div className="tl-section">{seoText}</div>
-        </section>
-      )}
 
       <TourPackageMobile cart={crossSellCart} />
 

@@ -41,7 +41,9 @@ export function tourRouteMeta(route, lang) {
   const heading = tourRouteHeading(route, lang);
   const p = route.minPrice && route.minPrice.amount > 0 ? route.minPrice : null;
   let title;
-  if (lang === 'ru') title = p ? `${heading} от ${price(p)} | Travellab` : `${heading} из Баку | Travellab`;
+  // a route between departures: no price (SEO brief 3.5 B)
+  if (!route.nextDeparture) title = lang === 'ru' ? `${heading} — программа и цены | Travellab` : `${heading} — proqram və qiymət | Travellab`;
+  else if (lang === 'ru') title = p ? `${heading} от ${price(p)} | Travellab` : `${heading} из Баку | Travellab`;
   else title = p ? `${heading} — ${price(p)}-${p.currency === 'AZN' ? 'dən' : 'dan'} | Travellab` : `${heading} Bakıdan | Travellab`;
   if (title.length > 60) title = title.replace(' | Travellab', '');
 

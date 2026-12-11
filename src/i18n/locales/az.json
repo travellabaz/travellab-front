@@ -1393,6 +1393,12 @@
     "programTitle": "Proqram",
     "notIncludedTitle": "Qiymətə daxil deyil",
     "titleSuffix": "turu",
-    "hotelsTitle": "Otellər"
+    "hotelsTitle": "Otellər",
+    "noDatesBlock": "Bu turun növbəti tarixləri hələ açıqlanmayıb. Aktual tarix və qiyməti hesablayaq — WhatsApp-a yazın",
+    "waMessageNoDates": "Salam, {{name}} ilə maraqlanıram…",
+    "defaultConditions": [
+      "Qiymətlər 2 nəfərlik otaqda 1 nəfər üçün nəzərdə tutulub.",
+      "Qiymətlər dinamikdir, tarixdən asılı olaraq dəyişə bilər."
+    ]
   }
 }
