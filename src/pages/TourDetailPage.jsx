@@ -329,7 +329,20 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null,
             <div className="tl-tourp-layout">
             <div className="tl-tourp-main">
               {tour.imageUrl && (
-                <div className="tl-tourp-hero" role="img" aria-label={tour.title} style={{ backgroundImage: `url('${cdnImage(tour.imageUrl, 1200)}')` }}>
+                <div
+                  className="tl-tourp-hero"
+                  role="img"
+                  aria-label={tour.title}
+                  style={
+                    // a route between departures: the cover usually prints the old price, so its second photo
+                    // (a place, as a rule) is shown; with only the cover, its upper band is darkened
+                    noDates && tour.images?.length > 1
+                      ? { backgroundImage: `url('${cdnImage(tour.images[1], 1200)}')` }
+                      : noDates
+                        ? { backgroundImage: `linear-gradient(to bottom, rgba(12, 22, 40, 0.92) 0%, rgba(12, 22, 40, 0.6) 30%, rgba(12, 22, 40, 0) 55%), url('${cdnImage(tour.imageUrl, 1200)}')` }
+                        : { backgroundImage: `url('${cdnImage(tour.imageUrl, 1200)}')` }
+                  }
+                >
                   {expired && <span className="tl-badge tl-badge-off">{t('tourCard.expired')}</span>}
                 </div>
               )}
