@@ -73,8 +73,8 @@
     "city": "Bakı, Azərbaycan"
   },
   "hero": {
-    "homeTitlePlain": "Səyahət Agentliyi Travellab —",
-    "homeTitleAccent": "Aviabilet, Otel və Tur Bir Yerdə",
+    "homeTitlePlain": "Turizm və səyahət agentliyi Travellab —",
+    "homeTitleAccent": "aviabilet, tur və viza bir yerdə",
     "searchTitlePlain": "Aviabilet Axtarışı —",
     "searchTitleAccent": "Bakıdan Sərfəli Uçuşlar",
     "badge": "Azərbaycanın etibarlı səyahət agentliyi",
@@ -190,7 +190,7 @@
   },
   "toursPage": {
     "tag": "Xüsusi Təkliflər",
-    "title": "Tur Paketləri — Hazır Turlar",
+    "title": "Turlar — hazır tur paketləri 2026",
     "allTours": "Bütün Turlar",
     "liveSearch": "Canlı qiymətlərlə axtar",
     "sortLabel": "Sırala:",
@@ -618,7 +618,7 @@
     "waMessage": "Salam! {{country}} vizası ilə bağlı müraciət etdim.\nAd: {{name}} {{surname}}\nTelefon: {{phone}}\nNəfər sayı: {{pax}}\nGediş tarixi: {{date}}",
     "waMessageNote": "\nQeyd: {{note}}",
     "pageTag": "Ölkələr",
-    "pageTitle": "Viza Xidmətləri",
+    "pageTitle": "Viza xidməti",
     "countryPageFaqTitle": "{{country}} Vizası Haqqında Nə Bilmək Lazımdır?",
     "countryPageBreadcrumb": "{{country}} vizası",
     "countryNotFound": "Bu ölkə tapılmadı",
@@ -1026,7 +1026,7 @@
       "desc": "Travellab hesabınızdakı bilet sifarişlərinizə baxın."
     },
     "viza": {
-      "title": "Viza Xidmətləri - Sürətli və Etibarlı | Travellab",
+      "title": "Viza Xidməti 2026 — Viza Almaq, Sənədlər | Travellab",
       "desc": "Şengen, ABŞ, Böyük Britaniya, Kanada və digər ölkələr üçün viza xidməti: sənədlər, müraciət, müsahibəyə hazırlıq."
     },
     "giftCard": {
@@ -1106,6 +1106,7 @@
     "Tel-Əviv": "Tel-Əviv",
     "Abu-Dabi": "Abu-Dabi",
     "Bodrum": "Bodrum",
+    "Batumi": "Batumi",
     "İzmir": "İzmir",
     "Kazan": "Kazan",
     "Minsk": "Minsk",
@@ -1367,7 +1368,7 @@
     "cartMoveAction": "Tura əlavə et"
   },
   "flightsHub": {
-    "title": "Bakıdan aviabiletlər: bütün istiqamətlər",
+    "title": "Aviabilet al: Bakıdan sərfəli biletlər",
     "intro": "Bakıdan ən çox uçulan istiqamətlər bir yerdə: birbaşa reys və aktarmalı uçuşlar, təxmini qiymətlər. İstiqaməti seçin — reys, uçuş müddəti və aviaşirkətlər haqqında məlumata baxın və sərfəli bileti tapın.",
     "direct": "Birbaşa reys",
     "connecting": "Aktarmalı",

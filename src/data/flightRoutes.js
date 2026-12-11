@@ -91,6 +91,9 @@ const ROUTES = [
   { cityKey: 'Seul', iata: 'ICN', searchTerm: 'Seoul', status: 'indirect' },
   { cityKey: 'Pekin', iata: 'PEK', searchTerm: 'Beijing', status: 'direct', airlines: ['AZAL'] },
   { cityKey: 'Nyu-York', iata: 'NYC', searchTerm: 'New York', status: 'indirect' },
+  // added 2026-12 on the SEO team's keyword research ("batumi bilet"): AZAL flies it in summer, the rest of the
+  // year through Tbilisi or Istanbul; figures not researched yet, as the routes above
+  { cityKey: 'Batumi', iata: 'BUS', searchTerm: 'Batumi', status: 'seasonal', airlines: ['AZAL'] },
 ];
 
 // the month priceFromAzn/priceToAzn above were checked: shown next to these prices wherever

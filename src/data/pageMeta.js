@@ -61,7 +61,7 @@ export const PAGE_META = {
     image: 'https://images.pexels.com/photos/30215324/pexels-photo-30215324.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
   },
   '/viza': {
-    title: 'Viza Xidmətləri - Sürətli və Etibarlı | Travellab',
+    title: 'Viza Xidməti 2026 — Viza Almaq, Sənədlər | Travellab',
     desc: 'Şengen, ABŞ, Böyük Britaniya, Kanada və digər ölkələr üçün viza xidməti: sənədlər, müraciət, müsahibəyə hazırlıq.',
     // Free Pexels stock photo (passports + travel documents).
     image: 'https://images.pexels.com/photos/33497885/pexels-photo-33497885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
