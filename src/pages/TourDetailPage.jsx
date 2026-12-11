@@ -334,12 +334,12 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null,
                   role="img"
                   aria-label={tour.title}
                   style={
-                    // a route between departures: the cover usually prints the old price, so its second photo
-                    // (a place, as a rule) is shown; with only the cover, its upper band is darkened
+                    // a route between departures: the cover prints the old price at its top, so its second photo
+                    // (a place, as a rule) is shown; with only the cover, its lower part (the tall photo is cut)
                     noDates && tour.images?.length > 1
                       ? { backgroundImage: `url('${cdnImage(tour.images[1], 1200)}')` }
                       : noDates
-                        ? { backgroundImage: `linear-gradient(to bottom, rgba(12, 22, 40, 0.92) 0%, rgba(12, 22, 40, 0.6) 30%, rgba(12, 22, 40, 0) 55%), url('${cdnImage(tour.imageUrl, 1200)}')` }
+                        ? { backgroundImage: `url('${cdnImage(tour.imageUrl, 1200)}')`, backgroundPosition: 'center bottom' }
                         : { backgroundImage: `url('${cdnImage(tour.imageUrl, 1200)}')` }
                   }
                 >
