@@ -1,0 +1,51 @@
+import { useTranslation } from 'react-i18next';
+import Breadcrumb from '../components/Breadcrumb';
+import TourCard from '../components/TourCard';
+import { LIVE_TOUR_ROUTES, readFullRoute } from '../data/tourRoutes';
+import { hubRoutes } from '../data/tourHubs';
+import { useWhatsAppTarget } from '../context/WhatsAppTargetContext';
+import { waLink } from '../utils/whatsappContact';
+
+// A tour hub (/tours/mualice-turlari): its H1 and the cards of its live routes, their dates and prices as
+// the tours list shows them. The SEO team's text and FAQ come from the CRM under it (AdminSeoText, App.jsx).
+export default function TourHubPage({ hub }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language === 'ru' ? 'ru' : 'az';
+  const { number } = useWhatsAppTarget();
+  // every route page's data (its current post as a tour); not loaded yet: suspends, like the route page
+  const tours = hubRoutes(hub, LIVE_TOUR_ROUTES)
+    .map((route) => readFullRoute(route.slug))
+    .filter((route) => route && route.tour)
+    .map((route) => route.tour);
+  const h1 = hub.h1[lang] || hub.h1.az;
+
+  return (
+    <main className="tpwl-main">
+      <section className="tl-page-top">
+        <div className="tl-section">
+          <Breadcrumb items={[{ name: t('tourDetail.home'), to: '/' }, { name: t('tourDetail.tours'), to: '/tours' }, { name: h1 }]} />
+          <div className="tl-section-header">
+            <div>
+              <div className="tl-tag">{t('toursPage.tag')}</div>
+              <h1 className="tl-title">{h1}</h1>
+            </div>
+          </div>
+          {tours.length > 0 ? (
+            <div className="tl-pkg-grid">
+              {tours.map((tour) => (
+                <TourCard key={tour.id} tour={tour} />
+              ))}
+            </div>
+          ) : (
+            <div className="tl-tourp-wachange" style={{ maxWidth: 520 }}>
+              <p>{t('tourRoute.noDatesDesc')}</p>
+              <a href={waLink(number, t('tourRoute.waMessageNoDates', { name: h1 }))} target="_blank" rel="noopener noreferrer" className="tl-tourp-wachange-btn">
+                {t('tourRoute.waButton')}
+              </a>
+            </div>
+          )}
+        </div>
+      </section>
+    </main>
+  );
+}

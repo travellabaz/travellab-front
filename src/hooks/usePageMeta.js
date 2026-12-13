@@ -16,6 +16,7 @@ import { getProductBySku, getProductBySlug, getCategoryBySlug } from '../data/sh
 import { adminSeoEntry } from '../data/seoTexts';
 import { pricedFlightMeta } from '../utils/flightMeta';
 import { getLiveRoute } from '../data/tourRoutes';
+import { getTourHub } from '../data/tourHubs';
 import { tourRouteMeta } from '../utils/tourRouteMeta';
 import { isTourExpired } from '../utils/tourDate';
 import { TOUR_CATEGORIES } from '../utils/tourCategory';
@@ -99,7 +100,9 @@ export default function usePageMeta() {
     const tourIdMatch = /^\/tours\/([^/]+)$/.exec(path);
     // a permanent tour route page (/tours/istanbul-turu), see TourIdPage
     const tourRoute = tourIdMatch ? getLiveRoute(tourIdMatch[1]) : null;
-    const tour = tourIdMatch && !tourRoute ? tours.find((t) => String(t.id) === tourIdMatch[1]) : null;
+    // a tour hub (/tours/mualice-turlari): its own page, not a missing tour
+    const tourHub = tourIdMatch ? getTourHub(tourIdMatch[1]) : null;
+    const tour = tourIdMatch && !tourRoute && !tourHub ? tours.find((t) => String(t.id) === tourIdMatch[1]) : null;
     const tourItineraryMatch = /^\/tours\/([^/]+)\/itinerary$/.exec(path);
     const tourForItinerary = tourItineraryMatch ? tours.find((t) => String(t.id) === tourItineraryMatch[1]) : null;
     const tourItineraryNotFound = !!tourItineraryMatch && !toursLoading && !tourForItinerary;
@@ -116,7 +119,7 @@ export default function usePageMeta() {
     // Server-side (prerender.mjs) already 301s a stale tour ID at build
     // time; this covers the same case for any visit that lands on this ID
     // between builds, once the client confirms it's really gone.
-    const tourNotFound = !!tourIdMatch && !tourRoute && !toursLoading && !tour;
+    const tourNotFound = !!tourIdMatch && !tourRoute && !tourHub && !toursLoading && !tour;
     const vizaCountryMatch = /^\/viza\/([^/]+)$/.exec(path);
     const vizaCountry = vizaCountryMatch ? getVizaCountryBySlug(vizaCountryMatch[1]) : null;
     const vizaCountryName = vizaCountry ? t(`countries.${vizaCountry.name}`, vizaCountry.name) : null;
@@ -161,6 +164,8 @@ export default function usePageMeta() {
     const seoKey = SEO_KEY_BY_PATH[path] || (isEventDetail ? 'events' : undefined);
     const page = tourRoute
       ? tourRouteMeta(tourRoute, lang)
+      : tourHub
+      ? { title: tourHub.title[lang] || tourHub.title.az, desc: '' }
       : post
       ? { title: `${post.title} — Travellab`, desc: post.metaDescription || post.excerpt }
       : tour

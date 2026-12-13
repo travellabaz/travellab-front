@@ -3,8 +3,10 @@
 // Read by prerender.mjs and usePageMeta.js.
 import { getFlightRouteBySlug } from './flightRoutes.js';
 import TOUR_ROUTES from './generated/tourRoutes.js';
+import { TOUR_HUBS } from './tourHubs.js';
 
-const LIVE_ROUTE_SLUGS = new Set(TOUR_ROUTES.live.map((route) => route.slug));
+// route pages and tour hubs are written in AZ and RU only
+const LIVE_ROUTE_SLUGS = new Set([...TOUR_ROUTES.live.map((route) => route.slug), ...TOUR_HUBS.map((hub) => hub.slug)]);
 export const NOINDEX_LANGS_BY_PATH = {
   '/labpoint': ['en'],
 };

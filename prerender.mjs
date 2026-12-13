@@ -17,6 +17,7 @@ import { writeIndexNowFiles } from './scripts/indexnow.mjs';
 import { seoTextEntry } from './src/data/seoTextEntry.js';
 import { pricedFlightMeta } from './src/utils/flightMeta.js';
 import TOUR_ROUTES from './src/data/generated/tourRoutes.js';
+import { TOUR_HUBS } from './src/data/tourHubs.js';
 import { tourRouteMeta, tourRouteHeading } from './src/utils/tourRouteMeta.js';
 import { VIZA_COUNTRIES, vizaCountrySlug } from './src/data/vizaCountries.js';
 import { TOUR_SEARCH_COUNTRIES } from './src/data/tourSearchCountries.js';
@@ -545,6 +546,10 @@ async function main() {
   for (const route of TOUR_ROUTES.live) {
     routeEntries.push({ bareRoutePath: `/tours/${route.slug}`, kind: 'tourRoute', route, langs: ['az', 'ru'] });
   }
+  // tour hubs (AZ/RU): their title, description, text and FAQ are the CRM's
+  for (const hub of TOUR_HUBS) {
+    routeEntries.push({ bareRoutePath: `/tours/${hub.slug}`, kind: 'tourHub', hub, langs: ['az', 'ru'] });
+  }
   for (const tour of activeTours) {
     // an old tour page whose route is live or archived is a 301 now (writeRedirects), not a page
     if (TOUR_ROUTES.postToRoute[String(tour.id)] || TOUR_ROUTES.archive[String(tour.id)]) continue;
@@ -626,6 +631,10 @@ async function main() {
           ? t('seo.flightRouteTitlePrice', { origin: t('flights.baku'), destination: destinationName, ...priced })
           : t('seo.flightRouteTitle', { origin: t('flights.baku'), destination: destinationName });
         desc = priced ? t('seo.flightRouteDescPrice', { destination: destinationName, ...priced }) : t('seo.flightRouteDesc', { destination: destinationName });
+        image = DEFAULT_OG_IMAGE;
+      } else if (kind === 'tourHub') {
+        title = entry.hub.title[lang] || entry.hub.title.az;
+        desc = '';
         image = DEFAULT_OG_IMAGE;
       } else if (kind === 'tourRoute') {
         ({ title, desc } = tourRouteMeta(entry.route, lang));

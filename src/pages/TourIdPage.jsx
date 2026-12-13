@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import TourDetailPage from './TourDetailPage';
 import TourItineraryPage from './TourItineraryPage';
 import TourRoutePage from './TourRoutePage';
+import TourHubPage from './TourHubPage';
+import { getTourHub } from '../data/tourHubs';
 import { archivePathForPost, getLiveRoute, routeSlugForPost } from '../data/tourRoutes';
 import { buildLocalizedPath } from '../utils/locale';
 
@@ -18,6 +20,8 @@ function newAddress(id, lang) {
 export default function TourIdPage() {
   const { id } = useParams();
   const { i18n } = useTranslation();
+  const hub = getTourHub(id);
+  if (hub) return <TourHubPage hub={hub} />;
   if (getLiveRoute(id)) return <TourRoutePage slug={id} />;
   const target = newAddress(id, i18n.language);
   if (target) return <Navigate to={target} replace />;
