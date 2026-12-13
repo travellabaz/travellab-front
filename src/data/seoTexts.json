@@ -335,6 +335,70 @@
       ]
     }
   },
+  "/tours/avropa-turlari": {
+    "az": {
+      "title": "Avropa Turları 2026 — Paris, Roma, Praqa | Travellab",
+      "description": "Bakıdan Avropa turları: Paris, Roma, Praqa, Vyana, Barselona və bir səfərdə bir neçə ölkə. Aviabilet, otel, viza xidməti, 24 ayadək hissəli ödəniş.",
+      "text": "Avropa turları bir səfərdə bir neçə şəhər görmək istəyənlər üçün ən rahat seçimdir. Travellab-ın Avropa turlarında aviabilet, hotel, səhər yeməyi və şəhərlərarası yollar bir paketdə təşkil olunur. Bakıdan Paris, Roma, Praqa, Vyana, Barselona, London və digər şəhərlərə hazır turlar bu səhifədə toplanıb.\n\n## Hansı Avropa turları var?\n- Bir şəhərə turlar: Paris, Roma, Praqa, London — qısa tətil üçün.\n- Bir neçə ölkəyə turlar: Vyana–Praqa–Budapeşt, Madrid–Sevilya–Barselona, Roma–Milan–Florensiya kimi marşrutlar.\n- Şimali Avropa: Oslo–Stokholm, Vilnüs–Riqa–Tallin, Helsinki və Laplandiya.\n- Balkanlar və Aralıq dənizi: Belqrad, Sarayevo, Monteneqro, Albaniya, Afina və Krit.\n\nAktual tarixlər və qiymətlər aşağıdakı tur blokunda avtomatik yenilənir. Siyahıda istədiyiniz şəhəri tapmadınız? Yazın — menecerimiz fərdi marşrut təklif edir.\n\n## Paketə adətən nələr daxildir?\n- Bakıdan gediş-dönüş aviabiletləri\n- Əl yükü və baqaj\n- Hotellərdə yerləşmə və səhər yeməyi\n- Şəhərlərarası nəqliyyat (çoxşəhərli turlarda)\n\nHər turun dəqiq tərkibi tur səhifəsində yazılıb: bəzi turlara bələdçi, ekskursiyalar və transfer də daxildir.\n\n## Avropa turu üçün viza\nAvropa ölkələrinin çoxu Şengen zonasındadır və Azərbaycan vətəndaşları üçün Şengen vizası lazımdır. Böyük Britaniya üçün ayrıca viza tələb olunur. Balkan ölkələrinin bir qismi üçün giriş qaydaları fərqlidir — menecerimiz hər tur üçün dəqiqləşdirir. Travellab viza xidməti göstərir: sənədlərin hazırlanmasında və müraciətdə kömək edirik. Ətraflı: [viza xidməti](/viza).\n\nVizaya vaxt lazım olduğu üçün Avropa turunu səfərdən ən azı 1–2 ay əvvəl seçmək məsləhətdir.\n\n## Ödəniş: hissəli və keşbeklə\n- Bolkart, Tamkart və BirKart ilə 24 ayadək hissəli ödəniş\n- Hər tur alışında Labpoint ilə +10% keşbek\n\n## Travellab ilə necə sifariş etmək olar?\n1. Aşağıdakı Avropa turlarından birini seçin və ya WhatsApp-a yazın.\n2. Menecerimiz tarix, otel və qiyməti sizinlə dəqiqləşdirir.\n3. Viza lazımdırsa, sənədləri birlikdə hazırlayırıq.\n4. Ödənişdən sonra bilet, voucher və proqram sizə göndərilir.\n\nAvropa turlari ilə bağlı suallarınızı WhatsApp-a yazın. Yalnız bilet lazımdırsa, [aviabiletlər](/ucuslar) bölməsinə baxın.",
+      "faq": [
+        {
+          "q": "Avropa turuna nələr daxildir?",
+          "a": "Adətən aviabilet, baqaj, otel, səhər yeməyi və çoxşəhərli turlarda şəhərlərarası yollar. Hər turun dəqiq tərkibi tur səhifəsində yazılıb."
+        },
+        {
+          "q": "Avropa turu üçün viza lazımdırmı?",
+          "a": "Şengen ölkələri üçün Şengen vizası, Böyük Britaniya üçün ayrıca viza lazımdır. Travellab viza xidməti göstərir."
+        },
+        {
+          "q": "Turu nə qədər əvvəl sifariş etmək lazımdır?",
+          "a": "Viza müddətini nəzərə alaraq, səfərdən ən azı 1–2 ay əvvəl."
+        },
+        {
+          "q": "Bir səfərdə bir neçə ölkəni görmək olarmı?",
+          "a": "Bəli, Vyana–Praqa–Budapeşt, Madrid–Sevilya–Barselona kimi çoxşəhərli turlarımız var."
+        },
+        {
+          "q": "Hissəli ödəmək olarmı?",
+          "a": "Bəli, Bolkart, Tamkart və BirKart ilə 24 ayadək hissəli ödəniş mümkündür."
+        },
+        {
+          "q": "Siyahıda olmayan şəhərə tur təşkil edirsinizmi?",
+          "a": "Bəli, yazın — menecerimiz fərdi marşrut və qiymət təklif edir."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Туры в Европу из Баку 2026 — Париж, Рим, Прага | Travellab",
+      "description": "Туры в Европу из Баку: Париж, Рим, Прага, Вена, Барселона и несколько стран за одну поездку. Перелёт, отель, визовая поддержка, рассрочка до 24 месяцев.",
+      "text": "Тур в Европу — самый удобный способ увидеть несколько городов за одну поездку. В турах Travellab перелёт, отели, завтраки и переезды между городами собраны в один пакет. На этой странице — готовые туры из Баку в Париж, Рим, Прагу, Вену, Барселону, Лондон и другие города.\n\n## Какие туры в Европу есть?\n- Туры в один город: Париж, Рим, Прага, Лондон — для короткого отпуска.\n- Несколько стран за поездку: Вена–Прага–Будапешт, Мадрид–Севилья–Барселона, Рим–Милан–Флоренция.\n- Северная Европа: Осло–Стокгольм, Вильнюс–Рига–Таллин, Хельсинки и Лапландия.\n- Балканы и Средиземноморье: Белград, Сараево, Черногория, Албания, Афины и Крит.\n\nАктуальные даты и цены обновляются в блоке туров ниже автоматически. Не нашли нужный город? Напишите — менеджер предложит индивидуальный маршрут.\n\n## Что обычно входит в тур?\n- перелёт из Баку туда и обратно\n- ручная кладь и багаж\n- проживание в отелях и завтраки\n- переезды между городами (в многогородних турах)\n\nТочный состав указан на странице каждого тура: в некоторые туры входят гид, экскурсии и трансфер.\n\n## Виза в Европу\nБольшинство стран Европы входят в Шенгенскую зону — гражданам Азербайджана нужна шенгенская виза. Для Великобритании нужна отдельная виза. На Балканах правила въезда в разных странах отличаются — менеджер уточнит для каждого тура. Travellab оказывает визовую поддержку: поможем с документами и подачей. Подробнее: [визовые услуги](/viza).\n\nОформление визы занимает время, поэтому тур в Европу лучше выбирать минимум за 1–2 месяца до поездки.\n\n## Оплата: рассрочка и кешбэк\n- Рассрочка до 24 месяцев по картам Bolkart, Tamkart и BirKart\n- +10% кешбэк с каждой покупки тура через Labpoint\n\n## Как заказать тур в Travellab?\n1. Выберите тур в Европу ниже или напишите нам в WhatsApp.\n2. Менеджер уточнит даты, отель и стоимость.\n3. Если нужна виза — подготовим документы вместе.\n4. После оплаты вы получите билеты, ваучер и программу.\n\nНужен только билет? Смотрите раздел [авиабилеты](/ucuslar).",
+      "faq": [
+        {
+          "q": "Что входит в тур в Европу?",
+          "a": "Обычно перелёт, багаж, отели, завтраки и переезды между городами в многогородних турах. Точный состав указан на странице тура."
+        },
+        {
+          "q": "Нужна ли виза для тура в Европу?",
+          "a": "Для стран Шенгена — шенгенская виза, для Великобритании — отдельная виза. Travellab оказывает визовую поддержку."
+        },
+        {
+          "q": "За сколько времени бронировать тур?",
+          "a": "С учётом сроков визы — минимум за 1–2 месяца до поездки."
+        },
+        {
+          "q": "Можно увидеть несколько стран за одну поездку?",
+          "a": "Да, есть многогородние туры: Вена–Прага–Будапешт, Мадрид–Севилья–Барселона и другие."
+        },
+        {
+          "q": "Можно ли оплатить в рассрочку?",
+          "a": "Да, по картам Bolkart, Tamkart и BirKart — до 24 месяцев."
+        },
+        {
+          "q": "Организуете тур в город, которого нет в списке?",
+          "a": "Да, напишите — менеджер предложит индивидуальный маршрут и цену."
+        }
+      ]
+    }
+  },
   "/tours/mualice-turlari": {
     "az": {
       "title": "Müalicə Turları və Sanatoriyalar — Karlovy Vary | Travellab",

@@ -11,16 +11,19 @@ import { toTourCartItem } from '../utils/tourCartItem';
 import { cdnImage } from '../utils/cdnImage';
 import { tourHref } from '../data/tourRoutes';
 
-export default function TourCard({ tour }) {
+// routePrice (a hub's card of a route page): the nearest departure's price from the route's data instead of
+// the caption's, null for a route between departures (no price, no "expired" badge); undefined: the caption's
+export default function TourCard({ tour, routePrice }) {
   const { t } = useTranslation();
   const { isAuthenticated, profile } = useAuth();
   const { openManagerContact } = useModals();
   const { has, toggle } = useWishlist();
   const navigate = useLocalizedNavigate();
-  const price = extractMinPrice(tour.description);
+  const byRoute = routePrice !== undefined;
+  const price = byRoute ? routePrice : extractMinPrice(tour.description);
   const reward = price ? calcReward(price) : null;
   const balanceDiscount = price && isAuthenticated ? calcBalanceDiscount(price, Number(profile.azn) || 0) : null;
-  const expired = isTourExpired(tour.description);
+  const expired = byRoute ? false : isTourExpired(tour.description);
   const wishlisted = has('tour', String(tour.id));
 
   return (

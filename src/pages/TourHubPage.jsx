@@ -6,6 +6,9 @@ import { hubRoutes } from '../data/tourHubs';
 import { useWhatsAppTarget } from '../context/WhatsAppTargetContext';
 import { waLink } from '../utils/whatsappContact';
 
+const lowest = (prices) =>
+  (Array.isArray(prices) ? prices : []).filter((p) => p && p.amount > 0).sort((a, b) => a.amount - b.amount)[0] || null;
+
 // A tour hub (/tours/mualice-turlari): its H1 and the cards of its live routes, their dates and prices as
 // the tours list shows them. The SEO team's text and FAQ come from the CRM under it (AdminSeoText, App.jsx).
 export default function TourHubPage({ hub }) {
@@ -13,10 +16,12 @@ export default function TourHubPage({ hub }) {
   const lang = i18n.language === 'ru' ? 'ru' : 'az';
   const { number } = useWhatsAppTarget();
   // every route page's data (its current post as a tour); not loaded yet: suspends, like the route page
-  const tours = hubRoutes(hub, LIVE_TOUR_ROUTES)
+  // the routes with an upcoming departure first, each card with that departure's lowest price
+  const cards = hubRoutes(hub, LIVE_TOUR_ROUTES)
     .map((route) => readFullRoute(route.slug))
     .filter((route) => route && route.tour)
-    .map((route) => route.tour);
+    .map((route) => ({ tour: route.tour, price: lowest((route.departures || [])[0]?.prices) }))
+    .sort((a, b) => (b.price ? 1 : 0) - (a.price ? 1 : 0));
   const h1 = hub.h1[lang] || hub.h1.az;
 
   return (
@@ -30,10 +35,10 @@ export default function TourHubPage({ hub }) {
               <h1 className="tl-title">{h1}</h1>
             </div>
           </div>
-          {tours.length > 0 ? (
+          {cards.length > 0 ? (
             <div className="tl-pkg-grid">
-              {tours.map((tour) => (
-                <TourCard key={tour.id} tour={tour} />
+              {cards.map(({ tour, price }) => (
+                <TourCard key={tour.id} tour={tour} routePrice={price} />
               ))}
             </div>
           ) : (
