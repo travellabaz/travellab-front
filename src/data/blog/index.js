@@ -27,9 +27,12 @@ function loadFullPost(slug) {
 
 // The whole post (with its text) in that language. Not loaded yet: suspends (throws the loading
 // promise) — the post page sits in App's <Suspense>, which keeps the prerendered HTML meanwhile.
+// A localized post carries its language's slug (post.ru.slug): the text's file is the AZ (canonical) one,
+// so it is looked up by that; by the RU/EN slug the file was never found and the RU/EN page had no text
 export function readFullPost(post, locale) {
-  if (!fullBySlug.has(post.slug)) throw loadFullPost(post.slug);
-  const full = fullBySlug.get(post.slug);
+  const canonical = (BLOG_POSTS.find((p) => p.slug === post.slug || allSlugsOf(p).has(post.slug)) || post).slug;
+  if (!fullBySlug.has(canonical)) throw loadFullPost(canonical);
+  const full = fullBySlug.get(canonical);
   return full ? localizePost(full, locale) : post;
 }
 

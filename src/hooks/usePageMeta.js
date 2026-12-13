@@ -17,6 +17,7 @@ import { adminSeoEntry } from '../data/seoTexts';
 import { pricedFlightMeta } from '../utils/flightMeta';
 import { getLiveRoute } from '../data/tourRoutes';
 import { getTourHub } from '../data/tourHubs';
+import { getVizaHub } from '../data/vizaHubs';
 import { tourRouteMeta } from '../utils/tourRouteMeta';
 import { isTourExpired } from '../utils/tourDate';
 import { TOUR_CATEGORIES } from '../utils/tourCategory';
@@ -122,6 +123,7 @@ export default function usePageMeta() {
     const tourNotFound = !!tourIdMatch && !tourRoute && !tourHub && !toursLoading && !tour;
     const vizaCountryMatch = /^\/viza\/([^/]+)$/.exec(path);
     const vizaCountry = vizaCountryMatch ? getVizaCountryBySlug(vizaCountryMatch[1]) : null;
+    const vizaHub = vizaCountryMatch && !vizaCountry ? getVizaHub(vizaCountryMatch[1]) : null;
     const vizaCountryName = vizaCountry ? t(`countries.${vizaCountry.name}`, vizaCountry.name) : null;
     // "Виза в Грецию", not the bare nominative "Виза в Греция" — see
     // utils/ruGrammar.js (AZ/EN pass through unchanged).
@@ -180,6 +182,8 @@ export default function usePageMeta() {
             }
           : shopCategory
           ? { title: t('seo.shopCategoryTitle', { category: shopCategory, year: new Date().getFullYear() }), desc: t('seo.shopCategoryDesc', { category: shopCategory }) }
+          : vizaHub
+            ? { title: vizaHub.title[lang] || vizaHub.title.az, desc: '' }
           : vizaCountry
             ? { title: t('seo.vizaCountryTitle', { country: vizaCountryNameAcc, defaultValue: `${vizaCountryNameAcc} — Travellab` }), desc: t('seo.vizaCountryDesc', { country: vizaCountryNameAcc, defaultValue: '' }) }
             : tourSearchCountry

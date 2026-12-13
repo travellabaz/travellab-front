@@ -18,6 +18,7 @@ import { seoTextEntry } from './src/data/seoTextEntry.js';
 import { pricedFlightMeta } from './src/utils/flightMeta.js';
 import TOUR_ROUTES from './src/data/generated/tourRoutes.js';
 import { TOUR_HUBS } from './src/data/tourHubs.js';
+import { VIZA_HUBS } from './src/data/vizaHubs.js';
 import { tourRouteMeta, tourRouteHeading } from './src/utils/tourRouteMeta.js';
 import { VIZA_COUNTRIES, vizaCountrySlug } from './src/data/vizaCountries.js';
 import { TOUR_SEARCH_COUNTRIES } from './src/data/tourSearchCountries.js';
@@ -333,7 +334,7 @@ function writeLlmsTxt(pages, lang) {
     words.contact,
     '',
     ...(services.length ? [`## ${words.sections[0]}`, ...services, ''] : []),
-    ...section(words.sections[1], (page) => page.kind === 'vizaCountry'),
+    ...section(words.sections[1], (page) => page.kind === 'vizaCountry' || page.kind === 'vizaHub'),
     ...section(words.sections[2], (page) => page.kind === 'flightRoute'),
     ...section(words.sections[3], (page) => page.kind === 'tourSearchCountry' || page.kind === 'tourRoute'),
   ].join('\n');
@@ -535,6 +536,10 @@ async function main() {
     const barePathByLang = Object.fromEntries(LANGUAGES.map((l) => [l, `/viza/${vizaCountrySlug(country, l)}`]));
     routeEntries.push({ bareRoutePath: `/viza/${country.slug}`, barePathByLang, kind: 'vizaCountry', country, langs: LANGUAGES });
   }
+  // visa hubs (AZ/RU): their table here, their sections, title and description the CRM's
+  for (const hub of VIZA_HUBS) {
+    routeEntries.push({ bareRoutePath: `/viza/${hub.slug}`, kind: 'vizaHub', hub, langs: ['az', 'ru'] });
+  }
   for (const country of TOUR_SEARCH_COUNTRIES) {
     routeEntries.push({ bareRoutePath: `/tours/search/${country.slug}`, kind: 'tourSearchCountry', country, langs: LANGUAGES });
   }
@@ -631,6 +636,10 @@ async function main() {
           ? t('seo.flightRouteTitlePrice', { origin: t('flights.baku'), destination: destinationName, ...priced })
           : t('seo.flightRouteTitle', { origin: t('flights.baku'), destination: destinationName });
         desc = priced ? t('seo.flightRouteDescPrice', { destination: destinationName, ...priced }) : t('seo.flightRouteDesc', { destination: destinationName });
+        image = DEFAULT_OG_IMAGE;
+      } else if (kind === 'vizaHub') {
+        title = entry.hub.title[lang] || entry.hub.title.az;
+        desc = '';
         image = DEFAULT_OG_IMAGE;
       } else if (kind === 'tourHub') {
         title = entry.hub.title[lang] || entry.hub.title.az;

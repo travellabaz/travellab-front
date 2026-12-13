@@ -4,6 +4,7 @@
 import { getFlightRouteBySlug } from './flightRoutes.js';
 import TOUR_ROUTES from './generated/tourRoutes.js';
 import { TOUR_HUBS } from './tourHubs.js';
+import { VIZA_HUBS } from './vizaHubs.js';
 
 // route pages and tour hubs are written in AZ and RU only
 const LIVE_ROUTE_SLUGS = new Set([...TOUR_ROUTES.live.map((route) => route.slug), ...TOUR_HUBS.map((hub) => hub.slug)]);
@@ -25,10 +26,17 @@ function isEnglishTourRoutePage(barePath, lang) {
   return lang === 'en' && !!match && LIVE_ROUTE_SLUGS.has(match[1]);
 }
 
+// a visa hub is written in AZ and RU only
+function isEnglishVizaHub(barePath, lang) {
+  const match = /^\/viza\/([^/]+)$/.exec(barePath);
+  return lang === 'en' && !!match && VIZA_HUBS.some((hub) => hub.slug === match[1]);
+}
+
 export function isPathIndexedInLang(barePath, lang) {
   return (
     !(NOINDEX_LANGS_BY_PATH[barePath] || []).includes(lang) &&
     !isThinFlightRoutePage(barePath, lang) &&
-    !isEnglishTourRoutePage(barePath, lang)
+    !isEnglishTourRoutePage(barePath, lang) &&
+    !isEnglishVizaHub(barePath, lang)
   );
 }

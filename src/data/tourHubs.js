@@ -22,6 +22,19 @@ export const TOUR_HUBS = [
       'Yunanıstan', 'Malta', 'Sloveniya', 'Slovakiya', 'Bolqarıstan', 'Rumıniya',
     ],
   },
+  {
+    slug: 'balayi-turlari',
+    h1: { az: 'Balayı turları', ru: 'Туры на медовый месяц' },
+    title: { az: 'Balayı Turları 2026 | Travellab', ru: 'Туры на медовый месяц 2026 | Travellab' },
+    // no route carries a "balayı" mark: the honeymoon countries the SEO team named, and any route named so
+    match: /balay[ıi]|медов|свадеб/i,
+    // a concert trip is no honeymoon
+    noEvents: true,
+    countries: [
+      'Maldiv', 'Maldiv adaları', 'İndoneziya', 'Tayland', 'Tailand', 'Tanzaniya', 'Mavriki', 'Şri-Lanka', 'Vyetnam',
+      'Sinqapur', 'Malayziya', 'BƏƏ', 'Birləşmiş Ərəb Əmirlikləri',
+    ],
+  },
 ];
 
 export function getTourHub(slug) {
@@ -32,7 +45,8 @@ export function getTourHub(slug) {
 export function hubRoutes(hub, liveRoutes) {
   return liveRoutes.filter(
     (route) =>
-      (hub.match && hub.match.test(`${route.slug} ${route.nameAz || ''} ${route.nameRu || ''}`)) ||
-      (hub.countries && hub.countries.includes(route.countryAz))
+      !(hub.noEvents && route.type === 'EVENT') &&
+      ((hub.match && hub.match.test(`${route.slug} ${route.nameAz || ''} ${route.nameRu || ''}`)) ||
+        (hub.countries && hub.countries.includes(route.countryAz)))
   );
 }

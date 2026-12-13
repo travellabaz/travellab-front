@@ -15459,3 +15459,25 @@ body.tl-cart-open .tl-tourp-stickybar {
   border-radius: 12px;
   background: var(--tl-gray-50);
 }
+
+/* visa hub (/viza/vizasiz-olkeler): the countries' table */
+.tl-viza-hub-intro { max-width: 820px; color: var(--tl-gray-600); font-size: 15px; line-height: 1.6; margin: 12px 0 28px; }
+.tl-viza-hub-table-wrap { overflow-x: auto; margin: 12px 0 10px; border: 1px solid var(--tl-gray-200); border-radius: 14px; background: #fff; }
+.tl-viza-hub-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tl-viza-hub-table th { text-align: left; padding: 12px 16px; background: var(--tl-gray-50, #f6f7f9); color: var(--tl-navy); font-weight: 700; white-space: nowrap; }
+.tl-viza-hub-table td { padding: 11px 16px; border-top: 1px solid var(--tl-gray-200); vertical-align: top; color: var(--tl-navy); }
+.tl-viza-hub-table td:first-child { font-weight: 600; white-space: nowrap; }
+.tl-viza-hub-table a { color: var(--tl-green); text-decoration: none; font-weight: 600; }
+.tl-viza-hub-table a:hover { text-decoration: underline; }
+.tl-viza-hub-source { font-size: 13px; color: var(--tl-gray-600); margin: 8px 0 0; }
+.tl-viza-hub-source a { color: var(--tl-green); font-weight: 600; text-decoration: none; }
+/* a phone: every row a card (country, then its stay and links under their labels), no sideways scroll */
+@media (max-width: 640px) {
+  .tl-viza-hub-table-wrap { border: none; background: none; overflow: visible; }
+  .tl-viza-hub-table thead { display: none; }
+  .tl-viza-hub-table, .tl-viza-hub-table tbody, .tl-viza-hub-table tr, .tl-viza-hub-table td { display: block; width: 100%; box-sizing: border-box; }
+  .tl-viza-hub-table tr { background: #fff; border: 1px solid var(--tl-gray-200); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; }
+  .tl-viza-hub-table td { border: none; padding: 3px 0; font-size: 14px; }
+  .tl-viza-hub-table td:first-child { font-size: 15px; white-space: normal; padding-bottom: 6px; }
+  .tl-viza-hub-table td[data-label]::before { content: attr(data-label) ': '; color: var(--tl-gray-600); font-weight: 500; }
+}

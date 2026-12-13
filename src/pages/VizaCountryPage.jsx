@@ -6,12 +6,17 @@ import FaqSection from '../components/FaqSection';
 import Breadcrumb from '../components/Breadcrumb';
 import SeoBodyText from '../components/SeoBodyText';
 import { getVizaCountryBySlug } from '../data/vizaCountries';
+import { getVizaHub } from '../data/vizaHubs';
+import VizaHubPage from './VizaHubPage';
 import { toAccusative, toGenitive } from '../utils/ruGrammar';
 
 export default function VizaCountryPage() {
   const { t, i18n } = useTranslation();
   const { country: slug } = useParams();
   const country = getVizaCountryBySlug(slug);
+  // a visa hub (/viza/vizasiz-olkeler) has the same address shape as a country
+  const hub = country ? null : getVizaHub(slug);
+  if (hub) return <VizaHubPage hub={hub} />;
 
   if (!country) {
     return (

@@ -223,6 +223,16 @@ export default function BlogPostPage() {
               </ol>
             </nav>
           )}
+          {/* a post with a page that answers its question better (the visa-free hub): that page first, so the
+              two do not compete in search */}
+          {post.topCta && (
+            <Link to={post.topCta.to} className="tl-article-tour-cta" style={{ marginBottom: 24 }}>
+              <span>
+                <strong>{post.topCta.label[lang] || post.topCta.label.az}</strong>
+              </span>
+              <span className="tl-article-tour-cta-arrow" aria-hidden="true">→</span>
+            </Link>
+          )}
           <div className="tl-article-body">
             {body.map((block, i) => {
               if (block.type === 'h2') return <h2 key={i} id={slugify(block.text)}>{block.text}</h2>;

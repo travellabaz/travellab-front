@@ -362,5 +362,13 @@
       }
     ],
     "slug": "visa-free-countries-for-azerbaijani-citizens-travel-guide"
+  },
+  "topCta": {
+    "to": "/viza/vizasiz-olkeler",
+    "label": {
+      "az": "Tam və aktual siyahı: Azərbaycan vətəndaşları üçün vizasız ölkələr və qalma müddətləri",
+      "ru": "Полный и актуальный список: безвизовые страны для граждан Азербайджана и сроки пребывания",
+      "en": "Full and current list: visa-free countries for Azerbaijani citizens"
+    }
   }
 }
