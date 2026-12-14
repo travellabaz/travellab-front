@@ -56,7 +56,7 @@
       },
       {
         "type": "p",
-        "text": "Baqajla bağlı yaranan problemlər səyahətin ən stresli anlarından biridir. Aviabilet alarkən unutmayın ki, ekonom sinfin ən ucuz tarifləri adətən yalnız əl yükü (hand luggage) daxil edir. Əgər böyük çanta (checked baggage) götürmək istəyirsinizsə, bunu əvvəlcədən bilet alarkən və ya daha sonra əlavə olaraq tətbiq vasitəsilə almaq hava limanındakı cərimə ödənişlərindən qat-qat ucuz başa gələcək. Əl yükünün ölçüləri isə aviaşirkətdən asılı olaraq dəyişir: adətən 55x40x20 sm ölçülərində olur və çəkisi 7-10 kq arasında məhdudlaşdırılır."
+        "text": "Baqajla bağlı yaranan problemlər səyahətin ən stresli anlarından biridir. Aviabilet alarkən unutmayın ki, ekonom sinfin ən aşağı qiymətli tarifləri adətən yalnız əl yükü (hand luggage) daxil edir. Əgər böyük çanta (checked baggage) götürmək istəyirsinizsə, bunu əvvəlcədən bilet alarkən və ya daha sonra əlavə olaraq tətbiq vasitəsilə almaq hava limanındakı cərimə ödənişlərindən qat-qat sərfəli olacaq. Əl yükünün ölçüləri isə aviaşirkətdən asılı olaraq dəyişir: adətən 55x40x20 sm ölçülərində olur və çəkisi 7-10 kq arasında məhdudlaşdırılır."
       },
       {
         "type": "p",
@@ -80,7 +80,7 @@
       },
       {
         "type": "p",
-        "text": "Planlar hər zaman dəyişə bilər və bəzən səyahəti təxirə salmaq və ya uçuş tarixini yenidən tənzimləmək lazım gəlir. Bilet alarkən diqqət yetirməli olduğunuz ən vacib məqam onun tarif şərtləridir (fare rules). Ən ucuz ekonom biletlər adətən 'Non-refundable' (geri qaytarılmayan) və 'Non-changeable' (dəyişdirilməyən) kateqoriyasına aid olur. Bu o deməkdir ki, uçuşa gəlməsəniz, ödədiyiniz məbləğ tamamilə yanır."
+        "text": "Planlar hər zaman dəyişə bilər və bəzən səyahəti təxirə salmaq və ya uçuş tarixini yenidən tənzimləmək lazım gəlir. Bilet alarkən diqqət yetirməli olduğunuz ən vacib məqam onun tarif şərtləridir (fare rules). Ən aşağı qiymətli ekonom biletlər adətən 'Non-refundable' (geri qaytarılmayan) və 'Non-changeable' (dəyişdirilməyən) kateqoriyasına aid olur. Bu o deməkdir ki, uçuşa gəlməsəniz, ödədiyiniz məbləğ tamamilə yanır."
       },
       {
         "type": "p",
@@ -410,5 +410,5 @@
   "refreshedFor": [
     "выбор авиабилет по тарифу и классу"
   ],
-  "qualityIssues": []
+  "qualityIssues": [ ]
 }
