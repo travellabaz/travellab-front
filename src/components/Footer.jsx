@@ -2,6 +2,9 @@ import { useTranslation } from 'react-i18next';
 import Link from './LocalizedLink';
 import LogoFull from './LogoFull';
 import { useModals } from '../context/ModalContext';
+import { HUB_LINKS, hubLinksFor } from '../data/hubLinks';
+import { useLocation } from 'react-router-dom';
+import { getLocaleFromPathname } from '../utils/locale';
 
 // Decorative footer icons — exact paths from the Figma footer (provided
 // directly by the user), framed via viewBox rather than re-based to 0,0
@@ -73,6 +76,7 @@ export default function Footer() {
   const { openPrivacy, openTerms, openAuth } = useModals();
   const { t } = useTranslation();
   const year = new Date().getFullYear();
+  const hubs = hubLinksFor(HUB_LINKS, getLocaleFromPathname(useLocation().pathname));
 
   return (
     <footer className="tl-footer">
@@ -111,6 +115,16 @@ export default function Footer() {
           </div>
 
           <div className="tl-footer-cols">
+            {hubs.length > 0 && (
+              <div className="tl-footer-col">
+                <div className="tl-footer-col-title">{t('footer.popular')}</div>
+                {hubs.map((link) => (
+                  <Link key={link.to} to={link.to}>
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            )}
             <div className="tl-footer-col">
               <div className="tl-footer-col-title">{t('footer.company')}</div>
               <Link to="/about">{t('footer.about')}</Link>

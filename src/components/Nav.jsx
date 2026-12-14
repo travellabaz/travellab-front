@@ -17,6 +17,12 @@ import useBodyScrollLock from '../hooks/useBodyScrollLock';
 
 const LANG_SHORT_LABEL = { az: 'AZ', ru: 'RU', en: 'EN' };
 
+import { TOUR_HUB_LINKS, VIZA_HUB_LINKS, hubLinksFor } from '../data/hubLinks';
+
+// the hubs under "Turlar" and "Viza": a hover submenu on a desktop, indented rows in the phone's menu; in the
+// HTML either way, so Google follows them
+const SUB_LINKS = { tours: TOUR_HUB_LINKS, viza: VIZA_HUB_LINKS };
+
 const NAV_LINK_PATHS = [
   { path: '/search', key: 'flights', icon: 'plane' },
   { path: '/hotels', key: 'hotels', icon: 'bed' },
@@ -157,6 +163,15 @@ export default function Nav() {
                 {badge && <span className="tl-mobile-menu-row-badge">{t('nav.newBadge')}</span>}
                 <NavIcon name="chevronRight" className="tl-mobile-menu-row-chevron" />
               </NavLink>
+              {SUB_LINKS[key] && hubLinksFor(SUB_LINKS[key], lang).length > 0 && (
+                <div className="tl-mobile-menu-sub">
+                  {hubLinksFor(SUB_LINKS[key], lang).map((link) => (
+                    <NavLink key={link.to} to={localize(link.to)} onClick={closeMobileMenuForNav}>
+                      {link.label}
+                    </NavLink>
+                  ))}
+                </div>
+              )}
             </li>
           ))}
           <li className="tl-mobile-menu-pill-row">
@@ -232,7 +247,7 @@ export default function Nav() {
       </Link>
       <ul className="tl-nav-links">
         {NAV_LINK_PATHS.map(({ path, key, badge }) => (
-          <li key={path}>
+          <li key={path} className={SUB_LINKS[key] && hubLinksFor(SUB_LINKS[key], lang).length ? 'tl-nav-has-sub' : undefined}>
             <NavLink to={localize(path)} className={({ isActive }) => (isActive ? 'active' : undefined)} onClick={closeMobileMenuForNav}>
               {badge ? (
                 <span className="tl-nav-link-badged">
@@ -245,6 +260,15 @@ export default function Nav() {
                 t(`nav.${key}`)
               )}
             </NavLink>
+            {SUB_LINKS[key] && hubLinksFor(SUB_LINKS[key], lang).length > 0 && (
+              <ul className="tl-nav-sub">
+                {hubLinksFor(SUB_LINKS[key], lang).map((link) => (
+                  <li key={link.to}>
+                    <NavLink to={localize(link.to)}>{link.label}</NavLink>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
         <li>

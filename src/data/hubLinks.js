@@ -1,0 +1,18 @@
+// The hub pages linked from the menu, the home page and the footer (SEO review 2026-12: Google takes no
+// IndexNow, it finds the hubs by internal links). AZ and RU only: the hubs have no EN page.
+export const TOUR_HUB_LINKS = [
+  { to: '/tours/yeni-il-turlari', label: { az: 'Yeni il turları', ru: 'Новогодние туры' } },
+  { to: '/tours/avropa-turlari', label: { az: 'Avropa turları', ru: 'Туры в Европу' } },
+  { to: '/tours/balayi-turlari', label: { az: 'Balayı turları', ru: 'Туры на медовый месяц' } },
+  { to: '/tours/mualice-turlari', label: { az: 'Müalicə turları', ru: 'Лечебные туры' } },
+];
+
+export const VIZA_HUB_LINKS = [{ to: '/viza/vizasiz-olkeler', label: { az: 'Vizasız ölkələr', ru: 'Безвизовые страны' } }];
+
+export const HUB_LINKS = [...TOUR_HUB_LINKS, ...VIZA_HUB_LINKS];
+
+// the links of a language: none on an English page
+export function hubLinksFor(links, lang) {
+  if (lang !== 'az' && lang !== 'ru') return [];
+  return links.map((link) => ({ to: link.to, label: link.label[lang] }));
+}

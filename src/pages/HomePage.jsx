@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import StoriesSection from '../sections/StoriesSection';
 import ToursSection from '../sections/ToursSection';
+import PopularHubsSection from '../sections/PopularHubsSection';
 import HotelsSection from '../sections/HotelsSection';
 import CtaSection from '../sections/CtaSection';
 import LabpointSection from '../sections/LabpointSection';
@@ -18,6 +19,7 @@ export default function HomePage() {
     <main className="tpwl-main">
       <StoriesSection />
       <ToursSection />
+      <PopularHubsSection />
       <ShopSection />
       <HotelsSection />
       <CtaSection />

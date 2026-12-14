@@ -15481,3 +15481,25 @@ body.tl-cart-open .tl-tourp-stickybar {
   .tl-viza-hub-table td:first-child { font-size: 15px; white-space: normal; padding-bottom: 6px; }
   .tl-viza-hub-table td[data-label]::before { content: attr(data-label) ': '; color: var(--tl-gray-600); font-weight: 500; }
 }
+
+/* "Turlar" / "Viza" hub submenu: in the HTML always (Google follows it), shown on hover or keyboard focus */
+.tl-nav-links .tl-nav-has-sub { position: relative; }
+.tl-nav-links .tl-nav-sub {
+  position: absolute; top: 100%; left: 0; z-index: 50; min-width: 220px; margin: 0; padding: 8px; list-style: none;
+  background: #fff; border: 1px solid var(--tl-gray-200); border-radius: 14px; box-shadow: 0 12px 32px rgba(15, 30, 60, 0.12);
+  opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+.tl-nav-links .tl-nav-has-sub:hover > .tl-nav-sub,
+.tl-nav-links .tl-nav-has-sub:focus-within > .tl-nav-sub { opacity: 1; visibility: visible; transform: none; }
+.tl-nav-links .tl-nav-sub a { display: block; padding: 9px 12px; border-radius: 10px; font-size: 14px; white-space: nowrap; }
+.tl-nav-links .tl-nav-sub a.active { color: var(--tl-navy); background: var(--tl-gray-100); font-weight: 600; }
+
+/* the same links in the phone's menu: indented under their row */
+.tl-mobile-menu-sub { display: flex; flex-direction: column; padding: 0 0 6px 52px; }
+.tl-mobile-menu-sub a { padding: 8px 0; font-size: 14px; color: var(--tl-gray-600); text-decoration: none; }
+.tl-mobile-menu-sub a.active { color: var(--tl-green); font-weight: 600; }
+
+/* home page: the hubs as pills under the tours */
+.tl-popular-hubs { padding: 8px 0 24px; }
+.tl-popular-hubs-title { font-size: 20px; font-weight: 800; color: var(--tl-navy); margin: 0 0 12px; }
+.tl-popular-hubs-list { flex-wrap: wrap; }
