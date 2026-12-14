@@ -266,7 +266,7 @@ export default function usePageMeta() {
     // only the analytics tags (utm_*) keep a page indexable
     const azOnlyNoindex =
       lang !== DEFAULT_LANGUAGE &&
-      ((!!tourIdMatch && !tourRoute && tourIdMatch[1] !== 'search') || !!tourItineraryMatch || !!shopProductMatch);
+      ((!!tourIdMatch && !tourRoute && !tourHub && tourIdMatch[1] !== 'search') || !!tourItineraryMatch || !!shopProductMatch);
     const routeNoindex = !!tourRoute && !tourRoute.indexed;
     const searchParamsNoindex = [...new URLSearchParams(location.search).keys()].some(
       (key) => !INDEXABLE_PARAMS.has(key) && !/^(utm_|gclid$|fbclid$|gbraid$|wbraid$|yclid$|msclkid$)/.test(key)
@@ -290,8 +290,9 @@ export default function usePageMeta() {
       ? SUPPORTED_LANGUAGES.filter((l) => isPostAvailableInLocale(rawPost, l) && isBlogPostIndexable(rawPost, l))
       : SUPPORTED_LANGUAGES;
     // tours and Shop are AZ-only for Google (see prerender.mjs AZ_ONLY_KINDS): RU/EN stay out of hreflang
+    // a route page and a hub have their RU page (prerender.mjs lists both), only an old tour page is AZ-only
     const azOnlyPage =
-      (!!tourIdMatch && tourIdMatch[1] !== 'search') || !!tourItineraryMatch || !!shopProductMatch;
+      (!!tourIdMatch && !tourRoute && !tourHub && tourIdMatch[1] !== 'search') || !!tourItineraryMatch || !!shopProductMatch;
     const availableLangs = (azOnlyPage ? allLangs.filter((l) => l === DEFAULT_LANGUAGE) : allLangs).filter((l) =>
       isPathIndexedInLang(path, l)
     );
