@@ -84,7 +84,7 @@
       },
       {
         "type": "p",
-        "text": "Ad düzəlişi üçün tələb olunan məbləğ tamamilə aviaşirkətin tarif siyasətindən və biletin növündən asılıdır. Ekonom sinfin ucuz tarifləri (promo və ya non-refundable) adətən heç bir dəyişikliyə icazə vermir və ya ad dəyişikliyi üçün biletin qiymətindən də baha rüsum tələb edə bilər. Biznes sinif biletlərdə və ya tam flexible (dəyişdirilə bilən) tariflərdə isə bu proses adətən tamamilə ödənişsiz həyata keçirilir."
+        "text": "Ad düzəlişi üçün tələb olunan məbləğ tamamilə aviaşirkətin tarif siyasətindən və biletin növündən asılıdır. Ekonom sinfin ən aşağı qiymətli tarifləri (promo və ya non-refundable) adətən heç bir dəyişikliyə icazə vermir və ya ad dəyişikliyi üçün biletin qiymətindən də baha rüsum tələb edə bilər. Biznes sinif biletlərdə və ya tam flexible (dəyişdirilə bilən) tariflərdə isə bu proses adətən tamamilə ödənişsiz həyata keçirilir."
       },
       {
         "type": "p",
@@ -430,7 +430,5 @@
   "refreshedFor": [
     "ad düzəltmək"
   ],
-  "qualityIssues": [
-    "az: \"ucuz\" yox, \"sərfəli\""
-  ]
+  "qualityIssues": [ ]
 }
