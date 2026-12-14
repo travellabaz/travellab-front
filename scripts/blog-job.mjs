@@ -16,6 +16,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { extractMinPrice } from '../src/utils/price.js';
 import { TOUR_SEARCH_COUNTRIES } from '../src/data/tourSearchCountries.js';
+import { VIZA_HUBS } from '../src/data/vizaHubs.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -142,7 +143,9 @@ async function generate(lang, prompt) {
   for (const [i, { model, waitMs }] of ATTEMPTS.entries()) {
     if (i > 0) await sleep(lastError?.status === 503 || lastError?.status === 429 ? waitMs : 2_000);
     try {
-      const draft = await callModel(i > 1 ? prompt + LENGTH_REMINDER[lang] : prompt, model);
+      // a refused text (no HTTP status: our own check) is asked again with the reason
+      const refused = lastError && !lastError.status ? REFUSED[lang] + lastError.message : '';
+      const draft = await callModel((i > 1 ? prompt + LENGTH_REMINDER[lang] : prompt) + refused, model);
       checkShape(draft, lang);
       return draft;
     } catch (err) {
@@ -152,6 +155,11 @@ async function generate(lang, prompt) {
   }
   throw lastError;
 }
+
+const REFUSED = {
+  az: '\n\nƏvvəlki cavab avtomatik yoxlamadan keçmədi, düzəlt: ',
+  ru: '\n\nПрошлый ответ не прошёл автоматическую проверку, исправь: ',
+};
 
 const LENGTH_REMINDER = {
   az: '\n\nVACİB: body-dəki "p" bloklarının cəmi 1000 sözdən az olmasın.',
@@ -173,11 +181,89 @@ function checkShape(draft, lang) {
     }
   }
   if (!Array.isArray(draft.faq)) throw new Error('Missing faq');
+  const problem = textProblem(draft, lang);
+  if (problem) throw new Error(problem);
   if (wordCount(draft.body) < 700) throw new Error(`Body too short: ${wordCount(draft.body)} words`);
   const text = draft.title + ' ' + draft.body.map((b) => b.text).join(' ');
   const total = (text.match(LETTERS) || []).length || 1;
   if (lang === 'az' && (text.match(AZ_LETTERS) || []).length / total < 0.01) throw new Error('Not Azerbaijani');
   if (lang === 'ru' && (text.match(CYRILLIC) || []).length / total < 0.5) throw new Error('Not Russian');
+}
+
+// ---------- the text's own checks (SEO review of the drafts, 2026-12) ----------
+
+// the visa-free countries of /viza/vizasiz-olkeler (MFA list), with the cities a keyword names them by
+const VISA_FREE = (VIZA_HUBS.find((hub) => hub.slug === 'vizasiz-olkeler')?.rows || []).map((row) => ({
+  az: row.country.az,
+  ru: row.country.ru,
+  stay: row.stay,
+}));
+const VISA_FREE_WORDS = {
+  Gürcüstan: ['gürcüstan', 'tbilisi', 'batumi', 'грузи', 'тбилиси', 'батуми'],
+  Türkiyə: ['türkiyə', 'istanbul', 'antalya', 'турци', 'стамбул', 'анталь'],
+  'Birləşmiş Ərəb Əmirlikləri': ['bəə', 'dubay', 'abu-dabi', 'abu dabi', 'əmirlik', 'оаэ', 'дуба', 'абу-даби', 'эмират'],
+  Qətər: ['qətər', 'qatar', 'doha', 'катар', 'доха', 'доху'],
+  Çin: ['çin', 'pekin', 'şanxay', 'кита', 'пекин', 'шанха'],
+  'Maldiv adaları': ['maldiv', 'мальдив'],
+  Malayziya: ['malayziya', 'kuala', 'малайз', 'куала'],
+  Özbəkistan: ['özbəkistan', 'daşkənd', 'узбекистан', 'ташкент'],
+  Qazaxıstan: ['qazaxıstan', 'almatı', 'казахстан', 'алмат'],
+  Rusiya: ['rusiya', 'moskva', 'росси', 'москв'],
+  Serbiya: ['serbiya', 'belqrad', 'серби', 'белград'],
+  Albaniya: ['albaniya', 'албани'],
+  Monteneqro: ['monteneqro', 'черногор'],
+  'Bosniya və Herseqovina': ['bosniya', 'sarayevo', 'босни', 'сараево'],
+};
+// the visa-free country a text is about ("Dubay vizası necə almaq"), or null
+function visaFreeCountryIn(text) {
+  const lower = (text || '').toLocaleLowerCase('az');
+  const name = Object.keys(VISA_FREE_WORDS).find((country) => VISA_FREE_WORDS[country].some((w) => lower.includes(w)));
+  return name ? VISA_FREE.find((c) => c.az === name) || { az: name } : null;
+}
+const VISA_HOWTO = /viza\p{L}*\s+(?:necə|almaq|al\b|üçün sənəd|sənədlər|müraciət)|necə\s+viza|как\s+получить\s+виз|оформ\p{L}*\s+виз|виз\p{L}*\s+(?:документ|оформ)|документы\s+на\s+виз/iu;
+
+function visaFreeBlock(lang) {
+  const list = VISA_FREE.map((c) => `${c[lang] || c.az} (${(c.stay && (c.stay[lang] || c.stay.az)) || ''})`).join(', ');
+  return lang === 'az'
+    ? `Azərbaycan vətəndaşları bu ölkələrə VİZASIZ gedir (XİN, travellab.az/viza/vizasiz-olkeler): ${list}. Yazının ölkəsi bu siyahıdadırsa, "viza necə almaq / viza üçün sənədlər" yazısı YAZMA: yazı vizasız giriş qaydaları, qalma müddəti və səfərə hazırlıq haqqında olsun, [vizasız ölkələr](/viza/vizasiz-olkeler) linki ilə.`
+    : `Граждане Азербайджана едут в эти страны БЕЗ ВИЗЫ (МИД, travellab.az/viza/vizasiz-olkeler): ${list}. Если страна статьи в этом списке, НЕ пиши «как получить визу / документы на визу»: статья о безвизовом въезде, сроке пребывания и подготовке к поездке, со ссылкой [безвизовые страны](/viza/vizasiz-olkeler).`;
+}
+
+const FOREIGN_SCRIPT = /[^\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Common}\p{Script=Inherited}]/u;
+const MARKDOWN_LINK = /\[[^\]\n]+\]\((?:\/[^)\s]*|https:\/\/www\.travellab\.az[^)\s]*)\)/g;
+// a piece of a link left in the prose: "tours?category=Avropa", "/viza/almaniya", "](", "?ref="
+const LINK_DEBRIS = /\?[a-z_]+=|\b(?:tours|viza|ucuslar|blog|hotels)\?|(?:^|[\s(])\/(?:tours|viza|ucuslar|blog|hotels)\b|\]\(|\[\/|https?:\/\//i;
+
+// why a text cannot be a draft, or null: other alphabets' letters, link debris, "ucuz", a how-to-get-a-visa
+// article of a visa-free country
+function textProblem(draft, lang) {
+  const parts = [draft.title, draft.metaDescription, draft.excerpt, ...draft.body.map((b) => b.text), ...(draft.faq || []).flatMap((f) => [f.q, f.a])];
+  const all = parts.filter(Boolean).join('\n');
+  const foreign = all.match(FOREIGN_SCRIPT);
+  if (foreign) {
+    const at = all.indexOf(foreign[0]);
+    return `foreign letters: "${all.slice(Math.max(0, at - 12), at + 12).replace(/\n/g, ' ')}"`;
+  }
+  const prose = all.replace(MARKDOWN_LINK, ' ');
+  const debris = prose.match(LINK_DEBRIS);
+  if (debris) {
+    const at = prose.indexOf(debris[0]);
+    return `a piece of a link in the text: "${prose.slice(Math.max(0, at - 15), at + 25).replace(/\n/g, ' ')}"`;
+  }
+  if (lang === 'az') {
+    const cheap = all.match(/(?<![\p{L}])ucuz\p{L}*/iu);
+    if (cheap) return `"${cheap[0]}" is not our word: "sərfəli"`;
+  }
+  // a visa-free country's visa article: a how-to title, or a "visa" title whose text never says it is visa-free
+  const country = visaFreeCountryIn(draft.title);
+  if (
+    country &&
+    (VISA_HOWTO.test(`${draft.title} ${draft.metaDescription}`) ||
+      (/viz|виз/i.test(draft.title) && !/vizasız|vizasiz|без\s+виз|безвиз/i.test(all)))
+  ) {
+    return `${country.az} is visa-free for Azerbaijani citizens: no "how to get a visa" article`;
+  }
+  return null;
 }
 
 const wordCount = (body) =>
@@ -231,6 +317,7 @@ function ourDataBlock(lang, category, targetUrl, tours, vizaFacts) {
     );
   }
   if (category === 'viza') {
+    lines.push(visaFreeBlock(lang));
     lines.push(
       vizaFacts && Object.keys(vizaFacts).length
         ? (lang === 'az' ? 'Viza faktları (YALNIZ bunları yaz, başqa rəqəm/müddət/sənəd uydurma): ' : 'Факты о визе (пиши ТОЛЬКО их, не придумывай других сумм/сроков/документов): ') +
@@ -318,7 +405,7 @@ function refreshPromptFor(lang, post, query) {
       ? `Bu, Travellab bloqunun köhnə yazısıdır. Google-da "${query}" sorğusu üzrə 5–20-ci yerdədir. Onu YENİLƏ: title-ı gücləndir (maks. ${LIMITS.maxTitle} simvol, il ${year}), köhnə illəri ${year} et, sorğuya cavab verən 1 yeni h2 bölmə əlavə et, 4–6 sual–cavablıq "faq" yaz (yoxdursa), metaDescription (maks. ${LIMITS.maxDescription}, sonda "Pulsuz məsləhət üçün WhatsApp-a yazın"). Mövcud linkləri saxla, fakt uydurma, "səyahət agentliyi", "sərfəli" ifadələrini işlət. Mətnin qalanını saxla, yalnız yaxşılaşdır.`
       : `Это старая статья блога Travellab. В Google она на 5–20 месте по запросу «${query}». ОБНОВИ её: усиль title (макс. ${LIMITS.maxTitle} символов, ${year} год), замени старые годы на ${year}, добавь 1 новый раздел h2 под этот запрос, напиши "faq" на 4–6 вопросов (если нет), metaDescription (макс. ${LIMITS.maxDescription}, в конце «Бесплатная консультация в WhatsApp»). Ссылки сохрани, факты не выдумывай.`;
   return `${intro}
-
+${post.category === 'viza' ? '\n' + visaFreeBlock(lang) + '\n' : ''}
 ${JSON.stringify({ title: content.title, metaDescription: content.metaDescription, excerpt: content.excerpt, body: content.body.filter((b) => b.type === 'p' || b.type === 'h2'), faq: post.faq || [] })}
 
 ${lang === 'az' ? 'Cavab YALNIZ JSON' : 'Ответ ТОЛЬКО JSON'}: {"title":"","metaDescription":"","excerpt":"","slug":"","imageQuery":"","imageAlt":"","body":[{"type":"p","text":""},{"type":"h2","text":""}],"faq":[{"q":"","a":""}]}`;
