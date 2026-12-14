@@ -234,6 +234,11 @@ const MARKDOWN_LINK = /\[[^\]\n]+\]\((?:\/[^)\s]*|https:\/\/www\.travellab\.az[^
 // a piece of a link left in the prose: "tours?category=Avropa", "/viza/almaniya", "](", "?ref="
 const LINK_DEBRIS = /\?[a-z_]+=|\b(?:tours|viza|ucuslar|blog|hotels)\?|(?:^|[\s(])\/(?:tours|viza|ucuslar|blog|hotels)\b|\]\(|\[\/|https?:\/\//i;
 
+// the article's answer: its first two paragraphs without the links (a visa-free country's article says so there)
+const opening = (draft) =>
+  draft.body.filter((b) => b.type === 'p').slice(0, 2).map((b) => b.text.replace(MARKDOWN_LINK, ' ')).join(' ');
+const VISA_FREE_SAID = /vizas[ıi]z|viza\s+(?:tələb\s+olunmur|lazım\s+deyil|lazım\s+olmur)|без\s+виз|безвиз|виза\s+не\s+нужна|не\s+нужна\s+виза/i;
+
 // why a text cannot be a draft, or null: other alphabets' letters, link debris, "ucuz", a how-to-get-a-visa
 // article of a visa-free country
 function textProblem(draft, lang) {
@@ -254,12 +259,12 @@ function textProblem(draft, lang) {
     const cheap = all.match(/(?<![\p{L}])ucuz\p{L}*/iu);
     if (cheap) return `"${cheap[0]}" is not our word: "sərfəli"`;
   }
-  // a visa-free country's visa article: a how-to title, or a "visa" title whose text never says it is visa-free
+  // a visa-free country's visa article: a how-to title, or a "visa" title whose answer does not say it is visa-free
   const country = visaFreeCountryIn(draft.title);
   if (
     country &&
     (VISA_HOWTO.test(`${draft.title} ${draft.metaDescription}`) ||
-      (/viz|виз/i.test(draft.title) && !/vizasız|vizasiz|без\s+виз|безвиз/i.test(all)))
+      (/viz|виз/i.test(draft.title) && !VISA_FREE_SAID.test(opening(draft))))
   ) {
     return `${country.az} is visa-free for Azerbaijani citizens: no "how to get a visa" article`;
   }
