@@ -123,12 +123,17 @@ async function callModel(prompt, model) {
   return JSON.parse(text.slice(start, end + 1));
 }
 
+// Gemini's "high demand" (503) and rate limits (429) last minutes, not seconds: five tries within a minute
+// lost whole days (2026-12-11, every try 503). Longer waits, both models, twice over
 const ATTEMPTS = [
   { model: PRIMARY_MODEL, waitMs: 0 },
-  { model: PRIMARY_MODEL, waitMs: 20_000 },
-  { model: FALLBACK_MODEL, waitMs: 0 },
-  { model: FALLBACK_MODEL, waitMs: 20_000 },
-  { model: FALLBACK_MODEL, waitMs: 20_000 },
+  { model: PRIMARY_MODEL, waitMs: 60_000 },
+  { model: FALLBACK_MODEL, waitMs: 5_000 },
+  { model: FALLBACK_MODEL, waitMs: 60_000 },
+  { model: PRIMARY_MODEL, waitMs: 180_000 },
+  { model: FALLBACK_MODEL, waitMs: 60_000 },
+  { model: PRIMARY_MODEL, waitMs: 300_000 },
+  { model: FALLBACK_MODEL, waitMs: 60_000 },
 ];
 
 // the article in one language; a short or wrong-language answer is asked again
@@ -571,6 +576,12 @@ async function main() {
   }
   const posts = readJsonDir(postsDir);
   const drafts = readJsonDir(draftsDir);
+  // the second run of the day (workflow) writes only when the first one did not
+  const today = new Date().toISOString().slice(0, 10);
+  if (!process.env.BLOG_MODE && drafts.some((d) => (d.refreshOf ? d.dateModified : d.date) === today)) {
+    console.log('A draft was written today already');
+    return;
+  }
   const draft = mode === 'refresh' ? await refreshPost(posts, drafts) : await newPost(posts, drafts);
   if (!draft) return;
   draft.qualityIssues = qualityIssues(draft, draft.keyword, [...posts, ...drafts]);
