@@ -37,12 +37,33 @@ export const TOUR_HUBS = [
   },
 ];
 
+TOUR_HUBS.push({
+  slug: 'yeni-il-turlari',
+  h1: { az: 'Yeni il turları', ru: 'Новогодние туры' },
+  title: { az: 'Yeni İl Turları | Travellab', ru: 'Новогодние туры | Travellab' },
+  // the routes leaving between 25 December and 5 January (MM-DD, the window crosses the year); after 5 January
+  // none is left until the next season's posts, and the page shows its "soon" block
+  window: { from: '12-25', to: '01-05' },
+  empty: {
+    az: 'Növbəti Yeni il turları tezliklə açıqlanacaq — menecerə yazın, yer saxlayaq. Bu vaxt Novruz və yaz turlarına baxın.',
+    ru: 'Новые новогодние туры скоро появятся — напишите менеджеру, забронируем место. А пока посмотрите туры на Новруз и весну.',
+    to: '/tours',
+    label: { az: 'Bütün turlar', ru: 'Все туры' },
+  },
+});
+
 export function getTourHub(slug) {
   return TOUR_HUBS.find((hub) => hub.slug === slug) || null;
 }
 
 // the live routes of a hub, from the live index (scripts/tour-routes.mjs): by its theme's words or its countries
 export function hubRoutes(hub, liveRoutes) {
+  const inWindow = (date) => {
+    const md = String(date).slice(5, 10);
+    const { from, to } = hub.window;
+    return from <= to ? md >= from && md <= to : md >= from || md <= to;
+  };
+  if (hub.window) return liveRoutes.filter((route) => (route.departureStarts || []).some(inWindow));
   return liveRoutes.filter(
     (route) =>
       !(hub.noEvents && route.type === 'EVENT') &&

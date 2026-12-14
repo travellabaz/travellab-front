@@ -99,6 +99,8 @@ async function main() {
         introAz: (indexed && contentAz.intro) || '',
         introRu: (indexed && contentRu.intro) || '',
         updatedAt: route.updatedAt,
+        // every upcoming departure's start (the New Year hub picks the routes leaving 25 Dec – 5 Jan)
+        departureStarts: uniqueDepartures(route.departures || []).map((d) => d.startDate).filter(Boolean),
         // the description's facts (tourRouteMeta): the nearest date and a few included items of a checked text
         nextDeparture: (() => {
           const d = uniqueDepartures(route.departures || []).sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)))[0];

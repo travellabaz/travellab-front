@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import Breadcrumb from '../components/Breadcrumb';
+import Link from '../components/LocalizedLink';
 import TourCard from '../components/TourCard';
 import { LIVE_TOUR_ROUTES, readFullRoute } from '../data/tourRoutes';
 import { hubRoutes } from '../data/tourHubs';
@@ -43,7 +44,12 @@ export default function TourHubPage({ hub }) {
             </div>
           ) : (
             <div className="tl-tourp-wachange" style={{ maxWidth: 520 }}>
-              <p>{t('tourRoute.noDatesDesc')}</p>
+              <p>{hub.empty ? hub.empty[lang] || hub.empty.az : t('tourRoute.noDatesDesc')}</p>
+              {hub.empty?.to && (
+                <p>
+                  <Link to={hub.empty.to}>{hub.empty.label[lang] || hub.empty.label.az} →</Link>
+                </p>
+              )}
               <a href={waLink(number, t('tourRoute.waMessageNoDates', { name: h1 }))} target="_blank" rel="noopener noreferrer" className="tl-tourp-wachange-btn">
                 {t('tourRoute.waButton')}
               </a>
