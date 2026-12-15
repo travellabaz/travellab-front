@@ -5,6 +5,7 @@ import { LIVE_ROUTE_SLUGS } from '../data/tourRoutes';
 import { TOUR_SEARCH_COUNTRIES } from '../data/tourSearchCountries';
 import { getFlightRouteBySlug } from '../data/flightRoutes';
 import { BLOG_POSTS, postSlugForLocale, isPostAvailableInLocale } from '../data/blog';
+import { getVizaCountryBySlug, vizaCountrySlug } from '../data/vizaCountries';
 
 const SEARCH_SLUGS = new Set(TOUR_SEARCH_COUNTRIES.map((c) => c.slug));
 
@@ -35,6 +36,28 @@ export default function VizaHubPage({ hub }) {
           <h1 className="tl-title" style={{ marginTop: 12 }}>{pick(hub.h1)}</h1>
           <p className="tl-viza-hub-intro">{pick(hub.intro)}</p>
 
+          {hub.countryList && (
+            <div className="tl-viza-hub-countries">
+              <h2 className="tl-tourp-h2">{pick(hub.countryList.title)}</h2>
+              <p className="tl-viza-hub-intro">{pick(hub.countryList.names)}</p>
+              <p className="tl-viza-hub-intro">
+                {pick(hub.countryList.linksTitle)}{' '}
+                {hub.countryList.links
+                  .map((link) => ({ link, country: getVizaCountryBySlug(link.slug) }))
+                  .filter(({ country }) => country)
+                  .map(({ link, country }, i) => (
+                    <span key={link.slug}>
+                      {i > 0 && ', '}
+                      <Link to={`/viza/${vizaCountrySlug(country, lang)}`}>{pick(link.label)}</Link>
+                    </span>
+                  ))}
+                .
+              </p>
+            </div>
+          )}
+
+          {hub.rows && (
+          <>
           <h2 className="tl-tourp-h2">{pick(hub.tableTitle)}</h2>
           <div className="tl-viza-hub-table-wrap">
             <table className="tl-viza-hub-table">
@@ -69,6 +92,8 @@ export default function VizaHubPage({ hub }) {
             </table>
           </div>
           <p className="tl-viza-hub-source">{pick(hub.source)}</p>
+          </>
+          )}
           {article && (
             <p className="tl-viza-hub-source">
               {/* an article without this language's version: its AZ page (a plain link, no language prefix) */}

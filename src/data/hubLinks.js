@@ -7,7 +7,10 @@ export const TOUR_HUB_LINKS = [
   { to: '/tours/mualice-turlari', label: { az: 'Müalicə turları', ru: 'Лечебные туры' } },
 ];
 
-export const VIZA_HUB_LINKS = [{ to: '/viza/vizasiz-olkeler', label: { az: 'Vizasız ölkələr', ru: 'Безвизовые страны' } }];
+export const VIZA_HUB_LINKS = [
+  { to: '/viza/vizasiz-olkeler', label: { az: 'Vizasız ölkələr', ru: 'Безвизовые страны' } },
+  { to: '/viza/sengen', label: { az: 'Şengen vizası', ru: 'Шенгенская виза' } },
+];
 
 export const HUB_LINKS = [...TOUR_HUB_LINKS, ...VIZA_HUB_LINKS];
 

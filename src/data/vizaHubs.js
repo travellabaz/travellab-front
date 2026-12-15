@@ -48,6 +48,39 @@ export const VIZA_HUBS = [
       { country: { az: 'İran', ru: 'Иран' }, stay: { az: '15 gün', ru: '15 дней' }, links: [] },
     ],
   },
+  {
+    slug: 'sengen',
+    h1: { az: 'Şengen vizası 2026: sənədlər, rüsum və müraciət qaydası', ru: 'Шенгенская виза 2026: документы, сбор и порядок подачи' },
+    title: { az: 'Şengen Vizası 2026 — Sənədlər, Rüsum, Müddət | Travellab', ru: 'Шенгенская виза 2026 — документы, сбор, сроки | Travellab' },
+    intro: {
+      az: 'Şengen vizası (C tipli qısamüddətli viza) ilə 29 Avropa ölkəsinə səyahət etmək olar: istənilən 180 gün ərzində cəmi 90 günə qədər. Azərbaycan vətəndaşları üçün konsul rüsumu 35 avrodur — bu, Aİ ilə Azərbaycan arasında vizaların sadələşdirilməsi sazişi ilə müəyyən edilib. Travellab Şengen vizası üzrə viza xidməti göstərir: hansı ölkəyə müraciət etmək lazım olduğunu müəyyən edirik, sənədləri hazırlayırıq, görüş vaxtını təşkil edirik və müraciət prosesini izləyirik.',
+      ru: 'Шенгенская виза (краткосрочная виза категории C) позволяет посетить 29 стран Европы — до 90 дней в любой период 180 дней. Для граждан Азербайджана консульский сбор составляет 35 евро: это закреплено соглашением об упрощении визового режима между ЕС и Азербайджаном. Travellab оказывает визовые услуги по шенгену: определяем, в какое консульство подавать, готовим документы, организуем запись и сопровождаем заявку до решения.',
+    },
+    // the Schengen area in 2026 (European Commission): 25 EU members + Iceland, Liechtenstein, Norway, Switzerland
+    countryList: {
+      title: { az: 'Şengen ölkələri (2026)', ru: 'Страны Шенгена (2026)' },
+      names: {
+        az: 'Avstriya, Belçika, Bolqarıstan, Çexiya, Danimarka, Estoniya, Finlandiya, Fransa, Almaniya, Yunanıstan, Macarıstan, İslandiya, İtaliya, Latviya, Lixtenşteyn, Litva, Lüksemburq, Malta, Niderland, Norveç, Polşa, Portuqaliya, Rumıniya, Slovakiya, Sloveniya, İspaniya, İsveç, İsveçrə, Xorvatiya.',
+        ru: 'Австрия, Бельгия, Болгария, Венгрия, Германия, Греция, Дания, Исландия, Испания, Италия, Латвия, Литва, Лихтенштейн, Люксембург, Мальта, Нидерланды, Норвегия, Польша, Португалия, Румыния, Словакия, Словения, Финляндия, Франция, Хорватия, Чехия, Швейцария, Швеция, Эстония.',
+      },
+      linksTitle: { az: 'Ölkələr üzrə ətraflı:', ru: 'Подробно по странам:' },
+      // our visa country pages (src/data/vizaCountries.js), by their AZ slug; the RU page uses its own slug
+      links: [
+        { slug: 'almaniya', label: { az: 'Almaniya vizası', ru: 'виза в Германию' } },
+        { slug: 'fransa', label: { az: 'Fransa vizası', ru: 'во Францию' } },
+        { slug: 'italiya', label: { az: 'İtaliya vizası', ru: 'в Италию' } },
+        { slug: 'ispaniya', label: { az: 'İspaniya vizası', ru: 'в Испанию' } },
+        { slug: 'avstriya', label: { az: 'Avstriya vizası', ru: 'в Австрию' } },
+        { slug: 'niderland', label: { az: 'Niderland vizası', ru: 'в Нидерланды' } },
+        { slug: 'yunanistan', label: { az: 'Yunanıstan vizası', ru: 'в Грецию' } },
+        { slug: 'cexiya', label: { az: 'Çexiya vizası', ru: 'в Чехию' } },
+        { slug: 'polsa', label: { az: 'Polşa vizası', ru: 'в Польшу' } },
+        { slug: 'macaristan', label: { az: 'Macarıstan vizası', ru: 'в Венгрию' } },
+        { slug: 'portuqaliya', label: { az: 'Portuqaliya vizası', ru: 'в Португалию' } },
+        { slug: 'isvecre', label: { az: 'İsveçrə vizası', ru: 'в Швейцарию' } },
+      ],
+    },
+  },
 ];
 
 export function getVizaHub(slug) {

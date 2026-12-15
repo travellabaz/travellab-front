@@ -15503,3 +15503,6 @@ body.tl-cart-open .tl-tourp-stickybar {
 .tl-popular-hubs { padding: 8px 0 24px; }
 .tl-popular-hubs-title { font-size: 20px; font-weight: 800; color: var(--tl-navy); margin: 0 0 12px; }
 .tl-popular-hubs-list { flex-wrap: wrap; }
+.tl-viza-hub-countries a { color: var(--tl-green); font-weight: 600; text-decoration: none; }
+.tl-viza-hub-countries a:hover { text-decoration: underline; }
+.tl-viza-hub-countries .tl-viza-hub-intro { margin: 8px 0 16px; }
