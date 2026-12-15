@@ -1,5 +1,5 @@
 {
-  "slug": "budce-seyaheti-azerbaycandan-cixisla-ucuz-bilet-tapmaq-ve-pu",
+  "slug": "bakidan-serfeli-aviabilet-tapmaq",
   "category": "aviabilet",
   "categoryClass": "cat-b",
   "author": "Travellab",
@@ -496,12 +496,10 @@
   },
   "enIndexed": true,
   "dateModified": "2026-12-03",
-  "refreshOf": "budce-seyaheti-azerbaycandan-cixisla-ucuz-bilet-tapmaq-ve-pu",
-  "refreshQuery": "ucuz aviabilet Bakıdan",
-  "createdAt": "2026-12-03T08:56:19.763Z",
   "refreshedFor": [
     "ucuz aviabilet Bakıdan"
   ],
-  "qualityIssues": [ ],
-  "newSlug": "bakidan-serfeli-aviabilet-tapmaq"
+  "previousSlugs": [
+    "budce-seyaheti-azerbaycandan-cixisla-ucuz-bilet-tapmaq-ve-pu"
+  ]
 }
