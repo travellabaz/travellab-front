@@ -181,7 +181,7 @@ function checkShape(draft, lang) {
     }
   }
   if (!Array.isArray(draft.faq)) throw new Error('Missing faq');
-  const problem = textProblem(draft, lang);
+  const problem = textProblem({ ...draft, category: currentCategory }, lang);
   if (problem) throw new Error(problem);
   if (wordCount(draft.body) < 700) throw new Error(`Body too short: ${wordCount(draft.body)} words`);
   const text = draft.title + ' ' + draft.body.map((b) => b.text).join(' ');
@@ -191,6 +191,9 @@ function checkShape(draft, lang) {
 }
 
 // ---------- the text's own checks (SEO review of the drafts, 2026-12) ----------
+
+// the category of the post being written (the Baku-in-title rule lets a flights post keep it)
+let currentCategory = null;
 
 // the visa-free countries of /viza/vizasiz-olkeler (MFA list), with the cities a keyword names them by
 const VISA_FREE = (VIZA_HUBS.find((hub) => hub.slug === 'vizasiz-olkeler')?.rows || []).map((row) => ({
@@ -254,6 +257,9 @@ function textProblem(draft, lang) {
   if (debris) {
     const at = prose.indexOf(debris[0]);
     return `a piece of a link in the text: "${prose.slice(Math.max(0, at - 15), at + 25).replace(/\n/g, ' ')}"`;
+  }
+  if (draft.category !== 'aviabilet' && /bak[ıi]dan|из\s+баку/i.test(draft.title)) {
+    return `"Bakıdan"/"из Баку" in the title: people do not search it (only a post on flights from Baku has it)`;
   }
   if (lang === 'az') {
     const cheap = all.match(/(?<![\p{L}])ucuz\p{L}*/iu);
@@ -358,6 +364,7 @@ Struktur:
 Həcm: body-də 1000–1500 söz.
 
 Terminologiya (məcburi): "səyahət agentliyi" (platforma/OTA YOX), "sərfəli" ("ucuz" YOX), "viza xidməti göstəririk" ("viza açırıq" YOX).
+Title-da "Bakıdan" YAZMA (axtarışda demək olar ki, yoxdur) — yalnız yazı birbaşa Bakıdan uçuş/bilet haqqındadırsa. Mətndə bir dəfə "Bakıdan uçuş" demək olar.
 Faktlar uydurulmasın: aşağıda verilməyən rəqəm, qiymət, tarix, qayda YAZMA.
 ${ourDataBlock('az', row.category, row.target_url, extra.tours, extra.vizaFacts)}
 
@@ -386,6 +393,7 @@ Cavab YALNIZ JSON: {"title":"","metaDescription":"","excerpt":"","slug":"","imag
 Объём body: 1000–1500 слов.
 
 Терминология: «туристическое агентство» (не платформа), «выгодно» (а не «дёшево»), «оказываем визовую поддержку» (а не «открываем визы»).
+В title НЕ пиши «из Баку» (так почти не ищут) — только если статья прямо про перелёт/билеты из Баку. В тексте можно один раз упомянуть «вылет из Баку».
 Не выдумывай факты: никаких цифр, цен, дат и правил, кроме данных ниже.
 ${ourDataBlock('ru', row.category, row.target_url, extra.tours, extra.vizaFacts)}
 
@@ -571,6 +579,7 @@ async function newPost(posts, drafts) {
     return null;
   }
   console.log(`keyword: ${row.keyword_az} (${row.category})`);
+  currentCategory = row.category;
   const extra = {
     tours: await toursFor(row.target_url),
     vizaFacts: row.category === 'viza' ? vizaFactsFor(row.target_url) : null,
@@ -623,6 +632,7 @@ async function refreshPost(posts, drafts) {
     query = candidate.best.query;
   }
   console.log(`refresh: ${target.slug} for "${query}"`);
+  currentCategory = target.category;
   const result = { ...target, refreshOf: target.slug, refreshQuery: query, createdAt: new Date().toISOString() };
   delete result.file;
   // an old flat post (Azerbaijani only) gets its "az" version now, the rest stays as it was

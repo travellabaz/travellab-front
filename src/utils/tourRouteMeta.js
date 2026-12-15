@@ -43,8 +43,8 @@ export function tourRouteMeta(route, lang) {
   let title;
   // a route between departures: no price (SEO brief 3.5 B)
   if (!route.nextDeparture) title = lang === 'ru' ? `${heading} — программа и цены | Travellab` : `${heading} — proqram və qiymət | Travellab`;
-  else if (lang === 'ru') title = p ? `${heading} от ${price(p)} | Travellab` : `${heading} из Баку | Travellab`;
-  else title = p ? `${heading} — ${price(p)}-${p.currency === 'AZN' ? 'dən' : 'dan'} | Travellab` : `${heading} Bakıdan | Travellab`;
+  else if (lang === 'ru') title = p ? `${heading} от ${price(p)} | Travellab` : `${heading} — даты и цены | Travellab`;
+  else title = p ? `${heading} — ${price(p)}-${p.currency === 'AZN' ? 'dən' : 'dan'} | Travellab` : `${heading} — tarixlər və qiymətlər | Travellab`;
   if (title.length > 60) title = title.replace(' | Travellab', '');
 
   const next = route.nextDeparture;

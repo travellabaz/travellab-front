@@ -188,7 +188,7 @@ export default function usePageMeta() {
             ? { title: t('seo.vizaCountryTitle', { country: vizaCountryNameAcc, defaultValue: `${vizaCountryNameAcc} — Travellab` }), desc: t('seo.vizaCountryDesc', { country: vizaCountryNameAcc, defaultValue: '' }) }
             : tourSearchCountry
               ? {
-                  title: t('seo.tourSearchCountryTitle', { ...destinationParams(tourSearchCountryName, lang), defaultValue: `${tourSearchCountryName} — Travellab` }),
+                  title: t('seo.tourSearchCountryTitle', { ...destinationParams(tourSearchCountryName, lang), year: new Date().getFullYear(), defaultValue: `${tourSearchCountryName} — Travellab` }),
                   desc: t('seo.tourSearchCountryDesc', { ...destinationParams(tourSearchCountryName, lang), defaultValue: '' }),
                 }
               : flightRoute

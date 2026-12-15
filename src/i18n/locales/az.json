@@ -362,7 +362,7 @@
       "p2": "Konsert turları sevimli ifaçısını canlı izləmək istəyən musiqisevərlər üçün seçilmişdir. Hər tur alışında Labpoint bonus xalları qazanır, növbəti səyahətinizdə istifadə edə bilərsiniz."
     },
     "all": {
-      "title": "Tur Paketləri - Sərfəli Turlar Bakıdan | Travellab",
+      "title": "Tur Paketləri - Sərfəli Turlar | Travellab",
       "desc": "Dubay, Türkiyə, Gürcüstan və digər istiqamətlərə hazır tur paketləri. Aviabilet, otel və transfer daxil, sərfəli qiymətlərlə. İndi seçin!",
       "p1": "Travellab səyahət agentliyi Dubay, Türkiyə, Gürcüstan və digər populyar istiqamətlərə hazır tur paketləri təklif edir. Hər tur paketinə aviabilet, otel gecələməsi və transfer daxildir — sərfəli qiymətlərlə, əlavə xərc olmadan.",
       "p2": "Tur paketlərimiz həm fərdi, həm qrup səyahətləri üçün uyğundur. Hər tur alışında Labpoint bonus xalları qazanır, növbəti səyahətinizdə istifadə edə bilərsiniz."
@@ -1003,7 +1003,7 @@
       "desc": "Dünyanın istənilən nöqtəsində otel axtarın və onlayn bron edin. Sərfəli qiymətlər, sürətli təsdiq, Labpoint bonusları ilə otel rezervasiyası."
     },
     "tours": {
-      "title": "Tur Paketləri - Sərfəli Turlar Bakıdan | Travellab",
+      "title": "Tur Paketləri - Sərfəli Turlar | Travellab",
       "desc": "Dubay, Türkiyə, Gürcüstan və digər istiqamətlərə hazır tur paketləri. Aviabilet, otel və transfer daxil, sərfəli qiymətlərlə. İndi seçin!"
     },
     "labpoint": {
@@ -1059,7 +1059,7 @@
     },
     "vizaCountryTitle": "{{country}} Vizası - Sənədlər və Şərtlər | Travellab",
     "vizaCountryDesc": "{{country}} vizası üçün lazımi sənədlər, müddət və qiymət. Travellab ilə sürətli və etibarlı viza xidməti. İndi müraciət edin!",
-    "tourSearchCountryTitle": "{{country}} turları — canlı qiymətlər — Travellab",
+    "tourSearchCountryTitle": "{{country}} Turları {{year}} — Qiymətlər | Travellab",
     "tourSearchCountryDesc": "{{country}} turları: aktual tarixlər və qiymətlər, hazır paketlər, 24 aya qədər hissəli ödəniş.",
     "flightRouteTitle": "{{origin}}-{{destination}} Aviabiletləri - Qiymətlər və Cədvəl | Travellab",
     "flightRouteDesc": "Bakıdan {{destination}} istiqamətinə aviabilet qiymətləri, uçuş müddəti və reys tezliyi haqqında məlumat. Ən sərfəli təklifi Travellab ilə indi tapın və bron edin!",

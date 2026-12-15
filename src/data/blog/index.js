@@ -80,7 +80,8 @@ export function postSlugForLocale(post, locale) {
 // — used so an old AZ-slug link on /en still resolves before the 301
 // redirect catches up.
 export function allSlugsOf(post) {
-  const slugs = new Set([post.slug]);
+  // a renamed post's old slugs too (the server 301s them, the app shows the post meanwhile)
+  const slugs = new Set([post.slug, ...(post.previousSlugs || [])]);
   for (const loc of ['az', 'ru', 'en']) {
     if (post[loc] && post[loc].slug) slugs.add(post[loc].slug);
   }

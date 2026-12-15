@@ -1059,7 +1059,7 @@
     },
     "vizaCountryTitle": "{{country}} Visa - Documents and Requirements | Travellab",
     "vizaCountryDesc": "Required documents, timeline and cost for a {{country}} visa. Fast, reliable visa service with Travellab. Apply now!",
-    "tourSearchCountryTitle": "Tours to {{country}} — live prices — Travellab",
+    "tourSearchCountryTitle": "Tours to {{country}} {{year}} — prices | Travellab",
     "tourSearchCountryDesc": "Search live hotel prices for {{country}} — filter by date, number of nights and star rating, pick the best offer.",
     "flightRouteTitle": "{{origin}}–{{destination}} Flights - Prices and Schedule | Travellab",
     "flightRouteDesc": "Flight prices, travel time and frequency from Baku to {{destination}}. Find the best deal with Travellab and book now!",

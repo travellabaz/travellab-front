@@ -24,7 +24,7 @@ export const PAGE_META = {
     image: '/images/hero/aurora.jpg',
   },
   '/tours': {
-    title: 'Tur Paketləri - Sərfəli Turlar Bakıdan | Travellab',
+    title: 'Tur Paketləri - Sərfəli Turlar | Travellab',
     desc: 'Dubay, Türkiyə, Gürcüstan və digər istiqamətlərə hazır tur paketləri. Aviabilet, otel və transfer daxil, sərfəli qiymətlərlə. İndi seçin!',
     image: '/images/hero/balloons.jpg',
   },

@@ -217,6 +217,14 @@ function writeRedirects(inactiveTourIds, shopProducts, slugHistory, blogPosts, a
   // trilingual posts now carry a per-language slug, so the old localized
   // URL 301s to the new one. AZ is unchanged (its slug was always the
   // canonical one).
+  // a post renamed in the CRM (post.previousSlugs): its old address in every language leads to its new one
+  const renamedLines = (blogPosts || []).flatMap((post) =>
+    (post.previousSlugs || []).flatMap((old) =>
+      LANGUAGES.filter((lang) => lang === DEFAULT_LANGUAGE || isPostAvailableInLocale(post, lang)).map(
+        (lang) => `${buildLocalizedPath(`/blog/${old}`, lang)}  ${buildLocalizedPath(`/blog/${postSlugForLocale(post, lang)}`, lang)}  301!`
+      )
+    )
+  );
   const blogLines = (blogPosts || []).flatMap((post) => {
     if (!hasLocaleVariants(post)) return [];
     return LANGUAGES.filter((l) => l !== DEFAULT_LANGUAGE && isPostAvailableInLocale(post, l)).flatMap((lang) => {
@@ -285,7 +293,7 @@ function writeRedirects(inactiveTourIds, shopProducts, slugHistory, blogPosts, a
       `${buildLocalizedPath(`/tours/${id}/itinerary`, lang)}  ${routeTarget(target, lang)}  301!`,
     ])
   );
-  const allLines = [...routeLines, ...inactiveLines, ...shopLines, ...blogLines, ...vizaLines, ...tourSubLines].join('\n');
+  const allLines = [...routeLines, ...inactiveLines, ...shopLines, ...renamedLines, ...blogLines, ...vizaLines, ...tourSubLines].join('\n');
   // the host rules (http://travellab.az/* ...) stay first: a path 301 matched on the bare host
   // would otherwise answer first and the host redirect would be a second hop
   const hostRules = existing.split('\n').filter((line) => /^https?:\/\//.test(line));
@@ -619,7 +627,7 @@ async function main() {
       } else if (kind === 'tourSearchCountry') {
         const countryName = t(`countries.${entry.country.nameAz}`, entry.country.nameAz);
         // "Туры в Турцию", "отели на Мальдивах" — see src/utils/ruGrammar.js
-        title = t('seo.tourSearchCountryTitle', destinationParams(countryName, lang));
+        title = t('seo.tourSearchCountryTitle', { ...destinationParams(countryName, lang), year: new Date().getFullYear() });
         desc = t('seo.tourSearchCountryDesc', destinationParams(countryName, lang));
         image = DEFAULT_OG_IMAGE;
       } else if (kind === 'tourSubcategory') {

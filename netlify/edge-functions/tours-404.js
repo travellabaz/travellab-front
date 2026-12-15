@@ -1,8 +1,10 @@
 // /tours/* falls back to the bare app shell with 200 (public/_redirects), for the pages the app
 // builds itself: a tour posted on Instagram after the last build (/tours/{id}, /tours/{id}/itinerary)
-// and the search (/tours/search...). Any other /tours/... without a page of its own (an unknown
+// and the search page (/tours/search). Any other /tours/... without a page of its own (an unknown
 // slug, a route whose texts are not written yet) is a real 404 with noindex, not a soft 404.
-const APP_BUILT = /^(\d+(\/itinerary)?|search(\/.*)?)$/;
+// /tours/search/{country} exists only for the countries the build prerendered: an unknown one is a 404 like any
+// other (it answered 200 with the home page and a canonical to "/")
+const APP_BUILT = /^(\d+(\/itinerary)?|search)$/;
 const EMPTY_SHELL = '<div id="root"></div>';
 
 export default async (request, context) => {
