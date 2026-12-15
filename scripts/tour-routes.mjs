@@ -99,6 +99,8 @@ async function main() {
         introAz: (indexed && contentAz.intro) || '',
         introRu: (indexed && contentRu.intro) || '',
         updatedAt: route.updatedAt,
+        // what the post says of itself, for the hubs: a group tour with a guide (qrup turu, qrupla, bələdçi)
+        tags: /qrup tur|qrupla|group tour|bələdçi/i.test(`${route.tour?.title || ''} ${route.tour?.description || ''}`) ? ['qrup'] : [],
         // every upcoming departure's start (the New Year hub picks the routes leaving 25 Dec – 5 Jan)
         departureStarts: uniqueDepartures(route.departures || []).map((d) => d.startDate).filter(Boolean),
         // the description's facts (tourRouteMeta): the nearest date and a few included items of a checked text

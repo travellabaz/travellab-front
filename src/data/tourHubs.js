@@ -52,6 +52,14 @@ TOUR_HUBS.push({
   },
 });
 
+TOUR_HUBS.push({
+  slug: 'qrup-turlari',
+  h1: { az: 'Qrup turları: bələdçi ilə səyahət', ru: 'Групповые туры: путешествия с гидом' },
+  title: { az: 'Qrup Turları 2026 | Travellab', ru: 'Групповые туры 2026 | Travellab' },
+  // the routes whose post is a group tour with a guide (scripts/tour-routes.mjs tags)
+  tag: 'qrup',
+});
+
 export function getTourHub(slug) {
   return TOUR_HUBS.find((hub) => hub.slug === slug) || null;
 }
@@ -64,6 +72,7 @@ export function hubRoutes(hub, liveRoutes) {
     return from <= to ? md >= from && md <= to : md >= from || md <= to;
   };
   if (hub.window) return liveRoutes.filter((route) => (route.departureStarts || []).some(inWindow));
+  if (hub.tag) return liveRoutes.filter((route) => (route.tags || []).includes(hub.tag));
   return liveRoutes.filter(
     (route) =>
       !(hub.noEvents && route.type === 'EVENT') &&

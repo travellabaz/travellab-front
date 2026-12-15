@@ -81,6 +81,37 @@ export const VIZA_HUBS = [
       ],
     },
   },
+  {
+    slug: 'e-viza-olkeleri',
+    h1: { az: 'Azərbaycan vətəndaşları üçün e-viza ölkələri', ru: 'Страны с электронной визой для граждан Азербайджана' },
+    title: { az: 'E-viza Ölkələri 2026 — Azərbaycan Pasportu ilə | Travellab', ru: 'Электронная виза 2026 — список стран | Travellab' },
+    intro: {
+      az: 'Bir çox ölkəyə viza almaq üçün səfirliyə getmək lazım deyil: vizanı onlayn, elektron formada (e-viza) almaq olar. Müraciət internet üzərindən verilir, təsdiq e-poçtla gəlir, sərhəddə isə çap olunmuş e-vizanı və pasportu təqdim edirsiniz. Aşağıda Azərbaycan vətəndaşlarına (adi pasport) e-viza və ya elektron icazə verən populyar turistik ölkələr toplanıb. Travellab bu ölkələr üzrə viza xidməti göstərir: müraciəti düzgün doldururuq, sənədləri yoxlayırıq və nəticəni izləyirik.',
+      ru: 'Во многие страны не нужно идти в посольство: визу можно оформить онлайн, в электронном виде (e-visa). Заявка подаётся через интернет, подтверждение приходит на e-mail, а на границе вы показываете распечатанную электронную визу и паспорт. Ниже — популярные туристические страны, которые выдают гражданам Азербайджана (обычный паспорт) электронную визу или электронное разрешение. Travellab оказывает визовые услуги по этим странам: правильно заполняем заявку, проверяем документы и следим за результатом.',
+    },
+    tableTitle: { az: 'E-viza ölkələri (adi pasport)', ru: 'Страны с электронной визой (обычный паспорт)' },
+    columns: { az: ['Ölkə', 'Format', 'Qalma müddəti', 'Travellab-da'], ru: ['Страна', 'Формат', 'Срок пребывания', 'В Travellab'] },
+    source: {
+      az: 'Qaydalar və rüsumlar dəyişə bilər — səfərdən əvvəl menecerimiz son vəziyyəti dəqiqləşdirir.',
+      ru: 'Правила и сборы могут меняться — перед поездкой менеджер уточнит актуальные условия.',
+    },
+    // Source: "Visa requirements for Azerbaijani citizens" (Wikipedia, citing 2026 sources), ordinary passport, checked
+    // by the SEO team 2026-12-15; a secondary source: every country to be checked on its official portal twice a year
+    rows: [
+      { country: { az: 'Misir', ru: 'Египет' }, format: { az: 'e-viza və ya gəlişdə viza', ru: 'e-visa или виза по прилёте' }, stay: { az: '30 gün', ru: '30 дней' }, links: [tours('Misir turları', 'туры в Египет', '/tours/search/misir'), ticket('Bakı–Şarm-əl-Şeyx bilet', 'билеты Баку–Шарм-эш-Шейх', '/ucuslar/baki-serm-el-seyx')] },
+      { country: { az: 'Hindistan', ru: 'Индия' }, format: { az: 'e-viza', ru: 'e-visa' }, stay: { az: '30 gün', ru: '30 дней' }, links: [tours('Hindistan turları', 'туры в Индию', '/tours/search/hindistan'), ticket('Hindistan vizası', 'виза в Индию', '/viza/hindistan')] },
+      { country: { az: 'Tailand', ru: 'Таиланд' }, format: { az: 'e-viza', ru: 'e-visa' }, stay: { az: '60 gün', ru: '60 дней' }, links: [tours('Tailand turları', 'туры в Таиланд', '/tours/search/tailand'), ticket('Tailand vizası', 'виза в Таиланд', '/viza/tailand')] },
+      { country: { az: 'Vyetnam', ru: 'Вьетнам' }, format: { az: 'e-viza', ru: 'e-visa' }, stay: { az: 'menecerimiz dəqiqləşdirir', ru: 'уточнит менеджер' }, links: [ticket('Vyetnam vizası', 'виза во Вьетнам', '/viza/vyetnam')] },
+      { country: { az: 'Səudiyyə Ərəbistanı', ru: 'Саудовская Аравия' }, format: { az: 'e-viza və ya gəlişdə viza', ru: 'e-visa или виза по прилёте' }, stay: { az: '90 gün', ru: '90 дней' }, links: [] },
+      { country: { az: 'Bəhreyn', ru: 'Бахрейн' }, format: { az: 'e-viza və ya gəlişdə viza', ru: 'e-visa или виза по прилёте' }, stay: { az: '14 gün', ru: '14 дней' }, links: [] },
+      { country: { az: 'Tanzaniya (Zanzibar)', ru: 'Танзания (Занзибар)' }, format: { az: 'e-viza və ya gəlişdə viza', ru: 'e-visa или виза по прилёте' }, stay: { az: '90 gün', ru: '90 дней' }, links: [tours('Zanzibar turları', 'туры на Занзибар', '/tours/search/zanzibar-tanzaniya'), ticket('Bakı–Zanzibar bilet', 'билеты Баку–Занзибар', '/ucuslar/baki-zanzibar')] },
+      { country: { az: 'Keniya', ru: 'Кения' }, format: { az: 'elektron icazə (ETA)', ru: 'электронное разрешение (ETA)' }, stay: { az: '90 gün', ru: '90 дней' }, links: [tours('Keniya turları', 'туры в Кению', '/tours/search/keniya')] },
+      { country: { az: 'Şri-Lanka', ru: 'Шри-Ланка' }, format: { az: 'elektron icazə (ETA) və ya gəlişdə viza', ru: 'ETA или виза по прилёте' }, stay: { az: '30 gün', ru: '30 дней' }, links: [tours('Şri-Lanka turları', 'туры на Шри-Ланку', '/tours/search/sri-lanka')] },
+      { country: { az: 'İndoneziya (Bali)', ru: 'Индонезия (Бали)' }, format: { az: 'elektron gəliş vizası (e-VOA)', ru: 'электронная виза по прилёте (e-VOA)' }, stay: { az: 'menecerimiz dəqiqləşdirir', ru: 'уточнит менеджер' }, links: [tours('İndoneziya turları', 'туры в Индонезию', '/tours/search/indoneziya'), ticket('Bakı–Bali bilet', 'билеты Баку–Бали', '/ucuslar/baki-bali')] },
+      { country: { az: 'Kamboca', ru: 'Камбоджа' }, format: { az: 'e-viza və ya gəlişdə viza', ru: 'e-visa или виза по прилёте' }, stay: { az: '30 gün', ru: '30 дней' }, links: [] },
+      { country: { az: 'Laos', ru: 'Лаос' }, format: { az: 'e-viza və ya gəlişdə viza', ru: 'e-visa или виза по прилёте' }, stay: { az: '30 gün', ru: '30 дней' }, links: [] },
+    ],
+  },
 ];
 
 export function getVizaHub(slug) {

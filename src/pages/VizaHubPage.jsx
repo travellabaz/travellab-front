@@ -17,7 +17,16 @@ function pageExists(to) {
   if (m) return !!getFlightRouteBySlug(m[1]);
   m = /^\/tours\/([^/]+)$/.exec(to);
   if (m) return LIVE_ROUTE_SLUGS.has(m[1]);
+  m = /^\/viza\/([^/]+)$/.exec(to);
+  if (m) return !!getVizaCountryBySlug(m[1]);
   return true;
+}
+
+// a visa page in its language's own slug (/ru/viza/indiya), not through the 301 of the AZ one
+function localTarget(to, lang) {
+  const m = /^\/viza\/([^/]+)$/.exec(to);
+  const country = m && getVizaCountryBySlug(m[1]);
+  return country ? `/viza/${vizaCountrySlug(country, lang)}` : to;
 }
 
 // A visa hub (/viza/vizasiz-olkeler): H1, intro and the countries' table from src/data/vizaHubs.js; the
@@ -74,13 +83,14 @@ export default function VizaHubPage({ hub }) {
                   return (
                     <tr key={row.country.az}>
                       <td>{pick(row.country)}</td>
-                      <td data-label={pick(hub.columns)[1]}>{pick(row.stay)}</td>
-                      <td data-label={pick(hub.columns)[2]}>
+                      {row.format && <td data-label={pick(hub.columns)[1]}>{pick(row.format)}</td>}
+                      <td data-label={pick(hub.columns)[row.format ? 2 : 1]}>{pick(row.stay)}</td>
+                      <td data-label={pick(hub.columns)[row.format ? 3 : 2]}>
                         {links.length
                           ? links.map((l, i) => (
                               <span key={l.to}>
                                 {i > 0 && ', '}
-                                <Link to={l.to}>{pick(l.label)}</Link>
+                                <Link to={localTarget(l.to, lang)}>{pick(l.label)}</Link>
                               </span>
                             ))
                           : '—'}

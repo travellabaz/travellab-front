@@ -5,11 +5,13 @@ export const TOUR_HUB_LINKS = [
   { to: '/tours/avropa-turlari', label: { az: 'Avropa turları', ru: 'Туры в Европу' } },
   { to: '/tours/balayi-turlari', label: { az: 'Balayı turları', ru: 'Туры на медовый месяц' } },
   { to: '/tours/mualice-turlari', label: { az: 'Müalicə turları', ru: 'Лечебные туры' } },
+  { to: '/tours/qrup-turlari', label: { az: 'Qrup turları', ru: 'Групповые туры' } },
 ];
 
 export const VIZA_HUB_LINKS = [
   { to: '/viza/vizasiz-olkeler', label: { az: 'Vizasız ölkələr', ru: 'Безвизовые страны' } },
   { to: '/viza/sengen', label: { az: 'Şengen vizası', ru: 'Шенгенская виза' } },
+  { to: '/viza/e-viza-olkeleri', label: { az: 'E-viza ölkələri', ru: 'Страны с e-visa' } },
 ];
 
 export const HUB_LINKS = [...TOUR_HUB_LINKS, ...VIZA_HUB_LINKS];
