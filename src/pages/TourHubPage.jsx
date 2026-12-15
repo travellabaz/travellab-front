@@ -17,12 +17,13 @@ export default function TourHubPage({ hub }) {
   const lang = i18n.language === 'ru' ? 'ru' : 'az';
   const { number } = useWhatsAppTarget();
   // every route page's data (its current post as a tour); not loaded yet: suspends, like the route page
-  // the routes with an upcoming departure first, each card with that departure's lowest price
+  // only the routes with an upcoming departure (SEO review 2026-12-15: a past tour looked like one on sale),
+  // each card with that departure's lowest price; none left: the hub's "soon" block
   const cards = hubRoutes(hub, LIVE_TOUR_ROUTES)
+    .filter((route) => route.nextDeparture)
     .map((route) => readFullRoute(route.slug))
-    .filter((route) => route && route.tour)
-    .map((route) => ({ tour: route.tour, price: lowest((route.departures || [])[0]?.prices) }))
-    .sort((a, b) => (b.price ? 1 : 0) - (a.price ? 1 : 0));
+    .filter((route) => route && route.tour && (route.departures || []).length > 0)
+    .map((route) => ({ tour: route.tour, price: lowest(route.departures[0].prices) }));
   const h1 = hub.h1[lang] || hub.h1.az;
 
   return (
