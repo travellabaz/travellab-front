@@ -20,6 +20,12 @@ export function routeSlugForPost(postId) {
   return TOUR_ROUTES.postToRoute[String(postId)] || null;
 }
 
+// the country of a post's live route (its region on the cards: utils/tourCategory.js)
+export function routeCountryForPost(postId) {
+  const slug = routeSlugForPost(postId);
+  return (slug && LIVE_BY_SLUG.get(slug)?.countryAz) || null;
+}
+
 export function archivePathForPost(postId) {
   return TOUR_ROUTES.archive[String(postId)] || null;
 }

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { extractMinPrice } from '../utils/price';
 import { withPlainTitle } from '../utils/text';
+import { routeCountryForPost, routeSlugForPost } from '../data/tourRoutes';
 
 const API_BASE = 'https://backend.travellab-point.az/site-backend/v1';
 
@@ -18,10 +19,15 @@ export function ToursProvider({ children }) {
         return res.json();
       })
       .then((data) => {
-        // Instagram posts with no mentioned price aren't bookable tours —
-        // filtered out here (not per-section) so every place tours are
-        // shown, and the modal's index-into-tours lookup, stay consistent.
-        setTours((data || []).filter((t) => extractMinPrice(t.description)).map(withPlainTitle));
+        // Only the posts on a live route are tours (site-backend's import: dates and a price), each card
+        // leading to its route's page (/tours/{slug}); a meme, an event or a video is no tour (SEO review
+        // 2026-12). Filtered here (not per-section) so every place tours are shown, and the modal's
+        // index-into-tours lookup, stay consistent.
+        setTours(
+          (data || [])
+            .filter((t) => routeSlugForPost(t.id) && extractMinPrice(t.description))
+            .map((t) => ({ ...withPlainTitle(t), countryAz: routeCountryForPost(t.id) }))
+        );
         setLoading(false);
       })
       .catch((err) => {

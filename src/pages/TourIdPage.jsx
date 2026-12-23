@@ -7,6 +7,10 @@ import TourHubPage from './TourHubPage';
 import { getTourHub } from '../data/tourHubs';
 import { archivePathForPost, getLiveRoute, routeSlugForPost } from '../data/tourRoutes';
 import { buildLocalizedPath } from '../utils/locale';
+import NotFoundPage from './NotFoundPage';
+
+// an Instagram post id: a page only through its route (the server answers any other one with 410)
+const POST_ID = /^\d+$/;
 
 // /tours/:id is either a route's permanent page (/tours/istanbul-turu) or an old Instagram tour page
 // (/tours/18023530511957484). An old page whose route is live, or whose route went to the archive,
@@ -25,6 +29,7 @@ export default function TourIdPage() {
   if (getLiveRoute(id)) return <TourRoutePage slug={id} />;
   const target = newAddress(id, i18n.language);
   if (target) return <Navigate to={target} replace />;
+  if (POST_ID.test(id)) return <NotFoundPage />;
   return <TourDetailPage />;
 }
 
@@ -33,5 +38,6 @@ export function TourItineraryIdPage() {
   const { i18n } = useTranslation();
   const target = newAddress(id, i18n.language);
   if (target) return <Navigate to={target} replace />;
+  if (POST_ID.test(id)) return <NotFoundPage />;
   return <TourItineraryPage />;
 }

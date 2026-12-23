@@ -21,7 +21,7 @@ import Accordion from '../components/Accordion';
 import TourCard from '../components/TourCard';
 import TourStickyBar from '../components/TourStickyBar';
 import { getTourCategory } from '../utils/tourCategory';
-import { tourHref } from '../data/tourRoutes';
+import { routeCountryForPost, tourHref } from '../data/tourRoutes';
 import { cdnImage } from '../utils/cdnImage';
 
 const S = (p) => (
@@ -184,7 +184,7 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null,
     ? `https://wa.me/${manager.phone}?text=${encodeURIComponent(t('tourDetail.waChangeMessage', { title: tour.title }) + '\n' + t('tourPackage.waCode', { code: requestCode }))}`
     : null;
 
-  const category = getTourCategory(tour);
+  const category = getTourCategory({ ...tour, countryAz: tour.countryAz || routeCountryForPost(tour.id) });
   const categoryLabel = route?.category ? route.category.label : category.name !== 'Digər' ? t(`tourCategoryLabels.${category.name}`) : null;
   const categoryTo = route?.category ? route.category.to : `/tours?category=${encodeURIComponent(category.name)}`;
   const included = parsed?.included?.length ? parsed.included : route?.included || [];

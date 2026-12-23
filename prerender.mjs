@@ -120,6 +120,9 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/images/hero/balloons.jpg`;
 const TOURS_API_URL = 'https://backend.travellab-point.az/site-backend/v1/tours';
 const INACTIVE_TOURS_API_URL = 'https://backend.travellab-point.az/site-backend/v1/tours/inactive';
 
+// the old Instagram tour pages (/tours/{id}): off, every tour has its route page (/tours/{slug})
+const NUMERIC_TOUR_PAGES = false;
+
 async function fetchActiveTours() {
   try {
     const res = await fetch(TOURS_API_URL);
@@ -563,8 +566,10 @@ async function main() {
   for (const hub of TOUR_HUBS) {
     routeEntries.push({ bareRoutePath: `/tours/${hub.slug}`, kind: 'tourHub', hub, langs: ['az', 'ru'] });
   }
-  for (const tour of activeTours) {
-    // an old tour page whose route is live or archived is a 301 now (writeRedirects), not a page
+  // No /tours/{instagramId} page is built any more (SEO review 2026-12): a post on a route 301s to the route's
+  // page (writeRedirects), any other one (a meme, an event, a video: no dates or no price, or a tour whose
+  // route is not imported yet) is a 410 (netlify/edge-functions/tours-404.js) and out of the sitemap.
+  for (const tour of NUMERIC_TOUR_PAGES ? activeTours : []) {
     if (TOUR_ROUTES.postToRoute[String(tour.id)] || TOUR_ROUTES.archive[String(tour.id)]) continue;
     routeEntries.push({ bareRoutePath: `/tours/${tour.id}`, kind: 'tour', tourId: String(tour.id), langs: LANGUAGES });
     // Itinerary page follows the exact same lifecycle as the product page
