@@ -80,7 +80,14 @@
         { "id": "turistler-071", "type": "video", "media_url": "/stories/turistler/071.mp4", "poster": "/stories/turistler/071.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-11-24" },
         { "id": "turistler-072", "type": "video", "media_url": "/stories/turistler/072.mp4", "poster": "/stories/turistler/072.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-11-24" },
         { "id": "turistler-073", "type": "video", "media_url": "/stories/turistler/073.mp4", "poster": "/stories/turistler/073.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-15" },
-        { "id": "turistler-074", "type": "video", "media_url": "/stories/turistler/074.mp4", "poster": "/stories/turistler/074.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-15" }
+        { "id": "turistler-074", "type": "video", "media_url": "/stories/turistler/074.mp4", "poster": "/stories/turistler/074.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-15" },
+        { "id": "turistler-075", "type": "video", "media_url": "/stories/turistler/075.mp4", "poster": "/stories/turistler/075.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-23" },
+        { "id": "turistler-076", "type": "video", "media_url": "/stories/turistler/076.mp4", "poster": "/stories/turistler/076.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-23" },
+        { "id": "turistler-077", "type": "video", "media_url": "/stories/turistler/077.mp4", "poster": "/stories/turistler/077.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-23" },
+        { "id": "turistler-078", "type": "video", "media_url": "/stories/turistler/078.mp4", "poster": "/stories/turistler/078.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-23" },
+        { "id": "turistler-079", "type": "video", "media_url": "/stories/turistler/079.mp4", "poster": "/stories/turistler/079.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-23" },
+        { "id": "turistler-080", "type": "video", "media_url": "/stories/turistler/080.mp4", "poster": "/stories/turistler/080.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-23" },
+        { "id": "turistler-081", "type": "video", "media_url": "/stories/turistler/081.mp4", "poster": "/stories/turistler/081.poster.jpg", "duration_seconds": null, "link": null, "added_at": "2026-12-23" }
       ]
     },
     {
