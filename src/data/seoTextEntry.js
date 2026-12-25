@@ -71,3 +71,15 @@ export function inlineParts(text) {
       return { text: part };
     });
 }
+
+// A country page's CRM text that opens with a paragraph before its first "## " heading: that paragraph is the
+// page's intro under its H1 (SEO review 2026-12-25), the rest the text above the footer
+export function splitIntro(text) {
+  const value = (text || '').trim();
+  if (!value || value.startsWith('## ')) return { intro: '', rest: value };
+  const end = value.search(/\n\s*\n/);
+  if (end < 0) return { intro: value, rest: '' };
+  return { intro: value.slice(0, end).replace(/\s*\n\s*/g, ' ').trim(), rest: value.slice(end).trim() };
+}
+
+export const HAS_INTRO_PAGE = /^\/tours\/search\/[^/]+$/;

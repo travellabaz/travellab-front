@@ -1,3 +1,4 @@
+import RelatedLinks from '../components/RelatedLinks';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import Link from '../components/LocalizedLink';
@@ -80,6 +81,7 @@ export default function VizaCountryPage() {
           </SeoBodyText>
         </div>
       </section>
+      <RelatedLinks country={country.name} self={`/viza/${slug}`} />
     </main>
   );
 }

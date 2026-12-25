@@ -14,6 +14,8 @@ export const NOINDEX_LANGS_BY_PATH = {
   '/': ['en'],
   '/hotels': ['en'],
   '/elaqe': ['en'],
+  '/hisseli-odenis': ['en'],
+  '/vip-seyahet': ['en'],
 };
 
 // A flight route added without researched figures has a one-sentence EN page (its real text is

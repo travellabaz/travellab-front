@@ -1,3 +1,6 @@
+import RelatedLinks from '../components/RelatedLinks';
+import UpdatedNote from '../components/UpdatedNote';
+import FaqSection from '../components/FaqSection';
 import { useTranslation } from 'react-i18next';
 import TourDetailPage from './TourDetailPage';
 import SeoBodyText from '../components/SeoBodyText';
@@ -125,17 +128,29 @@ export default function TourRoutePage({ slug }) {
         .join(' ')
     )
     .filter(Boolean);
-  const seoText = paragraphs.length ? (
-    <SeoBodyText key={route.slug}>
-      {paragraphs.map((p, i) => (
-        <p key={i}>{p}</p>
-      ))}
-    </SeoBodyText>
-  ) : null;
+  // the route's own questions (SEO brief: 4–6 per route) with their FAQPage schema; a CRM FAQ of the page
+  // replaces them (FaqSection hides itself then)
+  const faq = (content.faq || []).filter((item) => item && item.q && item.a);
+  const seoText = paragraphs.length || faq.length ? (
+    <>
+      <UpdatedNote date={route.updatedAt} />
+      {paragraphs.length > 0 && (
+        <SeoBodyText key={route.slug}>
+          {paragraphs.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </SeoBodyText>
+      )}
+      {faq.length > 0 && <FaqSection tag={t('toursFaq.tag')} title={t('seoFaqTitle')} items={faq} />}
+    </>
+  ) : (
+    <UpdatedNote date={route.updatedAt} />
+  );
 
   return (
     <>
       <TourDetailPage tour={tour} seoText={seoText} route={view} />
+      <RelatedLinks country={route.countryAz} city={(route.places || [])[0] || null} self={`/tours/${route.slug}`} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tripLd) }} />
     </>
   );

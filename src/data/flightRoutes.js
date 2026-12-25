@@ -120,6 +120,9 @@ export function freshApiPriceAzn(route, now = Date.now()) {
   return amount ? Math.round(amount) : null;
 }
 
+// the day of the night build's Travelpayouts fares, a flight page's dateModified; none without them
+export const FLIGHT_PRICES_DATE = FLIGHT_PRICES.source === 'travelpayouts' ? FLIGHT_PRICES.fetchedAt || null : null;
+
 export function getFlightRouteBySlug(slug) {
   return FLIGHT_ROUTES.find((r) => r.slug === slug) || null;
 }

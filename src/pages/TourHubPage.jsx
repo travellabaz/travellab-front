@@ -1,3 +1,4 @@
+import UpdatedNote from '../components/UpdatedNote';
 import { useTranslation } from 'react-i18next';
 import Breadcrumb from '../components/Breadcrumb';
 import Link from '../components/LocalizedLink';
@@ -25,6 +26,11 @@ export default function TourHubPage({ hub }) {
     .filter((route) => route && route.tour && (route.departures || []).length > 0)
     .map((route) => ({ tour: route.tour, price: lowest(route.departures[0].prices) }));
   const h1 = hub.h1[lang] || hub.h1.az;
+  // the hub changes when one of its routes does
+  const hubUpdatedAt = hubRoutes(hub, LIVE_TOUR_ROUTES)
+    .map((route) => route.updatedAt || '')
+    .sort()
+    .pop();
 
   return (
     <main className="tpwl-main">
@@ -35,6 +41,7 @@ export default function TourHubPage({ hub }) {
             <div>
               <div className="tl-tag">{t('toursPage.tag')}</div>
               <h1 className="tl-title">{h1}</h1>
+              <UpdatedNote date={hubUpdatedAt} />
             </div>
           </div>
           {cards.length > 0 ? (

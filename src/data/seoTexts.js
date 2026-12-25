@@ -2,7 +2,7 @@ import SEO_TEXTS from './seoTexts.json';
 import { seoTextEntry } from './seoTextEntry';
 import { getVizaCountryBySlug } from './vizaCountries';
 
-export { seoTextBlocks, inlineParts } from './seoTextEntry';
+export { seoTextBlocks, inlineParts, splitIntro, HAS_INTRO_PAGE } from './seoTextEntry';
 
 // The page SEO content written in the CRM ("SEO mətnləri"): the CRM commits src/data/seoTexts.json,
 // Netlify rebuilds, and it is in the prerendered HTML. Keyed by the path without the language prefix.

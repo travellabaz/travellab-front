@@ -6,6 +6,9 @@ export const TOUR_HUB_LINKS = [
   { to: '/tours/balayi-turlari', label: { az: 'Balayı turları', ru: 'Туры на медовый месяц' } },
   { to: '/tours/mualice-turlari', label: { az: 'Müalicə turları', ru: 'Лечебные туры' } },
   { to: '/tours/qrup-turlari', label: { az: 'Qrup turları', ru: 'Групповые туры' } },
+  { to: '/tours/novruz-turlari', label: { az: 'Novruz turları', ru: 'Туры на Новруз' } },
+  { to: '/tours/konsert-turlari', label: { az: 'Konsert turları', ru: 'Концертные туры' } },
+  { to: '/tours/idman-turlari', label: { az: 'İdman turları', ru: 'Спортивные туры' } },
 ];
 
 export const VIZA_HUB_LINKS = [

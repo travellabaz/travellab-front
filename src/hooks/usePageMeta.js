@@ -43,6 +43,8 @@ const SEO_KEY_BY_PATH = {
   '/labpoint': 'labpoint',
   '/about': 'about',
   '/elaqe': 'contact',
+  '/hisseli-odenis': 'hisseliOdenis',
+  '/vip-seyahet': 'vipSeyahet',
   '/blog': 'blog',
   '/events': 'events',
   '/viza': 'viza',

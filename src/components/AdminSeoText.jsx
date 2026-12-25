@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import SeoBodyText from './SeoBodyText';
 import FaqSection from './FaqSection';
-import { seoTextBlocks, inlineParts } from '../data/seoTexts';
+import { seoTextBlocks, inlineParts, splitIntro, HAS_INTRO_PAGE } from '../data/seoTexts';
+import { useLocation } from 'react-router-dom';
+import { stripLocalePrefix } from '../utils/locale';
 import { useAdminSeoEntry } from '../hooks/useAdminSeoText';
 import Link from './LocalizedLink';
 import { getVizaCountryBySlug, vizaCountrySlug } from '../data/vizaCountries';
@@ -42,7 +44,10 @@ const Inline = ({ text, lang }) =>
 export default function AdminSeoText() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
-  const entry = useAdminSeoEntry();
+  const adminEntry = useAdminSeoEntry();
+  const barePath = stripLocalePrefix(useLocation().pathname).replace(/(.)\/$/, '$1') || '/';
+  // a country page shows its text's opening paragraph under the H1 (TourSearchPage), the rest here
+  const entry = adminEntry && HAS_INTRO_PAGE.test(barePath) ? { ...adminEntry, text: splitIntro(adminEntry.text).rest } : adminEntry;
   if (!entry || (!entry.text && entry.faq.length === 0)) return null;
   return (
     <>

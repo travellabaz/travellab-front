@@ -15524,3 +15524,12 @@ body.tl-cart-open .tl-tourp-stickybar {
   .tl-contact-list { grid-template-columns: 1fr; gap: 4px; }
   .tl-contact-list dd { margin-bottom: 10px; }
 }
+
+/* "Yenilənib: 25.12.2026" (UpdatedNote) */
+.tl-updated-note { font-size: 13px; color: var(--tl-gray-500, #6b7280); margin: 4px 0 12px; }
+
+/* "Əlaqəli" (RelatedLinks) */
+.tl-related { padding: 8px 0 24px; }
+.tl-related-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tl-related-list a { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--tl-gray-200, #e5e7eb); text-decoration: none; color: var(--tl-navy); font-size: 14px; }
+.tl-related-list a:hover { border-color: var(--tl-green); }

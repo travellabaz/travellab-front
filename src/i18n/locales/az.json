@@ -1080,7 +1080,15 @@
       "title": "Əlaqə — Travellab ofisi, ünvan və telefon | Bakı",
       "desc": "Travellab səyahət agentliyinin ünvanı: Cəfər Cabbarlı küçəsi 40, Caspian Business Center, Bakı. Telefon, WhatsApp, e-poçt və iş saatları."
     },
-    "tourSearchCountryTitlePrice": "{{country}} turları {{year}} — {{price}}-{{suffix}} | Travellab"
+    "tourSearchCountryTitlePrice": "{{country}} turları {{year}} — {{price}}-{{suffix}} | Travellab",
+    "hisseliOdenis": {
+      "title": "Hissəli Ödənişlə Turlar — 24 Ayadək | Travellab",
+      "desc": "Tur, aviabilet və otel üçün Bolkart, Tamkart və BirKart ilə 24 ayadək hissəli ödəniş. Travellab menecerinə yazın."
+    },
+    "vipSeyahet": {
+      "title": "VIP Səyahət — Fərdi Turlar və Xidmət | Travellab",
+      "desc": "VIP səyahət: fərdi marşrut, biznes sinif uçuş, seçilmiş otellər, transfer və bələdçi. Travellab menecerləri hər detalı hazırlayır."
+    }
   },
   "flightCities": {
     "İstanbul": "İstanbul",
@@ -1418,5 +1426,25 @@
     "hours": "İş saatları",
     "weekdays": "Bazar ertəsi – Cümə: 10:00–18:30",
     "saturday": "Şənbə: 11:00–16:00"
+  },
+  "landing": {
+    "write": "WhatsApp-a yazın",
+    "allTours": "Bütün turlar",
+    "hisseliOdenis": {
+      "h1": "Hissəli ödənişlə səyahət",
+      "intro": "Tur, aviabilet və otel üçün Bolkart, Tamkart və BirKart ilə 24 ayadək hissəli ödəniş. Hansı tura və neçə aya hissəli ödəniş mümkün olduğunu menecer dəqiqləşdirir.",
+      "whatsapp": "Salam! Hissəli ödənişlə tur almaq istəyirəm."
+    },
+    "vipSeyahet": {
+      "h1": "VIP səyahət",
+      "intro": "Fərdi marşrut, biznes sinif uçuş, seçilmiş otellər, transfer və bələdçi — səyahətin hər detalını menecer sizin üçün hazırlayır.",
+      "whatsapp": "Salam! VIP səyahət haqqında məlumat almaq istəyirəm."
+    }
+  },
+  "updatedNote": "Yenilənib",
+  "related": {
+    "title": "Əlaqəli",
+    "visa": "{{country}} vizası",
+    "flight": "{{origin}} – {{destination}} aviabiletləri"
   }
 }

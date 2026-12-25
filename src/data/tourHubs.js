@@ -60,6 +60,47 @@ TOUR_HUBS.push({
   tag: 'qrup',
 });
 
+TOUR_HUBS.push(
+  {
+    slug: 'novruz-turlari',
+    h1: { az: 'Novruz turları', ru: 'Туры на Новруз' },
+    title: { az: 'Novruz Turları 2027 | Travellab', ru: 'Туры на Новруз 2027 | Travellab' },
+    // the routes with a departure in the Novruz holidays (site-backend's holidays)
+    holiday: 'novruz',
+    empty: {
+      az: 'Novruz turları tezliklə açıqlanacaq — menecerə yazın, yer saxlayaq.',
+      ru: 'Туры на Новруз скоро появятся — напишите менеджеру, забронируем место.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  },
+  {
+    slug: 'konsert-turlari',
+    h1: { az: 'Konsert turları', ru: 'Концертные туры' },
+    title: { az: 'Konsert Turları — Bilet, Uçuş və Otel | Travellab', ru: 'Концертные туры — билет, перелёт и отель | Travellab' },
+    // a concert trip; a past one's page leads here (tour-routes.mjs SELECTION_PATHS)
+    eventCategory: 'konsert',
+    empty: {
+      az: 'Növbəti konsert turları tezliklə — sevdiyiniz ifaçının konsertinə menecerə yazın, tur hazırlayaq.',
+      ru: 'Новые концертные туры скоро — напишите менеджеру, соберём тур на концерт любимого артиста.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  },
+  {
+    slug: 'idman-turlari',
+    h1: { az: 'İdman turları', ru: 'Спортивные туры' },
+    title: { az: 'İdman Turları — Futbol Matçları və Yarışlar | Travellab', ru: 'Спортивные туры — футбол и соревнования | Travellab' },
+    eventCategory: 'idman',
+    empty: {
+      az: 'Növbəti idman turları tezliklə — matç və ya yarış üçün menecerə yazın, bilet və səyahəti birlikdə hazırlayaq.',
+      ru: 'Новые спортивные туры скоро — напишите менеджеру, подготовим билет на матч и поездку вместе.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  }
+);
+
 export function getTourHub(slug) {
   return TOUR_HUBS.find((hub) => hub.slug === slug) || null;
 }
@@ -72,6 +113,8 @@ export function hubRoutes(hub, liveRoutes) {
     return from <= to ? md >= from && md <= to : md >= from || md <= to;
   };
   if (hub.window) return liveRoutes.filter((route) => (route.departureStarts || []).some(inWindow));
+  if (hub.holiday) return liveRoutes.filter((route) => (route.holidays || []).includes(hub.holiday));
+  if (hub.eventCategory) return liveRoutes.filter((route) => route.type === 'EVENT' && route.eventCategory === hub.eventCategory);
   if (hub.tag) return liveRoutes.filter((route) => (route.tags || []).includes(hub.tag));
   return liveRoutes.filter(
     (route) =>

@@ -1,3 +1,5 @@
+import { useAdminSeoEntry } from '../hooks/useAdminSeoText';
+import { splitIntro } from '../data/seoTexts';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Link from '../components/LocalizedLink';
@@ -52,6 +54,9 @@ const HERO_PHOTOS = [
 export default function TourSearchPage({ initialCountryName, countryLabel }) {
   const { t, i18n } = useTranslation();
   const translatedCountryLabel = countryLabel ? t(`countries.${countryLabel}`, countryLabel) : undefined;
+  // the CRM text's opening paragraph, written by the SEO team, under the H1 of a country page
+  const adminEntry = useAdminSeoEntry();
+  const countryIntro = countryLabel ? splitIntro(adminEntry?.text).intro : '';
 
   const SORT_OPTIONS = [
     { value: 'price_asc', label: t('tourSearch.sortCheapest') },
@@ -166,9 +171,8 @@ export default function TourSearchPage({ initialCountryName, countryLabel }) {
           <div className="tl-hero-badge">🔍 {translatedCountryLabel || t('tourSearch.liveSearchTag')}</div>
           <h1>{translatedCountryLabel ? t('tourSearch.countryTitle', destinationParams(translatedCountryLabel, i18n.language)) : t('tourSearch.defaultTitle')}</h1>
           <p>
-            {translatedCountryLabel
-              ? t('tourSearch.countryDesc', { country: translatedCountryLabel })
-              : t('tourSearch.defaultDesc')}
+            {countryIntro ||
+              (translatedCountryLabel ? t('tourSearch.countryDesc', { country: translatedCountryLabel }) : t('tourSearch.defaultDesc'))}
           </p>
         </div>
       </section>

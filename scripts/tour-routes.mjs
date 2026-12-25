@@ -15,8 +15,8 @@ import { slugify } from '../src/utils/slugify.js';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'src/data/generated');
 const API = 'https://backend.travellab-point.az/site-backend';
-// the concert/sport selections a past event leads to, once they exist (SEO brief 3.5 D)
-const SELECTION_PATHS = {};
+// the concert/sport selections a past event leads to (SEO brief 3.5 D, hubs since 2026-12-25)
+const SELECTION_PATHS = { konsert: '/tours/konsert-turlari', idman: '/tours/idman-turlari' };
 
 // the model's other spellings of a country that has a page (BƏƏ, Tayland, Maldiv, ABŞ)
 const COUNTRY_ALIASES = {
@@ -106,6 +106,11 @@ async function main() {
         countryAz: route.countryAz,
         countryPath: countryPath(route.countryAz),
         eventName: route.eventName,
+        // the hubs' selection: konsert / idman events, the holidays a departure falls on (novruz...)
+        eventCategory: route.eventCategory || null,
+        holidays: route.holidays || [],
+        // the places' slugs (dubay, istanbul): the "Əlaqəli" block's flights to them (src/data/related.js)
+        places: route.places || [],
         state: route.state,
         minPrice: route.minPrice || null,
         image: images[0] || null,

@@ -1,3 +1,5 @@
+import RelatedLinks from '../components/RelatedLinks';
+import { flightCountry } from '../data/related';
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -5,7 +7,8 @@ import Link from '../components/LocalizedLink';
 import Breadcrumb from '../components/Breadcrumb';
 import SeoBodyText from '../components/SeoBodyText';
 import ToursSection from '../sections/ToursSection';
-import { getFlightRouteBySlug } from '../data/flightRoutes';
+import { getFlightRouteBySlug, FLIGHT_PRICES_DATE } from '../data/flightRoutes';
+import UpdatedNote from '../components/UpdatedNote';
 import { fillFlightWidgetDestination } from '../utils/flightWidgetFill';
 import { formatFlightDuration } from '../utils/flightDuration';
 
@@ -66,6 +69,7 @@ export default function FlightRoutePage() {
               { name: t('flights.routeBreadcrumb', { origin, destination }) },
             ]}
           />
+          <UpdatedNote date={FLIGHT_PRICES_DATE} />
         </div>
       </section>
       <ToursSection />
@@ -118,6 +122,7 @@ export default function FlightRoutePage() {
           </SeoBodyText>
         </div>
       </section>
+      <RelatedLinks country={flightCountry(route.cityKey)} city={route.slug.replace(/^baki-/, '')} self={`/ucuslar/${route.slug}`} />
     </main>
   );
 }

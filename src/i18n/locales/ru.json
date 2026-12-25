@@ -1080,7 +1080,15 @@
       "title": "Контакты Travellab — адрес и телефон офиса в Баку",
       "desc": "Адрес турагентства Travellab: ул. Джафара Джаббарлы 40, Caspian Business Center, Баку. Телефон, WhatsApp, e-mail и часы работы."
     },
-    "tourSearchCountryTitlePrice": "Туры {{toCountry}} {{year}} — от {{price}} | Travellab"
+    "tourSearchCountryTitlePrice": "Туры {{toCountry}} {{year}} — от {{price}} | Travellab",
+    "hisseliOdenis": {
+      "title": "Туры в рассрочку — до 24 месяцев | Travellab",
+      "desc": "Рассрочка до 24 месяцев на туры, авиабилеты и отели по картам Bolkart, Tamkart и BirKart. Напишите менеджеру Travellab."
+    },
+    "vipSeyahet": {
+      "title": "VIP-путешествия — индивидуальные туры | Travellab",
+      "desc": "VIP-путешествия: индивидуальный маршрут, бизнес-класс, отобранные отели, трансфер и гид. Менеджеры Travellab продумают каждую деталь."
+    }
   },
   "flightCities": {
     "İstanbul": "Стамбул",
@@ -1430,5 +1438,25 @@
     "hours": "Часы работы",
     "weekdays": "Понедельник – пятница: 10:00–18:30",
     "saturday": "Суббота: 11:00–16:00"
+  },
+  "landing": {
+    "write": "Написать в WhatsApp",
+    "allTours": "Все туры",
+    "hisseliOdenis": {
+      "h1": "Путешествия в рассрочку",
+      "intro": "Рассрочка до 24 месяцев на туры, авиабилеты и отели по картам Bolkart, Tamkart и BirKart. На какой тур и на сколько месяцев доступна рассрочка, уточнит менеджер.",
+      "whatsapp": "Здравствуйте! Хочу купить тур в рассрочку."
+    },
+    "vipSeyahet": {
+      "h1": "VIP-путешествия",
+      "intro": "Индивидуальный маршрут, перелёт бизнес-классом, отобранные отели, трансфер и гид — менеджер продумает каждую деталь поездки.",
+      "whatsapp": "Здравствуйте! Хочу узнать о VIP-путешествии."
+    }
+  },
+  "updatedNote": "Обновлено",
+  "related": {
+    "title": "Связанные страницы",
+    "visa": "Виза: {{country}}",
+    "flight": "Авиабилеты {{origin}} – {{destination}}"
   }
 }
