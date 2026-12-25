@@ -5,6 +5,7 @@ import Link from '../components/LocalizedLink';
 import TourCard from '../components/TourCard';
 import { LIVE_TOUR_ROUTES, readFullRoute } from '../data/tourRoutes';
 import { hubRoutes } from '../data/tourHubs';
+import { tourRouteHeading } from '../utils/tourRouteMeta';
 import { useWhatsAppTarget } from '../context/WhatsAppTargetContext';
 import { waLink } from '../utils/whatsappContact';
 
@@ -24,7 +25,7 @@ export default function TourHubPage({ hub }) {
     .filter((route) => route.nextDeparture)
     .map((route) => readFullRoute(route.slug))
     .filter((route) => route && route.tour && (route.departures || []).length > 0)
-    .map((route) => ({ tour: route.tour, price: lowest(route.departures[0].prices) }));
+    .map((route) => ({ tour: route.tour, price: lowest(route.departures[0].prices), name: tourRouteHeading(route, lang) }));
   const h1 = hub.h1[lang] || hub.h1.az;
   // the hub changes when one of its routes does
   const hubUpdatedAt = hubRoutes(hub, LIVE_TOUR_ROUTES)
@@ -41,13 +42,13 @@ export default function TourHubPage({ hub }) {
             <div>
               <div className="tl-tag">{t('toursPage.tag')}</div>
               <h1 className="tl-title">{h1}</h1>
-              <UpdatedNote date={hubUpdatedAt} />
+              <UpdatedNote date={hubUpdatedAt} name={h1} />
             </div>
           </div>
           {cards.length > 0 ? (
             <div className="tl-pkg-grid">
-              {cards.map(({ tour, price }) => (
-                <TourCard key={tour.id} tour={tour} routePrice={price} />
+              {cards.map(({ tour, price, name }) => (
+                <TourCard key={tour.id} tour={tour} routePrice={price} imageAlt={name} />
               ))}
             </div>
           ) : (

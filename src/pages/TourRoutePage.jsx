@@ -133,7 +133,7 @@ export default function TourRoutePage({ slug }) {
   const faq = (content.faq || []).filter((item) => item && item.q && item.a);
   const seoText = paragraphs.length || faq.length ? (
     <>
-      <UpdatedNote date={route.updatedAt} />
+      <UpdatedNote date={route.updatedAt} name={heading} />
       {paragraphs.length > 0 && (
         <SeoBodyText key={route.slug}>
           {paragraphs.map((p, i) => (
@@ -144,7 +144,7 @@ export default function TourRoutePage({ slug }) {
       {faq.length > 0 && <FaqSection tag={t('toursFaq.tag')} title={t('seoFaqTitle')} items={faq} />}
     </>
   ) : (
-    <UpdatedNote date={route.updatedAt} />
+    <UpdatedNote date={route.updatedAt} name={heading} />
   );
 
   return (

@@ -69,7 +69,7 @@ export default function FlightRoutePage() {
               { name: t('flights.routeBreadcrumb', { origin, destination }) },
             ]}
           />
-          <UpdatedNote date={FLIGHT_PRICES_DATE} />
+          <UpdatedNote date={FLIGHT_PRICES_DATE} name={t('flights.routeBreadcrumb', { origin, destination })} />
         </div>
       </section>
       <ToursSection />

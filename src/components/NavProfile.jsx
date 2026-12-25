@@ -181,7 +181,7 @@ export default function NavProfile() {
             </div>
             {profile.referralLink && (
               <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--tl-gray-200)', marginBottom: 6 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10, color: 'rgba(29,41,57,0.5)', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 6 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: 'rgba(29,41,57,0.5)', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 6 }}>
                   {GIFT_ICON} {t('navProfile.referralLink')}
                 </div>
                 <div style={{ display: 'flex', gap: 6 }}>
@@ -200,7 +200,7 @@ export default function NavProfile() {
                       borderRadius: 8,
                       padding: '0 10px',
                       color: 'var(--tl-navy)',
-                      fontSize: 11,
+                      fontSize: 12,
                       fontFamily: "'Geist Sans', sans-serif",
                       outline: 'none',
                     }}
@@ -215,7 +215,7 @@ export default function NavProfile() {
                       border: 'none',
                       borderRadius: 8,
                       color: '#0D1520',
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       fontFamily: "'Geist Sans', sans-serif",
                       cursor: 'pointer',

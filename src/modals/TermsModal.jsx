@@ -86,7 +86,7 @@ export default function TermsModal() {
             border: '1px solid rgba(4,149,72,0.25)',
             borderRadius: 100,
             padding: '4px 14px',
-            fontSize: 11,
+            fontSize: 12,
             color: 'var(--tl-green)',
             fontWeight: 600,
             letterSpacing: 1,

@@ -13,7 +13,8 @@ import { tourHref } from '../data/tourRoutes';
 
 // routePrice (a hub's card of a route page): the nearest departure's price from the route's data instead of
 // the caption's, null for a route between departures (no price, no "expired" badge); undefined: the caption's
-export default function TourCard({ tour, routePrice }) {
+// imageAlt: the photo's alt (a hub: the route's name); by default the title without its emoji
+export default function TourCard({ tour, routePrice, imageAlt }) {
   const { t } = useTranslation();
   const { isAuthenticated, profile } = useAuth();
   const { openManagerContact } = useModals();
@@ -31,17 +32,17 @@ export default function TourCard({ tour, routePrice }) {
       className={`tl-pkg-card${expired ? ' tl-pkg-card-expired' : ''}`}
       onClick={() => navigate(tourHref(tour.id))}
     >
-      <div
-        className="tl-pkg-img"
-        role="img"
-        aria-label={truncate(tour.title, 60)}
-        style={{
-          fontSize: 0,
-          ...(tour.imageUrl
-            ? { backgroundImage: `url('${cdnImage(tour.imageUrl, 560)}')`, backgroundSize: 'cover', backgroundPosition: 'center' }
-            : {}),
-        }}
-      >
+      {/* an <img> with the tour's name, not a CSS background: Google sees it (SEOmator 2026-12-26) */}
+      <div className="tl-pkg-img" style={{ fontSize: 0 }}>
+        {tour.imageUrl && (
+          <img
+            className="tl-pkg-img-photo"
+            src={cdnImage(tour.imageUrl, 560)}
+            alt={imageAlt || truncate(String(tour.title || '').replace(/[^\p{L}\p{N}\s.,:;!?()'"«»–—-]/gu, '').replace(/\s+/g, ' ').trim(), 80)}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
         <button
           type="button"
           className={'tl-product-card-wish' + (wishlisted ? ' active' : '')}

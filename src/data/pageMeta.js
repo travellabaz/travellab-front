@@ -15,7 +15,7 @@ export const PAGE_META = {
   },
   '/search': {
     title: 'Aviabilet Axtarışı və Bron - Sərfəli Uçuşlar | Travellab',
-    desc: 'Bakıdan bütün dünyaya sərfəli aviabilet axtarın və bron edin. Yüzlərlə aviaşirkət arasından ən əlverişli qiyməti tapın. Sürətli və etibarlı bron.',
+    desc: 'Bakıdan bütün dünyaya sərfəli aviabilet: yüzlərlə aviaşirkətin qiymətlərini müqayisə edin və onlayn bron edin.',
     image: '/images/hero/plane-wing-og.jpg',
   },
   '/hotels': {
@@ -60,7 +60,7 @@ export const PAGE_META = {
   },
   '/shop': {
     title: 'Travellab Shop - Səyahət Aksesuarları | Travellab',
-    desc: 'Travellab Shop-da səyahət aksesuarları, çamadanlar və daha çoxunu kəşf edin. Sərfəli qiymətlər, sürətli çatdırılma, WhatsApp ilə sifariş.',
+    desc: 'Travellab Shop: çamadanlar və səyahət aksesuarları sərfəli qiymətə. Sürətli çatdırılma, WhatsApp ilə sifariş.',
     image: '/images/shop/lifestyle-couple.jpg',
   },
   '/blog': {

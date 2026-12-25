@@ -771,7 +771,7 @@ body.tl-subpage .tl-tours-arrow {
 }
 
 .tl-story-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-600);
   text-align: center;
   line-height: 1.3;
@@ -837,7 +837,7 @@ body.tl-subpage .tl-tours-arrow {
   left: 8px;
   background: rgba(13, 36, 58, 0.75);
   color: #fff;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 100px;
@@ -878,7 +878,7 @@ body.tl-subpage .tl-tours-arrow {
 
 .tl-story-viewer-sidebar-title {
   font-family: 'Geist Sans', sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -1041,7 +1041,7 @@ body.tl-subpage .tl-tours-arrow {
 }
 
 .tl-story-viewer-author-text span {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   opacity: 0.85;
   white-space: nowrap;
@@ -1208,7 +1208,7 @@ body.tl-subpage .tl-tours-arrow {
 
 .tl-story-viewer-socialcount {
   color: var(--tl-white);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
@@ -1371,7 +1371,7 @@ body.tl-subpage .tl-tours-arrow {
 .tl-story-viewer-comments-official-badge {
   background: var(--tl-green);
   color: #fff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 100px;
@@ -1670,7 +1670,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-tourp-stickybar-cashback {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--tl-green-dark);
 }
@@ -1702,7 +1702,7 @@ body:not(.tl-subpage) .tl-about-extra {
   color: var(--tl-gray-400);
   text-decoration: none;
   font-family: 'Geist Sans', sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 4px 2px;
   border-radius: 10px;
@@ -1724,7 +1724,7 @@ body:not(.tl-subpage) .tl-about-extra {
   border-radius: 50%;
   background: var(--tl-navy);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -2095,7 +2095,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-tag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -2249,6 +2249,21 @@ body:not(.tl-subpage) .tl-about-extra {
   overflow: hidden;
 }
 
+.tl-pkg-img-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* nothing in the shop wider than its box on a phone (SEOmator 2026-12-26) */
+[class*="tl-shop"] img,
+[class*="tl-product"] img {
+  max-width: 100%;
+}
+
 #tl-tours-grid .tl-pkg-img {
   height: 260px;
   background-position: center;
@@ -2305,7 +2320,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-pkg-country {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   font-weight: 500;
   margin-bottom: 4px;
@@ -2323,7 +2338,7 @@ body:not(.tl-subpage) .tl-about-extra {
 .tl-pkg-meta {
   display: flex;
   gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   margin-bottom: 10px;
 }
@@ -2355,7 +2370,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-pkg-dates-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -2399,7 +2414,7 @@ body:not(.tl-subpage) .tl-about-extra {
   border-radius: var(--tl-r-sm);
   background: #EFF8FF;
   color: #1570EF;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -2541,7 +2556,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-idea-loc {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--tl-green);
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -2715,7 +2730,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-hotel-feat-l {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-600);
 }
 
@@ -2780,7 +2795,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-hotel-badge-reach-l {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--tl-gray-600);
 }
 
@@ -2793,7 +2808,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-hotel-badge-reach-l2 {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-600);
 }
 
@@ -2835,7 +2850,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-hotel-badge-brand-title {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.4px;
   color: var(--tl-gray-600);
@@ -2893,7 +2908,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-hotel-badge-price p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-600);
   line-height: 1.4;
   margin: 0;
@@ -3426,7 +3441,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-tourp-crosssell-strike {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   text-decoration: line-through;
 }
@@ -3645,7 +3660,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-tourp-panel-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-500, #64748b);
   line-height: 1.4;
 }
@@ -4274,7 +4289,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .tl-itin-guide-label {
   flex-shrink: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -4624,7 +4639,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .tl-viza-note {
   text-align: center;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   margin-top: 11px;
   line-height: 1.6;
@@ -4796,7 +4811,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-viza-stat-l {
-  font-size: 10px;
+  font-size: 12px;
   color: rgba(255, 255, 255, .4);
   margin-top: 3px;
 }
@@ -5539,7 +5554,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-region-count {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   margin-top: 2px;
 }
@@ -5572,7 +5587,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .tl-region-label small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.75);
   margin-top: 2px;
@@ -5657,7 +5672,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-about-hero-stat-l {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(255, 255, 255, 0.85);
 }
 
@@ -6606,7 +6621,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-blog-cat {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
@@ -6671,7 +6686,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-blog-date {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   margin-bottom: 5px;
 }
@@ -6916,7 +6931,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-related-exc {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-600);
   line-height: 1.5;
   margin: 0;
@@ -7028,7 +7043,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-end-service-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
@@ -7087,7 +7102,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-article-photo-credit {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   text-align: right;
   margin: 6px 0 26px;
@@ -7177,7 +7192,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-article-inline-img figcaption {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   text-align: right;
   margin-top: 6px;
@@ -7314,7 +7329,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-footer-col-title {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -7349,7 +7364,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-footer-membership-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -7407,7 +7422,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-footer-contact-label {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(29, 41, 57, 0.55);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -7605,7 +7620,7 @@ body:not(.tl-subpage) .tl-about-extra {
   flex-shrink: 0;
   background: var(--tl-green);
   color: #fff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -7647,7 +7662,7 @@ body:not(.tl-subpage) .tl-about-extra {
   border-radius: 100px;
   background: var(--tl-green);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 18px;
   text-align: center;
@@ -7934,7 +7949,7 @@ body:not(.tl-subpage) .tl-about-extra {
   }
 
   .tl-about-service-item p {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .tl-footer {
@@ -7980,7 +7995,7 @@ body:not(.tl-subpage) .tl-about-extra {
     align-items: flex-start;
     gap: 4px;
     padding: 8px 0 0;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .tl-footer-contact-label {
@@ -7997,7 +8012,7 @@ body:not(.tl-subpage) .tl-about-extra {
   }
 
   .tl-hero-badge {
-    font-size: 11px;
+    font-size: 12px;
     padding: 4px 12px;
     margin-bottom: 10px;
   }
@@ -8114,7 +8129,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .am-label {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: rgba(29, 41, 57, .45);
   text-transform: uppercase;
@@ -8257,7 +8272,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .am-divider span {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(29, 41, 57, .45);
   white-space: nowrap;
 }
@@ -8405,7 +8420,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .am-terms {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(29, 41, 57, .4);
   text-align: center;
   margin-top: 11px;
@@ -8447,14 +8462,14 @@ body:not(.tl-subpage) .tl-about-extra {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #fff;
   flex-shrink: 0
 }
 
 .nav-lp-badge {
-  font-size: 10px;
+  font-size: 12px;
   background: #F5A623;
   color: #0D1520;
   padding: 2px 7px;
@@ -8605,7 +8620,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .nav-dd-ph {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(29, 41, 57, .5);
   margin-top: 2px
 }
@@ -8621,7 +8636,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .nav-dd-lpl {
-  font-size: 10px;
+  font-size: 12px;
   color: rgba(255, 255, 255, .75);
   text-transform: uppercase;
   letter-spacing: .4px
@@ -8634,7 +8649,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .nav-dd-azn {
-  font-size: 11px;
+  font-size: 12px;
   color: #FFD98A;
   font-weight: 600
 }
@@ -8970,7 +8985,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-searchbar-field label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--tl-gray-400);
   margin-bottom: 4px;
@@ -9214,7 +9229,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .tl-cal-weekdays span {
   text-align: center;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--tl-gray-400);
   padding-bottom: 4px;
@@ -9298,7 +9313,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-country-group-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -9716,7 +9731,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .tl-gift-char-count {
   text-align: right;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   margin-top: 4px;
 }
@@ -9979,7 +9994,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-visa-card-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--tl-white);
   padding: 3px 10px;
@@ -10256,7 +10271,7 @@ body:not(.tl-subpage) .tl-about-extra {
   border-radius: 100px;
   background: var(--tl-green);
   color: #fff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 16px;
   text-align: center;
@@ -10339,7 +10354,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-shop-kicker {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -10601,7 +10616,7 @@ body:not(.tl-subpage) .tl-about-extra {
   left: 10px;
   background: rgba(14, 42, 61, 0.75);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 5px 12px;
   border-radius: 100px;
@@ -10710,7 +10725,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-color-dot-more {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--tl-gray-600);
 }
@@ -10763,7 +10778,7 @@ body:not(.tl-subpage) .tl-about-extra {
   bottom: 10px;
   background: var(--tl-navy);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 100px;
@@ -10839,7 +10854,7 @@ body:not(.tl-subpage) .tl-about-extra {
 .tl-shop-promo-teal { background: linear-gradient(155deg, var(--tl-teal), var(--tl-navy2)); }
 
 .tl-shop-promo-kicker {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -11518,7 +11533,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-product-category-tag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -11625,7 +11640,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .tl-size-pill em {
   font-style: normal;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--tl-gray-600);
 }
@@ -11729,7 +11744,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-product-trust-row span {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -11865,7 +11880,7 @@ body:not(.tl-subpage) .tl-about-extra {
   color: var(--tl-navy);
   border-radius: 8px;
   padding: 5px 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   margin-top: 2px;
@@ -12321,7 +12336,7 @@ body:not(.tl-subpage) .tl-about-extra {
   background: #f5a623;
   color: #0d2451;
   font-weight: 800;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .tl-corp-step-card strong {
@@ -12548,7 +12563,7 @@ body:not(.tl-subpage) .tl-about-extra {
 .tl-corp-final-wa-micro div {
   display: flex;
   flex-direction: column;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-600);
 }
 
@@ -12981,7 +12996,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .tl-evt-calendar-weekdays span {
   text-align: center;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--tl-gray-400);
   padding-bottom: 6px;
@@ -13280,7 +13295,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .tl-evt-package-item small {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--tl-gray-500, #64748b);
   margin-top: 1px;
 }
@@ -13729,7 +13744,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-evt-ticket-price span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
 }
 
@@ -13965,7 +13980,7 @@ body:not(.tl-subpage) .tl-about-extra {
 
 .tl-order-status {
   flex-shrink: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 100px;
@@ -14094,7 +14109,7 @@ body:not(.tl-subpage) .tl-about-extra {
 }
 
 .tl-evt-suggest-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
 }
 
@@ -14711,7 +14726,7 @@ button.tl-tourp-stickybar-wa {
   border-radius: 9px;
   background: var(--tl-orange);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 18px;
   text-align: center;
@@ -14888,7 +14903,7 @@ button.tl-tourp-stickybar-wa {
 }
 
 .tl-tourpkg-tour-tag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--tl-green-dark);
   text-transform: uppercase;
@@ -14918,7 +14933,7 @@ button.tl-tourp-stickybar-wa {
 
 .tl-tourpkg-items-title {
   margin: 14px 0 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--tl-gray-600);
   text-transform: uppercase;
@@ -14969,7 +14984,7 @@ button.tl-tourp-stickybar-wa {
 
 .tl-tourpkg-strike {
   margin-left: 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-400);
   text-decoration: line-through;
 }
@@ -15160,7 +15175,7 @@ button.tl-tourp-stickybar-wa {
   border-radius: 6px;
   background: var(--tl-green-light);
   font-style: normal;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .tl-cartgrp .tl-cart-total {
@@ -15197,7 +15212,7 @@ button.tl-tourp-stickybar-wa {
 .tl-cartgrp-note {
   margin: -4px 0 0;
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tl-gray-600);
 }
 
