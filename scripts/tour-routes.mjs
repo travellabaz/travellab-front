@@ -18,7 +18,21 @@ const API = 'https://backend.travellab-point.az/site-backend';
 // the concert/sport selections a past event leads to, once they exist (SEO brief 3.5 D)
 const SELECTION_PATHS = {};
 
+// the model's other spellings of a country that has a page (BƏƏ, Tayland, Maldiv, ABŞ)
+const COUNTRY_ALIASES = {
+  'BƏƏ': 'birlesmis-ereb-emirlikleri',
+  'Birləşmiş Ərəb Əmirlikləri': 'birlesmis-ereb-emirlikleri',
+  Tayland: 'tailand',
+  Maldiv: 'maldiv-adalari',
+  'Maldiv adaları': 'maldiv-adalari',
+  'ABŞ': 'amerika-birlesmis-statlari',
+  Amerika: 'amerika-birlesmis-statlari',
+  Tanzaniya: 'zanzibar-tanzaniya',
+  Zanzibar: 'zanzibar-tanzaniya',
+};
+
 function countryPath(countryAz) {
+  if (COUNTRY_ALIASES[countryAz]) return `/tours/search/${COUNTRY_ALIASES[countryAz]}`;
   const wanted = slugify(countryAz || '');
   const country = TOUR_SEARCH_COUNTRIES.find((c) => c.slug === wanted || slugify(c.nameAz) === wanted || c.nameAz === countryAz);
   return country ? `/tours/search/${country.slug}` : '/tours';

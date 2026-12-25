@@ -1079,7 +1079,8 @@
     "contact": {
       "title": "Contacts — Travellab office in Baku",
       "desc": "Travellab travel agency: 40 Jafar Jabbarli Street, Caspian Business Center, Baku. Phone, WhatsApp, e-mail and opening hours."
-    }
+    },
+    "tourSearchCountryTitlePrice": "Tours to {{country}} {{year}} from {{price}} | Travellab"
   },
   "flightCities": {
     "İstanbul": "Istanbul",

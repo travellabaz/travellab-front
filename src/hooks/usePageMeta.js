@@ -22,6 +22,7 @@ import { tourRouteMeta } from '../utils/tourRouteMeta';
 import { isTourExpired } from '../utils/tourDate';
 import { TOUR_CATEGORIES } from '../utils/tourCategory';
 import { destinationParams, toAccusative } from '../utils/ruGrammar';
+import { countryMinPrice } from '../utils/countryPrice';
 import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from '../i18n';
 import { getLocaleFromPathname, stripLocalePrefix, buildLocalizedPath } from '../utils/locale';
 
@@ -133,6 +134,7 @@ export default function usePageMeta() {
     const tourSearchCountryMatch = /^\/tours\/search\/([^/]+)$/.exec(path);
     const tourSearchCountry = tourSearchCountryMatch ? getTourSearchCountryBySlug(tourSearchCountryMatch[1]) : null;
     const tourSearchCountryName = tourSearchCountry ? t(`countries.${tourSearchCountry.nameAz}`, tourSearchCountry.nameAz) : null;
+    const tourSearchCountryPriced = tourSearchCountry ? priceParams(countryMinPrice(tourSearchCountry.slug)) : null;
     const flightRouteMatch = /^\/ucuslar\/([^/]+)$/.exec(path);
     const flightRoute = flightRouteMatch ? getFlightRouteBySlug(flightRouteMatch[1]) : null;
     const flightRouteDestination = flightRoute ? t(`flightCities.${flightRoute.cityKey}`, flightRoute.cityKey) : null;
@@ -189,7 +191,9 @@ export default function usePageMeta() {
             ? { title: t('seo.vizaCountryTitle', { country: vizaCountryNameAcc, defaultValue: `${vizaCountryNameAcc} — Travellab` }), desc: t('seo.vizaCountryDesc', { country: vizaCountryNameAcc, defaultValue: '' }) }
             : tourSearchCountry
               ? {
-                  title: t('seo.tourSearchCountryTitle', { ...destinationParams(tourSearchCountryName, lang), year: new Date().getFullYear(), defaultValue: `${tourSearchCountryName} — Travellab` }),
+                  title: tourSearchCountryPriced
+                    ? t('seo.tourSearchCountryTitlePrice', { ...destinationParams(tourSearchCountryName, lang), year: new Date().getFullYear(), ...tourSearchCountryPriced })
+                    : t('seo.tourSearchCountryTitle', { ...destinationParams(tourSearchCountryName, lang), year: new Date().getFullYear(), defaultValue: `${tourSearchCountryName} — Travellab` }),
                   desc: t('seo.tourSearchCountryDesc', { ...destinationParams(tourSearchCountryName, lang), defaultValue: '' }),
                 }
               : flightRoute

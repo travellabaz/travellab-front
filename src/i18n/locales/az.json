@@ -1079,7 +1079,8 @@
     "contact": {
       "title": "Əlaqə — Travellab ofisi, ünvan və telefon | Bakı",
       "desc": "Travellab səyahət agentliyinin ünvanı: Cəfər Cabbarlı küçəsi 40, Caspian Business Center, Bakı. Telefon, WhatsApp, e-poçt və iş saatları."
-    }
+    },
+    "tourSearchCountryTitlePrice": "{{country}} turları {{year}} — {{price}}-{{suffix}} | Travellab"
   },
   "flightCities": {
     "İstanbul": "İstanbul",

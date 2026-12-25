@@ -1079,7 +1079,8 @@
     "contact": {
       "title": "Контакты Travellab — адрес и телефон офиса в Баку",
       "desc": "Адрес турагентства Travellab: ул. Джафара Джаббарлы 40, Caspian Business Center, Баку. Телефон, WhatsApp, e-mail и часы работы."
-    }
+    },
+    "tourSearchCountryTitlePrice": "Туры {{toCountry}} {{year}} — от {{price}} | Travellab"
   },
   "flightCities": {
     "İstanbul": "Стамбул",

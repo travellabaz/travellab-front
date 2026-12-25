@@ -30,6 +30,7 @@ import { destinationParams, toAccusative } from './src/utils/ruGrammar.js';
 import { slugify } from './src/utils/slugify.js';
 import { isTourExpired } from './src/utils/tourDate.js';
 import { isPathIndexedInLang } from './src/data/pageLangs.js';
+import { countryMinPrice } from './src/utils/countryPrice.js';
 import { absoluteImage, blogAuthor, blogDateTime, isBlogPostIndexable, PUBLISHER_LOGO } from './src/data/blog/seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -633,7 +634,11 @@ async function main() {
       } else if (kind === 'tourSearchCountry') {
         const countryName = t(`countries.${entry.country.nameAz}`, entry.country.nameAz);
         // "Туры в Турцию", "отели на Мальдивах" — see src/utils/ruGrammar.js
-        title = t('seo.tourSearchCountryTitle', { ...destinationParams(countryName, lang), year: new Date().getFullYear() });
+        // the country's lowest route price in the title when it has one (SEO review 2026-12-25)
+        const countryPriced = priceParams(countryMinPrice(entry.country.slug));
+        title = countryPriced
+          ? t('seo.tourSearchCountryTitlePrice', { ...destinationParams(countryName, lang), year: new Date().getFullYear(), ...countryPriced })
+          : t('seo.tourSearchCountryTitle', { ...destinationParams(countryName, lang), year: new Date().getFullYear() });
         desc = t('seo.tourSearchCountryDesc', destinationParams(countryName, lang));
         image = DEFAULT_OG_IMAGE;
       } else if (kind === 'tourSubcategory') {
