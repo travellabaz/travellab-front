@@ -82,7 +82,7 @@ export default function HotelsSection({ asH1 = false }) {
           </div>
 
           <div className="tl-hotel-collage">
-            <img className="tl-hotel-collage-photo" src={cdnImage('/images/hotels/hero-pool.jpg', 900)} alt="" loading="lazy" />
+            <img className="tl-hotel-collage-photo" src={cdnImage('/images/hotels/hero-pool.jpg', 900)} alt="" fetchPriority="high" />
 
             <div className="tl-hotel-badge-reach">
               <span className="tl-hotel-badge-reach-icon" aria-hidden="true">{FEAT_ICONS.globe}</span>
@@ -94,7 +94,7 @@ export default function HotelsSection({ asH1 = false }) {
             </div>
 
             <div className="tl-hotel-badge-photo">
-              <img src={cdnImage('/images/hotels/hero-room.jpg', 600)} alt="" loading="lazy" />
+              <img src={cdnImage('/images/hotels/hero-room.jpg', 600)} alt="" />
               <span className="tl-hotel-badge-photo-dash" aria-hidden="true" />
             </div>
 

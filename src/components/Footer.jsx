@@ -5,6 +5,9 @@ import { useModals } from '../context/ModalContext';
 import { HUB_LINKS, hubLinksFor } from '../data/hubLinks';
 import { useLocation } from 'react-router-dom';
 import { getLocaleFromPathname } from '../utils/locale';
+import { FLIGHT_ROUTES } from '../data/flightRoutes';
+import { VIZA_COUNTRIES, vizaCountrySlug } from '../data/vizaCountries';
+import { OFFICE } from '../data/office';
 
 // Decorative footer icons — exact paths from the Figma footer (provided
 // directly by the user), framed via viewBox rather than re-based to 0,0
@@ -77,6 +80,7 @@ export default function Footer() {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
   const hubs = hubLinksFor(HUB_LINKS, getLocaleFromPathname(useLocation().pathname));
+  const footerLang = getLocaleFromPathname(useLocation().pathname);
 
   return (
     <footer className="tl-footer">
@@ -128,6 +132,7 @@ export default function Footer() {
             <div className="tl-footer-col">
               <div className="tl-footer-col-title">{t('footer.company')}</div>
               <Link to="/about">{t('footer.about')}</Link>
+              <Link to="/elaqe">{t('footer.contact')}</Link>
               <Link to="/blog?category=X%C9%99b%C9%99rl%C9%99r">{t('footer.news')}</Link>
               <Link to="/blog">{t('footer.blog')}</Link>
               <Link to="/hediyye-karti">{t('footer.giftCard')}</Link>
@@ -141,10 +146,33 @@ export default function Footer() {
               <div className="tl-footer-col-title">{t('footer.legal')}</div>
               <a href="#" onClick={(e) => { e.preventDefault(); openPrivacy(); }}>{t('footer.privacy')}</a>
               <a href="#" onClick={(e) => { e.preventDefault(); openTerms(); }}>{t('footer.terms')}</a>
-              <a href="mailto:info@travellab.az">{t('footer.contact')}</a>
+              <Link to="/elaqe">{t('footer.contact')}</Link>
             </div>
           </div>
         </div>
+
+        {/* every flight route and visa country linked from every page (SEO audit 2026-12-25: many sitemap
+            pages had no link from the site) */}
+        <nav className="tl-footer-links" aria-label={t('footer.popularFlights')}>
+          <div className="tl-footer-col-title">{t('footer.popularFlights')}</div>
+          <div className="tl-footer-links-list">
+            {FLIGHT_ROUTES.map((route) => (
+              <Link key={route.slug} to={`/ucuslar/${route.slug}`}>
+                {t('flights.baku')} – {t(`flightCities.${route.cityKey}`, route.cityKey)}
+              </Link>
+            ))}
+          </div>
+        </nav>
+        <nav className="tl-footer-links" aria-label={t('footer.vizaService')}>
+          <div className="tl-footer-col-title">{t('footer.vizaService')}</div>
+          <div className="tl-footer-links-list">
+            {VIZA_COUNTRIES.map((country) => (
+              <Link key={country.slug} to={`/viza/${vizaCountrySlug(country, footerLang)}`}>
+                {t(`countries.${country.name}`, country.name)}
+              </Link>
+            ))}
+          </div>
+        </nav>
 
         <div className="tl-footer-contact">
           <div>
@@ -154,8 +182,16 @@ export default function Footer() {
             </div>
           </div>
           <div>
+            <div className="tl-footer-contact-label">{t('footer.phone')}</div>
+            <div className="tl-footer-contact-value">
+              <a href={`tel:${OFFICE.phone}`}>{OFFICE.phoneText}</a>
+            </div>
+          </div>
+          <div>
             <div className="tl-footer-contact-label">{t('footer.address')}</div>
-            <div className="tl-footer-contact-value">{t('footer.addressValue')}</div>
+            <div className="tl-footer-contact-value">
+              <Link to="/elaqe">{t('footer.addressValue')}</Link>
+            </div>
           </div>
           <div>
             <div className="tl-footer-contact-label">{t('footer.socialNetworks')}</div>

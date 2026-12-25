@@ -17,7 +17,7 @@ export default function PartnersSection() {
               the real one right before it is what screen readers get. */}
           <div className="tl-partners-track">
             <PartnersLogos />
-            <PartnersLogos aria-hidden="true" />
+            <PartnersLogos aria-hidden="true" idPrefix="tl-partners-b-" />
           </div>
         </div>
       </div>

@@ -164,7 +164,7 @@ export default function AboutSection() {
               </div>
             </div>
             <div className="tl-about-office-photos">
-              <img className="tl-about-office-big" src={OFFICE_BIG.src} alt={OFFICE_BIG.alt} loading="lazy" />
+              <img className="tl-about-office-big" src={OFFICE_BIG.src} alt={OFFICE_BIG.alt} fetchPriority="high" />
               <div className="tl-about-office-small-row">
                 {OFFICE_SMALL.map((p) => (
                   <img key={p.src} src={p.src} alt={p.alt} loading="lazy" />

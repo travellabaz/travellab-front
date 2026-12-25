@@ -8,6 +8,14 @@ http://www.travellab.az/*  https://www.travellab.az/:splat  301!
 /ru/ucuslar/baki-kiyev  /ru/ucuslar  301
 /en/ucuslar/baki-kiyev  /en/ucuslar  301
 
+# short addresses of the tour hubs (SEO review 2026-12-25)
+/balayi             /tours/balayi-turlari    301
+/qrup-turlari       /tours/qrup-turlari      301
+/mualice-turizmi    /tours/mualice-turlari   301
+/ru/balayi          /ru/tours/balayi-turlari    301
+/ru/qrup-turlari    /ru/tours/qrup-turlari      301
+/ru/mualice-turizmi /ru/tours/mualice-turlari   301
+
 # Netlify reads these top to bottom; a rule never shadows a prerendered page (no "!"), so these
 # only answer URLs the build did not write. prerender.mjs puts its 301s (old slugs, finished
 # tours) above these lines.

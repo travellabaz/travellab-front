@@ -10,6 +10,10 @@ import { VIZA_HUBS } from './vizaHubs.js';
 const LIVE_ROUTE_SLUGS = new Set([...TOUR_ROUTES.live.map((route) => route.slug), ...TOUR_HUBS.map((hub) => hub.slug)]);
 export const NOINDEX_LANGS_BY_PATH = {
   '/labpoint': ['en'],
+  // no full EN text yet (SEO review 2026-12-25): the EN home and hotels stay out of Google until then
+  '/': ['en'],
+  '/hotels': ['en'],
+  '/elaqe': ['en'],
 };
 
 // A flight route added without researched figures has a one-sentence EN page (its real text is

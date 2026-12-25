@@ -32,6 +32,7 @@ import VizaCountryPage from './pages/VizaCountryPage';
 import FlightRoutePage from './pages/FlightRoutePage';
 import FlightRoutesHubPage from './pages/FlightRoutesHubPage';
 import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
 import PrivacyPage from './pages/PrivacyPage';
 import ShopPage from './pages/ShopPage';
 import ShopProductPage from './pages/ShopProductPage';
@@ -88,6 +89,7 @@ function localeRouteChildren() {
     <Route key="viza" path="viza" element={<VizaPage />} />,
     <Route key="viza-country" path="viza/:country" element={<VizaCountryPage />} />,
     <Route key="about" path="about" element={<AboutPage />} />,
+    <Route key="elaqe" path="elaqe" element={<ContactPage />} />,
     <Route key="privacy" path="privacy" element={<PrivacyPage />} />,
     <Route key="shop" path="shop" element={<ShopPage />} />,
     // Serves both /shop/:categorySlug and /shop/:productSlug — see the

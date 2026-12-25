@@ -1,3 +1,9 @@
+# Security headers on every page (SEO audit 2026-12-25)
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+
 # Static files: the browser keeps them instead of asking again on every visit (PageSpeed audit).
 # /assets/* names carry a content hash, a new build gives new names: cached for a year, immutable.
 /assets/*

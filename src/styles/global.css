@@ -15506,3 +15506,21 @@ body.tl-cart-open .tl-tourp-stickybar {
 .tl-viza-hub-countries a { color: var(--tl-green); font-weight: 600; text-decoration: none; }
 .tl-viza-hub-countries a:hover { text-decoration: underline; }
 .tl-viza-hub-countries .tl-viza-hub-intro { margin: 8px 0 16px; }
+
+/* footer: every flight route and visa country (SEO audit 2026-12-25) */
+.tl-footer-links { margin-top: 24px; }
+.tl-footer-links-list { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; }
+.tl-footer-links-list a { color: inherit; opacity: 0.8; text-decoration: none; }
+.tl-footer-links-list a:hover { opacity: 1; text-decoration: underline; }
+
+/* /elaqe */
+.tl-contact-grid { display: grid; grid-template-columns: minmax(260px, 1fr) 1.4fr; gap: 24px; align-items: start; }
+.tl-contact-list { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 12px 20px; }
+.tl-contact-list dt { font-weight: 600; color: var(--tl-navy); }
+.tl-contact-list dd { margin: 0; }
+.tl-contact-map { width: 100%; min-height: 360px; border: 0; border-radius: 16px; }
+@media (max-width: 760px) {
+  .tl-contact-grid { grid-template-columns: 1fr; }
+  .tl-contact-list { grid-template-columns: 1fr; gap: 4px; }
+  .tl-contact-list dd { margin-bottom: 10px; }
+}

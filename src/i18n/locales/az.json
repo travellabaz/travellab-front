@@ -67,11 +67,14 @@
     "contact": "Əlaqə",
     "mailAddress": "Mail ünvanı",
     "address": "Ünvan",
-    "addressValue": "40 Cəfər Cabbarlı küçəsi, Bakı",
+    "addressValue": "Cəfər Cabbarlı küçəsi 40, Caspian Business Center, Bakı",
     "socialNetworks": "Sosial şəbəkələr",
     "rights": "Bütün hüquqlar qorunur.",
     "city": "Bakı, Azərbaycan",
-    "popular": "Populyar istiqamətlər"
+    "popular": "Populyar istiqamətlər",
+    "phone": "Telefon",
+    "popularFlights": "Populyar aviabiletlər",
+    "vizaService": "Viza xidməti"
   },
   "hero": {
     "homeTitlePlain": "Turizm və səyahət agentliyi Travellab —",
@@ -1072,6 +1075,10 @@
     "flightRoutes": {
       "title": "Bakıdan aviabiletlər — 30 istiqamət, qiymətlər | Travellab",
       "desc": "Bakıdan İstanbul, Dubay, Antalya, Moskva və digər 30 istiqamətə aviabiletlər: birbaşa reyslər, aktarmalar, qiymətlər. Sərfəli bilet üçün Travellab."
+    },
+    "contact": {
+      "title": "Əlaqə — Travellab ofisi, ünvan və telefon | Bakı",
+      "desc": "Travellab səyahət agentliyinin ünvanı: Cəfər Cabbarlı küçəsi 40, Caspian Business Center, Bakı. Telefon, WhatsApp, e-poçt və iş saatları."
     }
   },
   "flightCities": {
@@ -1402,5 +1409,13 @@
       "Qiymətlər 2 nəfərlik otaqda 1 nəfər üçün nəzərdə tutulub.",
       "Qiymətlər dinamikdir, tarixdən asılı olaraq dəyişə bilər."
     ]
+  },
+  "contactPage": {
+    "title": "Əlaqə",
+    "intro": "Travellab ofisi Bakıda, Caspian Business Center-dədir. Zəng edin, WhatsApp-a yazın və ya ofisə gəlin.",
+    "phone": "Telefon və WhatsApp",
+    "hours": "İş saatları",
+    "weekdays": "Bazar ertəsi – Cümə: 10:00–18:30",
+    "saturday": "Şənbə: 11:00–16:00"
   }
 }

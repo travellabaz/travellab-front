@@ -24,7 +24,8 @@ export default function ImageCarousel({ images, alt, linkTo }) {
 
   const go = (delta) => setIndex((i) => (i + delta + images.length) % images.length);
 
-  const frame = <img src={cdnImage(images[index], 900)} alt={alt} loading="lazy" />;
+  // the first photo is usually the page's main one (the Shop banner): loaded first, not lazily
+  const frame = <img src={cdnImage(images[index], 900)} alt={alt} {...(index === 0 ? { fetchPriority: 'high' } : { loading: 'lazy' })} />;
 
   return (
     <div className="tl-image-carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>

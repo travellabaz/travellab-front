@@ -67,6 +67,7 @@ const SEO_KEY_BY_PATH = {
   '/tours': 'tours',
   '/labpoint': 'labpoint',
   '/about': 'about',
+  '/elaqe': 'contact',
   '/blog': 'blog',
   '/events': 'events',
   '/viza': 'viza',

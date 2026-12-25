@@ -35,6 +35,11 @@ export const PAGE_META = {
     // the site's own hero photos depict a loyalty/points program.
     image: 'https://images.pexels.com/photos/32642485/pexels-photo-32642485.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
   },
+  // the office's address, map, phone and hours (SEO review 2026-12-25)
+  '/elaqe': {
+    title: 'Əlaqə — Travellab ofisi, ünvan və telefon | Bakı',
+    desc: 'Travellab səyahət agentliyinin ünvanı: Cəfər Cabbarlı küçəsi 40, Caspian Business Center, Bakı. Telefon, WhatsApp, e-poçt və iş saatları.',
+  },
   '/about': {
     title: 'Haqqımızda - Travellab Səyahət Agentliyi | Bakı',
     desc: 'Travellab — Bakıda fəaliyyət göstərən etibarlı səyahət agentliyi. ATAA üzvü, aviabilet, otel, tur və viza xidmətləri. Bizi tanıyın!',
