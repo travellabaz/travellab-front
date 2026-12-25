@@ -1,4 +1,6 @@
 import UpdatedNote from '../components/UpdatedNote';
+import { useLocation } from 'react-router-dom';
+import { BASE_URL } from '../data/pageMeta';
 import { useTranslation } from 'react-i18next';
 import Breadcrumb from '../components/Breadcrumb';
 import Link from '../components/LocalizedLink';
@@ -18,6 +20,7 @@ export default function TourHubPage({ hub }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'ru' ? 'ru' : 'az';
   const { number } = useWhatsAppTarget();
+  const { pathname } = useLocation();
   // every route page's data (its current post as a tour); not loaded yet: suspends, like the route page
   // only the routes with an upcoming departure (SEO review 2026-12-15: a past tour looked like one on sale),
   // each card with that departure's lowest price; none left: the hub's "soon" block
@@ -42,7 +45,23 @@ export default function TourHubPage({ hub }) {
             <div>
               <div className="tl-tag">{t('toursPage.tag')}</div>
               <h1 className="tl-title">{h1}</h1>
-              <UpdatedNote date={hubUpdatedAt} name={h1} />
+              {hubUpdatedAt ? (
+                <UpdatedNote date={hubUpdatedAt} name={h1} />
+              ) : (
+                // a hub with no route yet: its WebPage (by the site's TravelAgency) all the same (SEO 2026-12-26)
+                <script
+                  type="application/ld+json"
+                  dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                      '@context': 'https://schema.org',
+                      '@type': 'WebPage',
+                      name: h1,
+                      url: BASE_URL + pathname,
+                      publisher: { '@type': 'TravelAgency', name: 'Travellab', url: BASE_URL },
+                    }),
+                  }}
+                />
+              )}
             </div>
           </div>
           {cards.length > 0 ? (
