@@ -18,6 +18,22 @@ import { BASE_URL } from '../data/pageMeta';
 import { useAuth } from '../context/AuthContext';
 import { useModals } from '../context/ModalContext';
 import { useTours } from '../context/ToursContext';
+import { LIVE_TOUR_ROUTES } from '../data/tourRoutes';
+
+// "Oxşar tura qoşul" of a tourist's video: our own tour first, the tour search (Kompas) only when we have none
+// (2026-12-26). stories.json names the video's own tours (routes: the same city first) and its countries;
+// the choice is made against this build's live route pages, so a closed tour is never linked:
+// a tour of /tours (one with a departure ahead): the video's own city first, then any in its country; with
+// none, the story's cta_to (the country's tour search, or a hub).
+function storyTarget(story) {
+  const live = new Map(LIVE_TOUR_ROUTES.map((route) => [route.slug, route]));
+  const preferred = (story.routes || []).map((slug) => live.get(slug)).filter(Boolean);
+  const countries = story.countries || [];
+  const pick =
+    preferred.find((route) => route.nextDeparture) ||
+    LIVE_TOUR_ROUTES.find((route) => route.nextDeparture && route.type !== 'EVENT' && countries.includes(route.countryAz));
+  return pick ? `/tours/${pick.slug}` : story.cta_to || null;
+}
 
 const WHATSAPP_ICON = (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -166,11 +182,11 @@ function StorySlide({
     openManagerWhatsApp('common.vizaInterestMessage');
   };
 
-  // a story's own target first: a tourist's video leads to its country's tour search (stories.json cta_to)
+  // a story's own target first: a tourist's video leads to our tour of its place (storyTarget)
   const handleCtaLinkClick = (e) => {
     e.stopPropagation();
     onClose();
-    navigate(story.cta_to || category.cta.to);
+    navigate(storyTarget(story) || category.cta.to);
   };
 
   const handleLikeClick = (e) => {
