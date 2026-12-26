@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
@@ -10,6 +10,11 @@ import useScrollDirection from '../hooks/useScrollDirection';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 
 // Same WhatsApp Channel link as NavProfile.jsx (desktop dropdown).
+// the stories' viewer, loaded only when the Reels tab is tapped
+const StoryViewer = lazy(() => import('./StoryViewer'));
+// the clients' own trip videos ("Sizdən gələnlər"), the feed the Reels tab opens on
+const REELS_CATEGORY_ID = 'turistler';
+
 const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vaifnm1ATRSxATpCqq3N';
 
 // Same path data as Footer.jsx's own social icons — see NavProfile.jsx's
@@ -58,10 +63,12 @@ function TourIcon() {
   );
 }
 
-function LabpointIcon() {
+function ReelsIcon() {
   return (
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <polygon points="12 2 15 9 22 9.5 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.5 9 9 12 2" />
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <path d="M3 8.5h18M8 3l2.5 5.5M14 3l2.5 5.5" />
+      <path d="M10 12.5v5l4.5-2.5z" fill="currentColor" />
     </svg>
   );
 }
@@ -80,11 +87,13 @@ function UserIcon() {
 // called out on the homepage hero) — plus account. Not a 1:1 copy of a
 // generic reference icon set; the hamburger menu still holds the full
 // link list (Tədbirlər, Viza, Bloq) for anything not promoted here.
+// Reels (the clients' videos, opened in place over any page) took Labpoint's tab (2026-12-26); Labpoint
+// stays in the hamburger menu
 const TABS = [
   { path: '/', key: 'home', Icon: HomeIcon, end: true },
-  { path: '/hotels', key: 'hotels', Icon: HotelIcon },
+  { reels: true, key: 'reels', Icon: ReelsIcon },
   { path: '/tours', key: 'tours', Icon: TourIcon },
-  { path: '/labpoint', key: 'labpoint', Icon: LabpointIcon },
+  { path: '/hotels', key: 'hotels', Icon: HotelIcon },
 ];
 
 // Same "outside the Route tree" reasoning as Nav.jsx — paths built via
@@ -96,6 +105,9 @@ export default function MobileTabBar() {
   const { t } = useTranslation();
   const location = useLocation();
   const [accountOpen, setAccountOpen] = useState(false);
+  // the stories for the Reels tab: null until it is first tapped, then the categories of stories.json
+  const [reels, setReels] = useState(null);
+  const [reelsOpen, setReelsOpen] = useState(false);
   const lang = getLocaleFromPathname(location.pathname);
   const localize = (path) => buildLocalizedPath(path, lang);
 
@@ -120,10 +132,41 @@ export default function MobileTabBar() {
     return () => document.removeEventListener('keydown', onKey);
   }, [sheetOpen]);
 
+  const openReels = () => {
+    setAccountOpen(false);
+    if (reels) {
+      setReelsOpen(true);
+      return;
+    }
+    fetch('/content/stories.json')
+      .then((res) => res.json())
+      .then((data) => {
+        // Endirimlər is filled from the live tours on the home page only: its placeholders are left out here
+        const categories = [...(data.categories || [])]
+          .filter((c) => c.id !== 'endirimler' && c.stories.length > 0)
+          .sort((a, b) => a.order - b.order);
+        if (!categories.some((c) => c.id === REELS_CATEGORY_ID)) return;
+        setReels(categories);
+        setReelsOpen(true);
+      })
+      .catch((err) => console.error('ActionLog.mobileTabBar.reelsFailed', err));
+  };
+
   return (
     <>
       <nav className={'tl-tabbar' + (hidden ? ' tl-tabbar-hidden' : '')} aria-label="Mobil naviqasiya">
-        {TABS.map(({ path, key, Icon, end }) => (
+        {TABS.map(({ path, key, Icon, end, reels: isReels }) =>
+          isReels ? (
+            <button
+              type="button"
+              key={key}
+              className={'tl-tabbar-item' + (reelsOpen ? ' active' : '')}
+              onClick={openReels}
+            >
+              <Icon />
+              <span>{t(`mobileTabBar.${key}`)}</span>
+            </button>
+          ) : (
           <NavLink
             key={path}
             to={localize(path)}
@@ -134,7 +177,8 @@ export default function MobileTabBar() {
             <Icon />
             <span>{t(`mobileTabBar.${key}`)}</span>
           </NavLink>
-        ))}
+          )
+        )}
         <button
           type="button"
           className={'tl-tabbar-item' + (accountOpen ? ' active' : '')}
@@ -144,6 +188,18 @@ export default function MobileTabBar() {
           <span>{isAuthenticated ? t('mobileTabBar.account') : t('mobileTabBar.login')}</span>
         </button>
       </nav>
+
+      {reelsOpen && reels && (
+        <Suspense fallback={null}>
+          <StoryViewer
+            categories={reels}
+            startCategoryIndex={reels.findIndex((c) => c.id === REELS_CATEGORY_ID)}
+            startStoryId={null}
+            onClose={() => setReelsOpen(false)}
+            onCategoryViewed={() => {}}
+          />
+        </Suspense>
+      )}
 
       {sheetOpen && (
         <>

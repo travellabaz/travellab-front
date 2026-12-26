@@ -41,6 +41,7 @@
     "newBadge": "new"
   },
   "mobileTabBar": {
+    "reels": "Reels",
     "home": "Home",
     "hotels": "Hotels",
     "tours": "Tours",
