@@ -166,10 +166,11 @@ function StorySlide({
     openManagerWhatsApp('common.vizaInterestMessage');
   };
 
+  // a story's own target first: a tourist's video leads to its country's tour search (stories.json cta_to)
   const handleCtaLinkClick = (e) => {
     e.stopPropagation();
     onClose();
-    navigate(category.cta.to);
+    navigate(story.cta_to || category.cta.to);
   };
 
   const handleLikeClick = (e) => {
