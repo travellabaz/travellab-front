@@ -465,7 +465,30 @@
   },
   "/tours/idman-turlari": {
     "az": {
-      "description": "Futbol matçlarına və idman yarışlarına turlar: oyun bileti, uçuş və otel bir paketdə. Yerinizi rezerv edin."
+      "description": "Futbol matçlarına və idman yarışlarına turlar: oyun bileti, uçuş və otel bir paketdə. Yerinizi rezerv edin.",
+      "text": "Futbol matçını stadionda izləmək və ya böyük idman yarışında olmaq istəyirsinizsə, səyahəti biz hazırlayırıq. İdman turlarında uçuş, otel və mümkün olduqda oyun bileti bir paketdə olur. Aktual idman turları bu səhifədə tarix və qiymətlə görünür. Hazırda tur yoxdursa, istədiyiniz matç üçün menecerə yazın, bilet və səyahəti birlikdə hazırlayaq.\n\n## İdman turuna nələr daxildir?\nAdətən aviabilet, matç və ya yarış tarixinə uyğun otel və transfer. Oyun biletinin paketə daxil olub-olmadığını hər tur üçün menecerimiz dəqiqləşdirir.\n\n## Hansı tədbirlərə tur təşkil edirik?\nAvropa futbol matçları, böyük turnirlər və digər idman yarışları. Konkret matç üçün WhatsApp-a yazın, imkanları yoxlayaq.\n\n## Niyə əvvəlcədən planlamaq lazımdır?\nBöyük oyunların günlərində şəhərdə otel və uçuş qiymətləri qalxır, biletlər tez bitir. Erkən müraciət həm qiyməti, həm də seçimi yaxşılaşdırır. Vizası tələb olunan ölkələr üçün viza xidməti göstəririk.\n\n## Ödəniş\nİdman turlarını Bolkart, Tamkart və BirKart ilə 24 ayadək hissəli ödəmək olar.",
+      "faq": [
+        {
+          "q": "Oyun bileti paketə daxildir?",
+          "a": "Tura görə dəyişir. Menecerimiz dəqiqləşdirir."
+        },
+        {
+          "q": "Konkret bir matça getmək istəyirəm.",
+          "a": "WhatsApp-a yazın, bilet və səyahət imkanlarını yoxlayaq."
+        },
+        {
+          "q": "Qrupla getmək olar?",
+          "a": "Bəli, dostlar və ya şirkət üçün qrup səyahəti hazırlaya bilərik."
+        },
+        {
+          "q": "Vizanı siz edirsiniz?",
+          "a": "Bəli, viza xidməti göstəririk."
+        },
+        {
+          "q": "Hissəli ödəmək olar?",
+          "a": "Bəli, 24 ayadək."
+        }
+      ]
     },
     "ru": {
       "description": "Туры на футбольные матчи и спортивные события: билет на игру, перелёт и отель в одном пакете."
