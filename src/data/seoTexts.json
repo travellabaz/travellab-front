@@ -591,7 +591,30 @@
   },
   "/tours/novruz-turlari": {
     "az": {
-      "description": "Novruz tətili 2027 üçün turlar: tarixlər, qiymətlər və proqram bir yerdə. Yerlər məhduddur — indidən rezerv edin."
+      "description": "Novruz tətili 2027 üçün turlar: tarixlər, qiymətlər və proqram bir yerdə. Yerlər məhduddur — indidən rezerv edin.",
+      "text": "Novruz tətili ilin ən çox gözlənilən istirahət günlərindəndir və bu tarixlərə turlar tez satılır. Bu səhifədə Novruz bayramına düşən bütün aktual turlarımızı bir yerdə görürsünüz: tarixlər, qiymətlər və proqram. Yerinizi indidən rezerv etsəniz, istədiyiniz istiqamət və otel daha çox olur.\n\n## Novruzda hara getmək olar?\nTətil qısa olduğu üçün uçuşu az vaxt aparan istiqamətlər populyardır: Türkiyə, Gürcüstan, Dubay, Avropa şəhərləri və qrup turları. Səhifədəki turlar Novruz tarixlərinə uyğun seçilib və yeniləndikcə burada görünür.\n\n## Turlara nələr daxildir?\nAdətən aviabilet, otel və transfer. Bəzi turlarda ekskursiyalar və bələdçi də var. Hər turun dəqiq proqramı onun səhifəsində yazılıb. Vizası tələb olunan ölkələr üçün viza xidməti göstəririk.\n\n## Niyə əvvəlcədən rezerv etmək lazımdır?\nBayram günlərində uçuş və otel qiymətləri qalxır, yerlər tez bitir. Erkən rezerv həm sərfəli qiymət, həm də daha geniş seçim deməkdir.\n\n## Ödəniş\nNovruz turlarını Bolkart, Tamkart və BirKart ilə 24 ayadək hissəli ödəmək olar. Hər sifarişlə Labpoint bonusları toplanır.",
+      "faq": [
+        {
+          "q": "Novruz tətili 2027-də hansı tarixlərə düşür?",
+          "a": "Rəsmi tətil günlərini dövlət elan edir. Turların tarixləri hər turun səhifəsində yazılıb."
+        },
+        {
+          "q": "Novruz turları nə vaxt satışa çıxır?",
+          "a": "Yeni turlar əlavə olunduqca bu səhifədə görünür. Ən yaxşı seçim üçün tez rezerv edin."
+        },
+        {
+          "q": "Qrup turu da var?",
+          "a": "Bəli, qrup turları da səhifədə göstərilir."
+        },
+        {
+          "q": "Hissəli ödəmək olar?",
+          "a": "Bəli, 24 ayadək."
+        },
+        {
+          "q": "Vizanı siz edirsiniz?",
+          "a": "Bəli, viza xidməti göstəririk."
+        }
+      ]
     },
     "ru": {
       "description": "Туры на Новруз 2027: даты, цены и программа в одном месте. Мест немного — бронируйте заранее."
