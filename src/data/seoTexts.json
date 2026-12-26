@@ -111,6 +111,33 @@
       ]
     }
   },
+  "/hisseli-odenis": {
+    "az": {
+      "text": "Travellab-da səyahətin pulunu bir dəfəyə ödəmək məcburiyyətində deyilsiniz. Tur, aviabilet və otel üçün Bolkart, Tamkart və BirKart ilə 24 ayadək hissəli ödəniş edə bilərsiniz. Səyahəti indi planlayırsınız, ödənişi isə aylara bölürsünüz.\n\n## Hissəli ödəniş hansı xidmətlərə şamil olunur?\nHazır turlara, balayı və qrup turlarına, aviabiletlərə və otel bronuna. Konkret tura neçə aylıq hissəli ödənişin mümkün olduğunu kartın şərtlərinə və səyahətin tarixinə görə menecerimiz dəqiqləşdirir.\n\n## Hansı kartlarla hissəli ödəmək olar?\nBolkart, Tamkart və BirKart. Ödəniş müddəti 24 aya qədərdir. Kartınızın limiti və bankın şərtləri müddətə təsir edə bilər, ona görə sifarişdən əvvəl menecer sizinlə hər şeyi aydınlaşdırır.\n\n## Hissəli ödənişlə necə sifariş etmək olar?\n1. Saytda tur seçin və ya WhatsApp-a yazın: +994 51 343 36 65.\n2. Menecer sizə qiyməti və mümkün ay seçimlərini göndərir.\n3. Ofisimizdə (Cəfər Cabbarlı küçəsi 40, Caspian Business Center) və ya menecerin göstərdiyi qaydada kartla ödəniş edirsiniz.\n4. Bron təsdiqlənir, sənədlər sizə göndərilir.\n\n## Niyə Travellab?\nTravellab Azərbaycan Turizm Agentlikləri Assosiasiyasının üzvüdür. Aviabilet, otel, viza xidməti və hazır turlar bir yerdədir. Hər sifarişlə Labpoint bonusları toplayırsınız və növbəti səyahətdə istifadə edirsiniz.",
+      "faq": [
+        {
+          "q": "Hissəli ödəniş üçün əlavə faiz var?",
+          "a": "Şərtlər karta və müddətə görə dəyişir. Menecerimiz sifarişdən əvvəl dəqiq məbləği deyir."
+        },
+        {
+          "q": "Aviabileti də hissəli almaq olar?",
+          "a": "Bəli, aviabilet və otel üçün də hissəli ödəniş mümkündür. Konkret bilet üçün menecer dəqiqləşdirir."
+        },
+        {
+          "q": "Ən çox neçə aya bölmək olar?",
+          "a": "24 aya qədər. Müddət kartdan və səyahətin tarixindən asılıdır."
+        },
+        {
+          "q": "Onlayn ödəmək olar, yoxsa ofisə gəlmək lazımdır?",
+          "a": "Ödəniş qaydasını menecer sizinlə razılaşdırır."
+        },
+        {
+          "q": "Hansı turlar hissəli ödənişlə satılır?",
+          "a": "Hazır turların çoxu. Seçdiyiniz tur üçün WhatsApp-a yazın."
+        }
+      ]
+    }
+  },
   "/hotels": {
     "az": {
       "title": "Otel Bronlaşdırma Onlayn — 2,6 Milyon Otel | Travellab",
