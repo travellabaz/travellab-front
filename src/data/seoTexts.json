@@ -2997,6 +2997,33 @@
       ]
     }
   },
+  "/vip-seyahet": {
+    "az": {
+      "text": "VIP səyahət hazır paket deyil. Marşrut tamamilə sizin istəyinizə görə qurulur. Biznes sinif uçuş, seçilmiş otellər, şəxsi transfer və bələdçi daxil ola bilər. Səyahətin bütün detallarını sizin üçün bir menecer hazırlayır və səfər boyu əlaqədə qalır.\n\n## VIP səyahətə nələr daxil ola bilər?\n- Fərdi marşrut: tarixləri, şəhərləri və tempi siz seçirsiniz.\n- Biznes və ya birinci sinif aviabilet.\n- Seçilmiş otellər və villalar.\n- Hava limanında qarşılanma, şəxsi transfer.\n- Fərdi bələdçi, ekskursiyalar, restoran rezervləri.\n- Lazım olduqda viza xidməti.\n\n## Kimlər üçün uyğundur?\nAilə səyahəti, balayı, yubiley, iş səfərini istirahətlə birləşdirmək istəyənlər və standart turdan daha rahat səfər istəyən hər kəs üçün.\n\n## Necə sifariş etmək olar?\nWhatsApp-a yazın (+994 51 343 36 65) və ya ofisimizə gəlin: Cəfər Cabbarlı küçəsi 40, Caspian Business Center. Hara, nə vaxt, neçə nəfərlə getmək istədiyinizi deyin. Menecer bir neçə variant hazırlayıb qiymətləri göndərir. Qiymət seçilən xidmətlərə görə hesablanır.\n\n## Ödəniş\nVIP səyahəti də Bolkart, Tamkart və BirKart ilə 24 ayadək hissəli ödəmək olar. Bu imkanı konkret səyahət üçün menecerimiz dəqiqləşdirir.",
+      "faq": [
+        {
+          "q": "VIP turun qiyməti nə qədərdir?",
+          "a": "Qiymət istiqamətdən, otellərdən və xidmətlərdən asılıdır. Menecer sizin istəyinizə görə hesablayır."
+        },
+        {
+          "q": "Neçə gün əvvəl müraciət etmək lazımdır?",
+          "a": "Nə qədər tez, o qədər çox seçim olur. Bayram və yüksək mövsüm üçün əvvəlcədən yazın."
+        },
+        {
+          "q": "Vizanı da siz edirsiniz?",
+          "a": "Bəli, viza xidməti göstəririk."
+        },
+        {
+          "q": "Səfər zamanı problem olsa, kimə müraciət edim?",
+          "a": "Menecer səfər boyu sizinlə əlaqədə olur."
+        },
+        {
+          "q": "Hissəli ödəmək olar?",
+          "a": "Bəli, 24 ayadək. Şərtləri menecer dəqiqləşdirir."
+        }
+      ]
+    }
+  },
   "/viza/almaniya": {
     "az": {
       "title": "Almaniya Vizası 2026 — Sənədlər, Rüsum, Müddət | Travellab",
