@@ -276,7 +276,19 @@
     "checkIn": "Check-in: {{date}}",
     "checkOut": "Check-out: {{date}}",
     "checkInLabel": "Check-in",
-    "checkOutLabel": "Check-out"
+    "checkOutLabel": "Check-out",
+    "waIntro": "Hello! I saw this tour on the website and would like more details:",
+    "fromBaku": "Flight from Baku",
+    "inclFlight": "Return flight from Baku",
+    "inclInstallments": "Installments up to 24 months (BirKart, Tamkart, BolKart)",
+    "priceNote": "per person, live price",
+    "requestTitle": "Send a request for this tour",
+    "requestDesc": "A manager will check availability and the final price and message you on WhatsApp.",
+    "requestBtn": "Send request",
+    "sameHotelTitle": "Other options at this hotel",
+    "otherHotelsTitle": "Other hotels at a similar price",
+    "conditions": ["The price comes from a live search and may change with availability", "A manager confirms the final price and availability", "Visa, insurance and transfers can be added separately — message a manager"],
+    "meals": {"ro": "Room only", "bb": "Breakfast", "hb": "Half board", "fb": "Full board", "ai": "All inclusive", "uai": "Ultra all inclusive"}
   },
   "toursFaq": {
     "title": "Frequently asked questions about tours",

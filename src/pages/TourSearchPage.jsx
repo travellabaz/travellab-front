@@ -223,7 +223,7 @@ export default function TourSearchPage({ initialCountryName, countryLabel }) {
           {!loading && pageOffers.length > 0 && (
             <div className="tl-pkg-grid">
               {pageOffers.map((offer, i) => (
-                <OfferCard key={i} offer={offer} photos={photos} />
+                <OfferCard key={i} offer={offer} photos={photos} alternatives={offers} />
               ))}
             </div>
           )}

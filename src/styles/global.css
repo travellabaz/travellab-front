@@ -15548,3 +15548,58 @@ body.tl-cart-open .tl-tourp-stickybar {
 .tl-related-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tl-related-list a { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--tl-gray-200, #e5e7eb); text-decoration: none; color: var(--tl-navy); font-size: 14px; }
 .tl-related-list a:hover { border-color: var(--tl-green); }
+
+/* the live tour offer's page (OfferDetailPage): photo thumbnails, stars, the price note, the package line */
+.tl-offer-thumbs {
+  display: flex;
+  gap: 8px;
+  max-width: 760px;
+  margin: -12px 0 20px;
+  overflow-x: auto;
+}
+.tl-offer-thumb {
+  flex: 0 0 auto;
+  width: 88px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--tl-gray-50);
+}
+.tl-offer-thumb.active {
+  border-color: var(--tl-green);
+}
+.tl-offer-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tl-offer-hero-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tl-offer-stars {
+  color: #f5a623;
+  font-size: 0.7em;
+  white-space: nowrap;
+}
+.tl-offer-price-note {
+  display: block;
+  font-size: 12px;
+  color: var(--tl-gray-400);
+  margin-top: 2px;
+}
+.tl-offer-package {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--tl-gray-400);
+}
+.tl-offer-manager {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--tl-gray-400);
+}

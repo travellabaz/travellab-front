@@ -32,7 +32,24 @@ export function offerContactShape(offer, t) {
 // with it; if the pool is empty (still loading, or Pexels/no key), a
 // gradient (utils/offerVisual.js) fills in instead, since Kompas itself has
 // no hotel-photo API.
-export default function OfferCard({ offer, photos }) {
+const sameOffer = (a, b) =>
+  a.hotelName === b.hotelName && a.checkIn === b.checkIn && a.nights === b.nights && a.room === b.room && a.meal === b.meal && a.price === b.price;
+
+// what the offer page shows under the offer: this hotel's other dates/rooms, then other hotels of the
+// same length nearest in price — picked here from the search's results, as the page cannot search again
+export function pickAlternatives(offer, offers) {
+  const others = (offers || []).filter((o) => !sameOffer(o, offer));
+  const sameHotel = others.filter((o) => o.hotelName === offer.hotelName).slice(0, 6);
+  const near = others
+    .filter((o) => o.hotelName !== offer.hotelName && o.price != null)
+    .sort((a, b) => Number(a.nights !== offer.nights) - Number(b.nights !== offer.nights) || Math.abs(a.price - offer.price) - Math.abs(b.price - offer.price));
+  const seen = new Set();
+  const otherHotels = near.filter((o) => !seen.has(o.hotelName) && seen.add(o.hotelName)).slice(0, 8);
+  return [...sameHotel, ...otherHotels];
+}
+
+// alternatives: the search's results (or the offer page's own list), for the next page's "other offers"
+export default function OfferCard({ offer, photos, alternatives = null }) {
   const { t } = useTranslation();
   const navigate = useLocalizedNavigate();
   const { isAuthenticated, profile } = useAuth();
@@ -49,7 +66,14 @@ export default function OfferCard({ offer, photos }) {
   const reward = price ? calcReward(price) : null;
   const balanceDiscount = price && isAuthenticated ? calcBalanceDiscount(price, Number(profile.azn) || 0) : null;
 
-  const openDetail = () => navigate('/tours/search/offer', { state: { offer: { ...offer, photoUrl } } });
+  const openDetail = () =>
+    navigate('/tours/search/offer', {
+      state: {
+        offer: { ...offer, photoUrl },
+        photos: (photos || []).slice(0, 12),
+        alternatives: alternatives ? pickAlternatives(offer, alternatives) : [],
+      },
+    });
 
   const imgStyle = photoUrl
     ? { backgroundImage: `url('${photoUrl}')`, backgroundSize: 'cover', backgroundPosition: 'center' }

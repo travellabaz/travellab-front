@@ -276,7 +276,19 @@
     "checkIn": "Giriş: {{date}}",
     "checkOut": "Çıxış: {{date}}",
     "checkInLabel": "Giriş",
-    "checkOutLabel": "Çıxış"
+    "checkOutLabel": "Çıxış",
+    "waIntro": "Salam! Saytda bu turu gördüm, ətraflı məlumat istəyirəm:",
+    "fromBaku": "Bakıdan uçuşla",
+    "inclFlight": "Bakıdan gediş-dönüş aviabilet",
+    "inclInstallments": "24 ayadək hissəli ödəniş (BirKart, Tamkart, BolKart)",
+    "priceNote": "1 nəfər üçün, canlı qiymət",
+    "requestTitle": "Bu tura sorğu göndərin",
+    "requestDesc": "Menecer yerləri və son qiyməti yoxlayıb sizə WhatsApp-da yazacaq.",
+    "requestBtn": "Sorğu göndər",
+    "sameHotelTitle": "Bu oteldə digər variantlar",
+    "otherHotelsTitle": "Oxşar qiymətə digər otellər",
+    "conditions": ["Qiymət canlı axtarışdandır və yerlərin sayından asılı olaraq dəyişə bilər", "Son qiyməti və yerləri menecer təsdiqləyir", "Viza, sığorta və transfer ayrıca əlavə oluna bilər — menecerə yazın"],
+    "meals": {"ro": "Qidalanmasız (yalnız yerləşmə)", "bb": "Səhər yeməyi", "hb": "Səhər və axşam yeməyi", "fb": "Tam pansion (3 dəfə yemək)", "ai": "Hər şey daxil", "uai": "Ultra hər şey daxil"}
   },
   "toursFaq": {
     "title": "Turlarla bağlı tez-tez verilən suallar",
