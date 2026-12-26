@@ -519,7 +519,30 @@
   },
   "/tours/konsert-turlari": {
     "az": {
-      "description": "Xaricdəki konsertlərə turlar: bilet, uçuş və otel bir paketdə. Aktual turlara baxın, WhatsApp-da rezerv edin."
+      "description": "Xaricdəki konsertlərə turlar: bilet, uçuş və otel bir paketdə. Aktual turlara baxın, WhatsApp-da rezerv edin.",
+      "text": "Sevdiyiniz ifaçının konserti başqa ölkədədirsə, bütün səyahəti biz təşkil edirik. Konsert turlarında uçuş və otel bir paketdə olur, bəzi turlara konsert bileti də daxildir. Bu səhifədə aktual konsert turlarının hamısı tarix və qiymətlə göstərilir.\n\n## Konsert turuna nələr daxildir?\nHər turun tərkibi onun səhifəsində yazılıb: aviabilet, konsert tarixinə uyğun otel, bəzən transfer və konsert bileti. Biletin paketə daxil olub-olmadığını menecerimiz dəqiqləşdirir.\n\n## Niyə konsert turunu agentlikdən almaq rahatdır?\nBöyük konsertlərə gedən günlərdə həmin şəhərdə otel və uçuş qiymətləri sürətlə qalxır. Biz tarixləri konsertə uyğunlaşdırırıq, otel və uçuşu əvvəlcədən bron edirik. Vizası tələb olunan ölkələr üçün viza xidməti göstəririk.\n\n## Necə sifariş etmək olar?\nTuru seçin və \"Ətraflı\" düyməsini basın və ya WhatsApp-a yazın: +994 51 343 36 65. Siyahıda olmayan konsert üçün də yazın, imkan varsa, səyahəti ayrıca hazırlayarıq.\n\n## Ödəniş\nKonsert turlarını Bolkart, Tamkart və BirKart ilə 24 ayadək hissəli ödəmək olar.",
+      "faq": [
+        {
+          "q": "Konsert bileti paketə daxildir?",
+          "a": "Tura görə dəyişir. Hər turun səhifəsinə baxın və ya menecerdən soruşun."
+        },
+        {
+          "q": "Siyahıda olmayan konsertə getmək istəyirəm.",
+          "a": "WhatsApp-a yazın, imkan varsa ayrıca səyahət hazırlayarıq."
+        },
+        {
+          "q": "Tək getmək olar?",
+          "a": "Bəli, otel tək nəfərlik də bron oluna bilər. Qiyməti menecer hesablayır."
+        },
+        {
+          "q": "Vizanı siz edirsiniz?",
+          "a": "Bəli, viza xidməti göstəririk."
+        },
+        {
+          "q": "Hissəli ödəmək olar?",
+          "a": "Bəli, 24 ayadək."
+        }
+      ]
     },
     "ru": {
       "description": "Туры на концерты за границей: билет, перелёт и отель в одном пакете. Бронь через WhatsApp."
