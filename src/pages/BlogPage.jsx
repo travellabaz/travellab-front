@@ -112,7 +112,6 @@ export default function BlogPage() {
                         backgroundImage: `url('${post.coverImage}')`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
-                        fontSize: 0,
                       }}
                     />
                     <div className="tl-blog-body">

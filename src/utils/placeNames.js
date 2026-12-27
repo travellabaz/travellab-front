@@ -104,3 +104,36 @@ export function ruTourHeading(nameRu) {
   const acc = parts.map((p) => (/^(\s*,\s*|\s+и\s+)$/.test(p) ? p : accPart(p))).join('');
   return `Тур ${prepOf(name)} ${acc}`;
 }
+
+// The routes' places (their slugs, scripts/tour-routes.mjs) -> [AZ name, RU name, the country page's slug]:
+// a country page's description names its own cities only (SEO 2026-12-27: not "İtaliya: Roma, Budapeşt, Monako")
+const TR = 'turkiye', IT = 'italiya', AE = 'birlesmis-ereb-emirlikleri', GE = 'gurcustan';
+export const PLACES = {
+  istanbul: ['İstanbul', 'Стамбул', TR], antalya: ['Antalya', 'Анталья', TR], trabzon: ['Trabzon', 'Трабзон', TR],
+  kapadokya: ['Kapadokya', 'Каппадокия', TR], bodrum: ['Bodrum', 'Бодрум', TR], fethiye: ['Fethiye', 'Фетхие', TR],
+  marmaris: ['Marmaris', 'Мармарис', TR], alanya: ['Alanya', 'Аланья', TR], izmir: ['İzmir', 'Измир', TR],
+  alacati: ['Alaçatı', 'Алачаты', TR], kusadasi: ['Kuşadası', 'Кушадасы', TR], tekirova: ['Tekirova', 'Текирова', TR],
+  kemer: ['Kemer', 'Кемер', TR], oludeniz: ['Ölüdəniz', 'Олюдениз', TR], uzungol: ['Uzungöl', 'Узунгёль', TR],
+  rize: ['Rize', 'Ризе', TR], uludag: ['Uludağ', 'Улудаг', TR], bursa: ['Bursa', 'Бурса', TR],
+  roma: ['Roma', 'Рим', IT], milan: ['Milan', 'Милан', IT], florensiya: ['Florensiya', 'Флоренция', IT],
+  venesiya: ['Venesiya', 'Венеция', IT], portofino: ['Portofino', 'Портофино', IT],
+  barselona: ['Barselona', 'Барселона', 'ispaniya'], madrid: ['Madrid', 'Мадрид', 'ispaniya'], sevilya: ['Sevilya', 'Севилья', 'ispaniya'],
+  budapest: ['Budapeşt', 'Будапешт', 'macaristan'], praqa: ['Praqa', 'Прага', 'cexiya'], 'karlovy-vary': ['Karlovy Vary', 'Карловы Вары', 'cexiya'],
+  vyana: ['Vyana', 'Вена', 'avstriya'],
+  tbilisi: ['Tbilisi', 'Тбилиси', GE], batumi: ['Batumi', 'Батуми', GE], bakuriani: ['Bakuriani', 'Бакуриани', GE], gudauri: ['Gudauri', 'Гудаури', GE],
+  dubay: ['Dubay', 'Дубай', AE], 'abu-dabi': ['Abu-Dabi', 'Абу-Даби', AE], 'ras-al-xayma': ['Ras əl-Xeymə', 'Рас-эль-Хайма', AE], sarja: ['Şərcə', 'Шарджа', AE],
+  doha: ['Doha', 'Доха', 'qetar'], moskva: ['Moskva', 'Москва', 'rusiya'], 'sankt-peterburq': ['Sankt-Peterburq', 'Санкт-Петербург', 'rusiya'], soci: ['Soçi', 'Сочи', 'rusiya'],
+  'kuala-lumpur': ['Kuala Lumpur', 'Куала-Лумпур', 'malayziya'], langkawi: ['Langkawi', 'Лангкави', 'malayziya'],
+  bali: ['Bali', 'Бали', 'indoneziya'], phuket: ['Phuket', 'Пхукет', 'tailand'], banqkok: ['Banqkok', 'Бангкок', 'tailand'],
+  pekin: ['Pekin', 'Пекин', 'cin'], sanxay: ['Şanxay', 'Шанхай', 'cin'], cuntsin: ['Çuntsin', 'Чунцин', 'cin'],
+  hanoi: ['Hanoi', 'Ханой', 'vyetnam'], 'da-nang': ['Da Nang', 'Дананг', 'vyetnam'], 'ho-chi-minh': ['Ho Chi Minh', 'Хошимин', 'vyetnam'], 'phu-quoc': ['Phu Quoc', 'Фукуок', 'vyetnam'],
+  belqrad: ['Belqrad', 'Белград', 'serbiya'], budva: ['Budva', 'Будва', 'monteneqro'], becici: ['Beçiçi', 'Бечичи', 'monteneqro'], rafailovici: ['Rafailoviçi', 'Рафаиловичи', 'monteneqro'],
+  afina: ['Afina', 'Афины', 'yunanistan'], 'krit-adasi': ['Krit', 'Крит', 'yunanistan'],
+  laplandiya: ['Laplandiya', 'Лапландия', 'finlandiya'], reykyavik: ['Reykyavik', 'Рейкьявик', 'islandiya'],
+  tokio: ['Tokio', 'Токио', 'yaponiya'], 'new-york': ['New York', 'Нью-Йорк', 'amerika-birlesmis-statlari'],
+  'los-angeles': ['Los Angeles', 'Лос-Анджелес', 'amerika-birlesmis-statlari'], 'las-vegas': ['Las Vegas', 'Лас-Вегас', 'amerika-birlesmis-statlari'],
+  'san-francisco': ['San Francisco', 'Сан-Франциско', 'amerika-birlesmis-statlari'],
+  zenzibar: ['Zanzibar', 'Занзибар', 'zanzibar-tanzaniya'], arusa: ['Aruşa', 'Аруша', 'zanzibar-tanzaniya'],
+  'sarm-el-seyx': ['Şarm-əl-Şeyx', 'Шарм-эль-Шейх', 'misir'], 'el-alamein': ['El Alamein', 'Эль-Аламейн', 'misir'],
+  daskend: ['Daşkənd', 'Ташкент', 'ozbekistan'], 'sri-lanka': ['Şri-Lanka', 'Шри-Ланка', 'sri-lanka'], maldiv: ['Maldiv', 'Мальдивы', 'maldiv-adalari'],
+};

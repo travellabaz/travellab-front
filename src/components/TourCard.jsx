@@ -9,12 +9,15 @@ import { extractMinPrice, formatPrice, calcReward, formatPoints, calcBalanceDisc
 import { isTourExpired } from '../utils/tourDate';
 import { toTourCartItem } from '../utils/tourCartItem';
 import { cdnImage } from '../utils/cdnImage';
-import { tourHref } from '../data/tourRoutes';
+import { tourHref, routeSlugForPost } from '../data/tourRoutes';
+import { tourRouteImages } from '../data/tourImages';
 
 // routePrice (a hub's card of a route page): the nearest departure's price from the route's data instead of
 // the caption's, null for a route between departures (no price, no "expired" badge); undefined: the caption's
 // imageAlt: the photo's alt (a hub: the route's name); by default the title without its emoji
-export default function TourCard({ tour, routePrice, imageAlt }) {
+// imageSrc: the photo kept on travellab.az (a hub's route, scripts/tour-images.mjs); priority: the first card's
+// photo loads at once (fetchpriority high, not lazy); a photo that fails gives way to the post's next one
+export default function TourCard({ tour, routePrice, imageAlt, imageSrc = null, priority = false }) {
   const { t } = useTranslation();
   const { isAuthenticated, profile } = useAuth();
   const { openManagerContact } = useModals();
@@ -33,14 +36,23 @@ export default function TourCard({ tour, routePrice, imageAlt }) {
       onClick={() => navigate(tourHref(tour.id))}
     >
       {/* an <img> with the tour's name, not a CSS background: Google sees it (SEOmator 2026-12-26) */}
-      <div className="tl-pkg-img" style={{ fontSize: 0 }}>
+      <div className="tl-pkg-img">
         {tour.imageUrl && (
           <img
             className="tl-pkg-img-photo"
-            src={cdnImage(tour.imageUrl, 560)}
+            src={imageSrc || tourRouteImages(routeSlugForPost(tour.id))?.standard || cdnImage(tour.imageUrl, 560)}
             alt={imageAlt || truncate(String(tour.title || '').replace(/[^\p{L}\p{N}\s.,:;!?()'"«»–—-]/gu, '').replace(/\s+/g, ' ').trim(), 80)}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
             decoding="async"
+            onError={(e) => {
+              // an Instagram photo removed since: the post's next photo, then none (the card's grey box)
+              const img = e.currentTarget;
+              const next = (tour.images || []).find((src) => !img.dataset.tried?.includes(src) && src !== tour.imageUrl);
+              img.dataset.tried = `${img.dataset.tried || ''} ${next || ''}`;
+              if (next) img.src = cdnImage(next, 560);
+              else img.style.visibility = 'hidden';
+            }}
           />
         )}
         <button

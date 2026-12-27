@@ -33,7 +33,7 @@ import { isPathIndexedInLang } from './src/data/pageLangs.js';
 import { countryMinPrice } from './src/utils/countryPrice.js';
 import { countryPageMeta, pageRoutes } from './src/utils/liveTours.js';
 import { firstRouteImage, tourRouteImageUrls } from './src/data/tourImages.js';
-import { countryKey } from './src/data/related.js';
+import { countryKey, flightCountry } from './src/data/related.js';
 import { hubRoutes } from './src/data/tourHubs.js';
 import { absoluteImage, blogAuthor, blogDateTime, blogMetaTitle, isBlogPostIndexable, PUBLISHER_LOGO } from './src/data/blog/seo.js';
 
@@ -116,6 +116,14 @@ function buildLocalizedPath(bareRoutePath, lang) {
 // changes) — every page gets this unless it's a blog post, which uses
 // its own cover image instead.
 const DEFAULT_OG_IMAGE = `${BASE_URL}/images/hero/balloons.jpg`;
+function fitDescription(text, max) {
+  const value = String(text || '').trim();
+  if (value.length <= max) return value;
+  const head = value.slice(0, max + 1);
+  const sentence = head.lastIndexOf('. ');
+  if (sentence >= max * 0.6) return head.slice(0, sentence + 1);
+  return head.slice(0, head.lastIndexOf(' ')).replace(/[\s,;:–—-]+$/, '') + '.';
+}
 const VIZA_OG_IMAGE = PAGE_META['/viza']?.image || DEFAULT_OG_IMAGE;
 // a visa page's own image (SEO 2026-12-27): the photo of one of our live routes in that country; a Schengen
 // country without one takes a Schengen country's; else the visa section's
@@ -689,7 +697,14 @@ async function main() {
           ? t('seo.flightRouteTitlePrice', { origin: t('flights.baku'), destination: destinationName, ...priced })
           : t('seo.flightRouteTitle', { origin: t('flights.baku'), destination: destinationName });
         desc = priced ? t('seo.flightRouteDescPrice', { destination: destinationName, ...priced }) : t('seo.flightRouteDesc', { destination: destinationName });
-        image = DEFAULT_OG_IMAGE;
+        // our tour's photo of the city, else of its country (SEO 2026-12-27), not the shared one
+        const flightCity = entry.flightRoute.slug.replace(/^baki-/, '');
+        const liveTours = TOUR_ROUTES.live.filter((r) => r.nextDeparture);
+        const cityCountry = countryKey(flightCountry(entry.flightRoute.cityKey));
+        image =
+          firstRouteImage(liveTours.filter((r) => (r.places || []).includes(flightCity))) ||
+          (cityCountry && firstRouteImage(liveTours.filter((r) => countryKey(r.countryAz) === cityCountry))) ||
+          DEFAULT_OG_IMAGE;
       } else if (kind === 'vizaHub') {
         title = entry.hub.title[lang] || entry.hub.title.az;
         desc = '';
@@ -697,8 +712,12 @@ async function main() {
       } else if (kind === 'tourHub') {
         title = entry.hub.title[lang] || entry.hub.title.az;
         desc = '';
-        // a city page with no CRM description yet: the live template's (SEO 2026-12-27)
-        if (entry.hub.place && lang !== 'en') desc = countryPageMeta(bareRoutePath, lang, new Date().getFullYear())?.desc || '';
+        // a city page: its title is the countries' template ("Dubay turları 2026 — 955 USD-dan | Travellab"),
+        // its description the template's until the CRM has one (SEO 2026-12-27)
+        if (entry.hub.place && lang !== 'en') {
+          const cityMeta = countryPageMeta(bareRoutePath, lang, new Date().getFullYear());
+          if (cityMeta) ({ title, desc } = cityMeta);
+        }
         // the first live route's 16:9 photo (SEO 2026-12-27), not the shared one
         image = firstRouteImage(pageRoutes(bareRoutePath)) || firstRouteImage(hubRoutes(entry.hub, TOUR_ROUTES.live)) || DEFAULT_OG_IMAGE;
       } else if (kind === 'tourRoute') {
@@ -741,9 +760,11 @@ async function main() {
       // a title and description written in the CRM ("SEO mətnləri") win over the built-in ones
       const adminMeta = seoTextEntry(ADMIN_SEO_TEXTS, bareRoutePath, lang);
       // a country page's title and description are the SEO team's live template (SEO 2026-12-27), not the CRM's
-      const templated = kind === 'tourSearchCountry' && lang !== 'en';
+      const templated = (kind === 'tourSearchCountry' || (kind === 'tourHub' && entry.hub.place)) && lang !== 'en';
+      // a city page's CRM description still wins over the template
+      const cityCrmDesc = kind === 'tourHub' && entry.hub.place && adminMeta?.description;
       if (adminMeta?.title && !templated) title = adminMeta.title;
-      if (adminMeta?.description && !templated) desc = adminMeta.description;
+      if (adminMeta?.description && (!templated || cityCrmDesc)) desc = adminMeta.description;
       // the SEO team's flight title/description get the fresh Travelpayouts price (their format)
       if (kind === 'flightRoute' && adminMeta) {
         const city = t(`flightCities.${entry.flightRoute.cityKey}`, entry.flightRoute.cityKey);
@@ -751,6 +772,8 @@ async function main() {
         if (priced?.title) title = priced.title;
         if (priced?.desc) desc = priced.desc;
       }
+      // a flight page's description: 150 characters at most (SEO 2026-12-27), cut at a sentence, else a word
+      if (kind === 'flightRoute') desc = fitDescription(desc, 150);
 
       const appHtml = render(localizedRoutePath || '/');
 

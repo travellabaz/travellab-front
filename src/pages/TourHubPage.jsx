@@ -1,6 +1,6 @@
 import UpdatedNote from '../components/UpdatedNote';
 import LiveTours from '../components/LiveTours';
-import { firstRouteImage } from '../data/tourImages';
+import { firstRouteImage, tourRouteImages } from '../data/tourImages';
 import { useLocation } from 'react-router-dom';
 import { BASE_URL } from '../data/pageMeta';
 import { useTranslation } from 'react-i18next';
@@ -32,7 +32,7 @@ export default function TourHubPage({ hub }) {
     .filter((route) => route.nextDeparture)
     .map((route) => readFullRoute(route.slug))
     .filter((route) => route && route.tour && (route.departures || []).length > 0)
-    .map((route) => ({ tour: route.tour, price: lowest(route.departures[0].prices), name: tourRouteHeading(route, lang) }));
+    .map((route) => ({ tour: route.tour, price: lowest(route.departures[0].prices), name: tourRouteHeading(route, lang), photo: tourRouteImages(route.slug) }));
   const h1 = hub.h1[lang] || hub.h1.az;
   // the hub changes when one of its routes does
   const hubUpdatedAt = hubRoutes(hub, LIVE_TOUR_ROUTES)
@@ -71,8 +71,8 @@ export default function TourHubPage({ hub }) {
           <LiveTours barePath={`/tours/${hub.slug}`} />
           {cards.length > 0 ? (
             <div className="tl-pkg-grid">
-              {cards.map(({ tour, price, name }) => (
-                <TourCard key={tour.id} tour={tour} routePrice={price} imageAlt={name} />
+              {cards.map(({ tour, price, name, photo }, i) => (
+                <TourCard key={tour.id} tour={tour} routePrice={price} imageAlt={name} imageSrc={photo ? photo.standard : null} priority={i === 0} />
               ))}
             </div>
           ) : (

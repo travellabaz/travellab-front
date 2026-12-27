@@ -136,7 +136,6 @@ export default function EventsSection({ asH1 = false }) {
                     role="img"
                     aria-label={name}
                     style={{
-                      fontSize: 0,
                       ...(ev.imageUrl
                         ? { backgroundImage: `url('${cdnImage(ev.imageUrl, 560)}')`, backgroundSize: 'cover', backgroundPosition: 'center' }
                         : {}),

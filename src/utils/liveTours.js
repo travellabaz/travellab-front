@@ -7,6 +7,7 @@ import { getTourHub, hubRoutes } from '../data/tourHubs.js';
 import { TOUR_SEARCH_COUNTRIES } from '../data/tourSearchCountries.js';
 import { tourRouteHeading, dateRange } from './tourRouteMeta.js';
 import { destinationParams } from './ruGrammar.js';
+import { PLACES } from './placeNames.js';
 
 const TO_AZN = { AZN: 1, USD: 1.7, EUR: 1.85 };
 const azn = (p) => p.amount * (TO_AZN[p.currency] || 1);
@@ -123,18 +124,17 @@ export function liveItemList(routes, lang, baseUrl, localize) {
   };
 }
 
-// the cities a country's routes go to, in their order (from the routes' own names)
-function cities(routes, place, lang) {
-  const seen = [];
-  // an event's name is no city ("Mahmut Orhan konserti Dohada")
+// the cities of the page's country its routes go to (src/utils/placeNames.js PLACES), most routes first
+function cities(routes, barePath, lang) {
+  const country = /^\/tours\/search\/([^/]+)$/.exec(barePath);
+  if (!country) return [];
+  const count = new Map();
   for (const route of routes.filter((r) => r.type !== 'EVENT')) {
-    const name = lang === 'ru' ? route.nameRu || route.nameAz : route.nameAz;
-    for (const part of String(name).split(/\s*,\s*|\s+(?:və|и)\s+/)) {
-      const p = part.trim();
-      if (p && !seen.includes(p) && p !== place.az && p !== place.ru && !/tur|тур/i.test(p)) seen.push(p);
+    for (const p of route.places || []) {
+      if (PLACES[p] && PLACES[p][2] === country[1]) count.set(p, (count.get(p) || 0) + 1);
     }
   }
-  return seen.slice(0, 3);
+  return [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([p]) => PLACES[p][lang === 'ru' ? 1 : 0]);
 }
 
 // a country page's title, description and H1 (SEO 2026-12-27):
@@ -150,7 +150,8 @@ export function countryPageMeta(barePath, lang, year) {
   let title = s ? (ru ? `${h1} — от ${priceText(s.cheapest.minPrice)} | Travellab` : `${h1} — ${dan(s.cheapest.minPrice)} | Travellab`)
     : ru ? `${h1} — цены и даты | Travellab` : `${h1} — qiymətlər və tarixlər | Travellab`;
   if (title.length > 60) title = title.replace(' | Travellab', '');
-  const list = s ? cities(routes, place, lang) : [];
+  // a city the label already says ("Dubay və BƏƏ") is not said again
+  const list = (s ? cities(routes, barePath, lang) : []).filter((c) => !place.az.includes(c) && !place.ru.includes(c));
   let desc;
   if (s) {
     const where = list.length ? `: ${list.join(', ')}` : '';

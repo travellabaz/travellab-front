@@ -346,6 +346,10 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null,
                     height="675"
                     fetchPriority="high"
                     style={noDates && !(tour.images?.length > 1) ? { objectPosition: 'center bottom' } : undefined}
+                    onError={(e) => {
+                      // the post's photo removed from Instagram: the one kept on travellab.az
+                      if (route?.photo && !e.currentTarget.src.endsWith(route.photo.wide)) e.currentTarget.src = route.photo.wide;
+                    }}
                   />
                   {expired && <span className="tl-badge tl-badge-off">{t('tourCard.expired')}</span>}
                 </div>

@@ -216,12 +216,13 @@ export default function usePageMeta() {
     // a title and description written in the CRM ("SEO mətnləri") win, the way prerender.mjs does it
     const adminMeta = adminSeoEntry(path, lang);
     // a country page's are the live template's (SEO 2026-12-27), as in prerender.mjs
-    const countryMeta = tourSearchCountry && lang !== 'en' ? countryPageMeta(path, lang, new Date().getFullYear()) : null;
+    const countryMeta = (tourSearchCountry || tourHub?.place) && lang !== 'en' ? countryPageMeta(path, lang, new Date().getFullYear()) : null;
     if (adminMeta?.title && !countryMeta) page.title = adminMeta.title;
     if (adminMeta?.description && !countryMeta) page.desc = adminMeta.description;
     if (countryMeta) {
       page.title = countryMeta.title;
-      page.desc = countryMeta.desc;
+      // a city page's CRM description wins, as in prerender.mjs
+      page.desc = tourHub?.place && adminMeta?.description ? adminMeta.description : countryMeta.desc;
     }
     if (flightRoute && adminMeta) {
       const city = t(`flightCities.${flightRoute.cityKey}`, flightRoute.cityKey);
