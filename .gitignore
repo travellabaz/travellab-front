@@ -14,3 +14,6 @@ npm-debug.log*
 
 # written before every build (scripts/tour-routes.mjs)
 src/data/generated
+
+# cut from the tour posts on every build (scripts/tour-images.mjs)
+public/images/tours

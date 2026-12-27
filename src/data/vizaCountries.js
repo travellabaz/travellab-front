@@ -36,6 +36,8 @@ const OTHER = [
   { name: 'Tailand', en: 'thailand', ru: 'tailand' },
   { name: 'Vyetnam', en: 'vietnam', ru: 'vetnam' },
   { name: 'Rusiya', en: 'russia', ru: 'rossiya' },
+  // a visa since 15.01.2026 (SEO 2026-12-27)
+  { name: 'Monteneqro', en: 'montenegro', ru: 'chernogoriya' },
   { name: 'Avstraliya', en: 'australia', ru: 'avstraliya' },
 ];
 

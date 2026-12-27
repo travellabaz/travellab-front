@@ -3,12 +3,13 @@ import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BASE_URL, PAGE_META } from '../data/pageMeta';
 import { getPostBySlug, isPostAvailableInLocale, BLOG_POSTS, postSlugForLocale, allSlugsOf } from '../data/blog';
-import { absoluteImage, blogAuthor, blogDateTime, isBlogPostIndexable, PUBLISHER_LOGO } from '../data/blog/seo';
+import { absoluteImage, blogAuthor, blogDateTime, blogMetaTitle, isBlogPostIndexable, PUBLISHER_LOGO } from '../data/blog/seo';
 import { useTours } from '../context/ToursContext';
 import { truncate } from '../utils/text';
 import { getVizaCountryBySlug, vizaCountrySlug } from '../data/vizaCountries';
 import { getTourSearchCountryBySlug } from '../data/tourSearchCountries';
 import { isPathIndexedInLang } from '../data/pageLangs';
+import { countryPageMeta } from '../utils/liveTours';
 import { getParentBySlug, getSubcategory, tourParentSlug, tourSubSlug, filterToursForSubcategory } from '../data/tourSubcategories';
 import { getFlightRouteBySlug } from '../data/flightRoutes';
 import { minTourPrice, priceParams, flightPrice } from '../utils/seoPrice';
@@ -174,7 +175,7 @@ export default function usePageMeta() {
       : tourHub
       ? { title: tourHub.title[lang] || tourHub.title.az, desc: '' }
       : post
-      ? { title: `${post.title} — Travellab`, desc: post.metaDescription || post.excerpt }
+      ? { title: blogMetaTitle(post.title), desc: post.metaDescription || post.excerpt }
       : tour
         ? { title: tour.metaTitle || `${tour.title} — Travellab`, desc: tour.metaDescription || truncate(tour.description, 160) }
         : tourForItinerary
@@ -214,8 +215,14 @@ export default function usePageMeta() {
 
     // a title and description written in the CRM ("SEO mətnləri") win, the way prerender.mjs does it
     const adminMeta = adminSeoEntry(path, lang);
-    if (adminMeta?.title) page.title = adminMeta.title;
-    if (adminMeta?.description) page.desc = adminMeta.description;
+    // a country page's are the live template's (SEO 2026-12-27), as in prerender.mjs
+    const countryMeta = tourSearchCountry && lang !== 'en' ? countryPageMeta(path, lang, new Date().getFullYear()) : null;
+    if (adminMeta?.title && !countryMeta) page.title = adminMeta.title;
+    if (adminMeta?.description && !countryMeta) page.desc = adminMeta.description;
+    if (countryMeta) {
+      page.title = countryMeta.title;
+      page.desc = countryMeta.desc;
+    }
     if (flightRoute && adminMeta) {
       const city = t(`flightCities.${flightRoute.cityKey}`, flightRoute.cityKey);
       const priced = pricedFlightMeta(flightRoute, lang, city, adminMeta.title, adminMeta.description);
@@ -285,7 +292,7 @@ export default function usePageMeta() {
         NOINDEX_PATHS.has(path) ||
         !isPathIndexedInLang(path, lang)
         ? 'noindex, follow'
-        : 'index, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1'
     );
 
     // hreflang alternates — one per supported language pointing at the

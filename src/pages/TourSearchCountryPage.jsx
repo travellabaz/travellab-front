@@ -26,5 +26,5 @@ export default function TourSearchCountryPage() {
     );
   }
 
-  return <TourSearchPage initialCountryName={country.nameRu} countryLabel={country.nameAz} />;
+  return <TourSearchPage initialCountryName={country.nameRu} countryLabel={country.nameAz} countrySlug={country.slug} />;
 }

@@ -101,6 +101,122 @@ TOUR_HUBS.push(
   }
 );
 
+// City pages (SEO 2026-12-27): indexed even with no route (their links hide then, src/data/hubLinks.js)
+TOUR_HUBS.push(
+  {
+    slug: 'dubay-turlari',
+    h1: { az: 'Dubay turları', ru: 'Туры в Дубай' },
+    title: { az: 'Dubay Turları — Tarixlər və Qiymətlər | Travellab', ru: 'Туры в Дубай — даты и цены | Travellab' },
+    // the routes going to the city (their places, scripts/tour-routes.mjs)
+    places: ['dubay'],
+    place: { az: 'Dubay', ru: 'Дубай', ruTo: 'в Дубай' },
+    empty: {
+      az: 'Növbəti Dubay turları tezliklə açıqlanacaq — menecerə yazın, tarix və qiyməti sizin üçün hazırlayaq.',
+      ru: 'Новые туры в Дубай скоро появятся — напишите менеджеру, подберём даты и цену.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  },
+  {
+    slug: 'istanbul-turlari',
+    h1: { az: 'İstanbul turları', ru: 'Туры в Стамбул' },
+    title: { az: 'İstanbul Turları — Tarixlər və Qiymətlər | Travellab', ru: 'Туры в Стамбул — даты и цены | Travellab' },
+    // the routes going to the city (their places, scripts/tour-routes.mjs)
+    places: ['istanbul'],
+    place: { az: 'İstanbul', ru: 'Стамбул', ruTo: 'в Стамбул' },
+    empty: {
+      az: 'Növbəti İstanbul turları tezliklə açıqlanacaq — menecerə yazın, tarix və qiyməti sizin üçün hazırlayaq.',
+      ru: 'Новые туры в Стамбул скоро появятся — напишите менеджеру, подберём даты и цену.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  },
+  {
+    slug: 'antalya-turlari',
+    h1: { az: 'Antalya turları', ru: 'Туры в Анталью' },
+    title: { az: 'Antalya Turları — Tarixlər və Qiymətlər | Travellab', ru: 'Туры в Анталью — даты и цены | Travellab' },
+    // the routes going to the city (their places, scripts/tour-routes.mjs)
+    places: ['antalya'],
+    place: { az: 'Antalya', ru: 'Анталья', ruTo: 'в Анталью' },
+    empty: {
+      az: 'Növbəti Antalya turları tezliklə açıqlanacaq — menecerə yazın, tarix və qiyməti sizin üçün hazırlayaq.',
+      ru: 'Новые туры в Анталью скоро появятся — напишите менеджеру, подберём даты и цену.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  },
+  {
+    slug: 'kapadokya-turlari',
+    h1: { az: 'Kapadokya turları', ru: 'Туры в Каппадокию' },
+    title: { az: 'Kapadokya Turları — Tarixlər və Qiymətlər | Travellab', ru: 'Туры в Каппадокию — даты и цены | Travellab' },
+    // the routes going to the city (their places, scripts/tour-routes.mjs)
+    places: ['kapadokya'],
+    place: { az: 'Kapadokya', ru: 'Каппадокия', ruTo: 'в Каппадокию' },
+    empty: {
+      az: 'Növbəti Kapadokya turları tezliklə açıqlanacaq — menecerə yazın, tarix və qiyməti sizin üçün hazırlayaq.',
+      ru: 'Новые туры в Каппадокию скоро появятся — напишите менеджеру, подберём даты и цену.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  },
+  {
+    slug: 'batumi-turlari',
+    h1: { az: 'Batumi turları', ru: 'Туры в Батуми' },
+    title: { az: 'Batumi Turları — Tarixlər və Qiymətlər | Travellab', ru: 'Туры в Батуми — даты и цены | Travellab' },
+    // the routes going to the city (their places, scripts/tour-routes.mjs)
+    places: ['batumi'],
+    place: { az: 'Batumi', ru: 'Батуми', ruTo: 'в Батуми' },
+    empty: {
+      az: 'Növbəti Batumi turları tezliklə açıqlanacaq — menecerə yazın, tarix və qiyməti sizin üçün hazırlayaq.',
+      ru: 'Новые туры в Батуми скоро появятся — напишите менеджеру, подберём даты и цену.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  },
+  {
+    slug: 'tbilisi-turlari',
+    h1: { az: 'Tbilisi turları', ru: 'Туры в Тбилиси' },
+    title: { az: 'Tbilisi Turları — Tarixlər və Qiymətlər | Travellab', ru: 'Туры в Тбилиси — даты и цены | Travellab' },
+    // the routes going to the city (their places, scripts/tour-routes.mjs)
+    places: ['tbilisi'],
+    place: { az: 'Tbilisi', ru: 'Тбилиси', ruTo: 'в Тбилиси' },
+    empty: {
+      az: 'Növbəti Tbilisi turları tezliklə açıqlanacaq — menecerə yazın, tarix və qiyməti sizin üçün hazırlayaq.',
+      ru: 'Новые туры в Тбилиси скоро появятся — напишите менеджеру, подберём даты и цену.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  },
+  {
+    slug: 'bali-turlari',
+    h1: { az: 'Bali turları', ru: 'Туры на Бали' },
+    title: { az: 'Bali Turları — Tarixlər və Qiymətlər | Travellab', ru: 'Туры на Бали — даты и цены | Travellab' },
+    // the routes going to the city (their places, scripts/tour-routes.mjs)
+    places: ['bali'],
+    place: { az: 'Bali', ru: 'Бали', ruTo: 'на Бали' },
+    empty: {
+      az: 'Növbəti Bali turları tezliklə açıqlanacaq — menecerə yazın, tarix və qiyməti sizin üçün hazırlayaq.',
+      ru: 'Новые туры на Бали скоро появятся — напишите менеджеру, подберём даты и цену.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  },
+  {
+    slug: 'laplandiya-turlari',
+    h1: { az: 'Laplandiya turları', ru: 'Туры в Лапландию' },
+    title: { az: 'Laplandiya Turları — Tarixlər və Qiymətlər | Travellab', ru: 'Туры в Лапландию — даты и цены | Travellab' },
+    // the routes going to the city (their places, scripts/tour-routes.mjs)
+    places: ['laplandiya'],
+    place: { az: 'Laplandiya', ru: 'Лапландия', ruTo: 'в Лапландию' },
+    empty: {
+      az: 'Növbəti Laplandiya turları tezliklə açıqlanacaq — menecerə yazın, tarix və qiyməti sizin üçün hazırlayaq.',
+      ru: 'Новые туры в Лапландию скоро появятся — напишите менеджеру, подберём даты и цену.',
+      to: '/tours',
+      label: { az: 'Bütün turlar', ru: 'Все туры' },
+    },
+  }
+);
+
 export function getTourHub(slug) {
   return TOUR_HUBS.find((hub) => hub.slug === slug) || null;
 }
@@ -116,6 +232,7 @@ export function hubRoutes(hub, liveRoutes) {
   if (hub.holiday) return liveRoutes.filter((route) => (route.holidays || []).includes(hub.holiday));
   if (hub.eventCategory) return liveRoutes.filter((route) => route.type === 'EVENT' && route.eventCategory === hub.eventCategory);
   if (hub.tag) return liveRoutes.filter((route) => (route.tags || []).includes(hub.tag));
+  if (hub.places) return liveRoutes.filter((route) => (route.places || []).some((p) => hub.places.includes(p)));
   return liveRoutes.filter(
     (route) =>
       !(hub.noEvents && route.type === 'EVENT') &&

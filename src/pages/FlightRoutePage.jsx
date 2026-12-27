@@ -11,6 +11,7 @@ import { getFlightRouteBySlug, FLIGHT_PRICES_DATE } from '../data/flightRoutes';
 import UpdatedNote from '../components/UpdatedNote';
 import { fillFlightWidgetDestination } from '../utils/flightWidgetFill';
 import { formatFlightDuration } from '../utils/flightDuration';
+import { flightPrice } from '../utils/seoPrice';
 
 // The actual search UI is the persistently-mounted HeroSearch widget (see
 // App.jsx's showHero/heroTitle) — this page only adds the destination
@@ -70,6 +71,17 @@ export default function FlightRoutePage() {
             ]}
           />
           <UpdatedNote date={FLIGHT_PRICES_DATE} name={t('flights.routeBreadcrumb', { origin, destination })} />
+          {/* the answer first (SEO 2026-12-27): the night's lowest fare and the flight's length */}
+          {route.status !== 'suspended' && flightPrice(route) && (
+            <p className="tl-flight-lead">
+              {t(route.status === 'direct' && detailed ? 'flights.leadDirect' : detailed ? 'flights.leadIndirect' : 'flights.leadPrice', {
+                origin,
+                destination,
+                price: Math.round(flightPrice(route).amount),
+                duration,
+              })}
+            </p>
+          )}
         </div>
       </section>
       <ToursSection />

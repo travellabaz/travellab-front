@@ -1,5 +1,8 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAdminSeoEntry } from '../hooks/useAdminSeoText';
+import { getLocaleFromPathname, stripLocalePrefix } from '../utils/locale';
+import { liveFaq, pagePlace, pageRoutes } from '../utils/liveTours';
 
 // Generic FAQ accordion + its FAQPage JSON-LD, built from the same `items`
 // array so the visible copy and the structured data can never drift apart.
@@ -8,6 +11,12 @@ export default function FaqSection({ tag = 'Suallar', title = 'Tez-tez verilən 
   // an FAQ written in the CRM for this page takes the built-in one's place (see AdminSeoText)
   const adminEntry = useAdminSeoEntry();
   const replaced = !admin && (adminEntry?.faq.length ?? 0) > 0;
+  // a page's own FAQ (no CRM one) starts with its live price question (SEO 2026-12-27; AdminSeoText's otherwise)
+  const { pathname } = useLocation();
+  const barePath = stripLocalePrefix(pathname).replace(/(.)\/$/, '$1') || '/';
+  const lang = getLocaleFromPathname(pathname);
+  const live = !admin && !replaced && lang !== 'en' ? liveFaq(pageRoutes(barePath), pagePlace(barePath), lang === 'ru' ? 'ru' : 'az') : null;
+  if (live && items && items.length) items = [live, ...items];
 
   if (replaced || !items || items.length === 0) return null;
 

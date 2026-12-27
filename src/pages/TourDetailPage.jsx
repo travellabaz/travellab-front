@@ -329,20 +329,24 @@ export default function TourDetailPage({ tour: givenTour = null, seoText = null,
             <div className="tl-tourp-layout">
             <div className="tl-tourp-main">
               {tour.imageUrl && (
-                <div
-                  className="tl-tourp-hero"
-                  role="img"
-                  aria-label={tour.title}
-                  style={
-                    // a route between departures: the cover prints the old price at its top, so its second photo
-                    // (a place, as a rule) is shown; with only the cover, its lower part (the tall photo is cut)
-                    noDates && tour.images?.length > 1
-                      ? { backgroundImage: `url('${cdnImage(tour.images[1], 1200)}')` }
-                      : noDates
-                        ? { backgroundImage: `url('${cdnImage(tour.imageUrl, 1200)}')`, backgroundPosition: 'center bottom' }
-                        : { backgroundImage: `url('${cdnImage(tour.imageUrl, 1200)}')` }
-                  }
-                >
+                // an <img>, the page's first (Google's preview, SEO 2026-12-27): a route's 16:9 photo kept on
+                // travellab.az; a route between departures shows its second photo (the cover prints an old price),
+                // or the cover's lower part
+                <div className="tl-tourp-hero tl-tourp-hero-photo">
+                  <img
+                    src={
+                      noDates && tour.images?.length > 1
+                        ? cdnImage(tour.images[1], 1200)
+                        : !noDates && route?.photo
+                          ? route.photo.wide
+                          : cdnImage(tour.imageUrl, 1200)
+                    }
+                    alt={route?.heading || tour.title}
+                    width="1200"
+                    height="675"
+                    fetchPriority="high"
+                    style={noDates && !(tour.images?.length > 1) ? { objectPosition: 'center bottom' } : undefined}
+                  />
                   {expired && <span className="tl-badge tl-badge-off">{t('tourCard.expired')}</span>}
                 </div>
               )}

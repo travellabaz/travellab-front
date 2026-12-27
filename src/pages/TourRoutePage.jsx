@@ -6,6 +6,7 @@ import TourDetailPage from './TourDetailPage';
 import SeoBodyText from '../components/SeoBodyText';
 import { readFullRoute } from '../data/tourRoutes';
 import { BASE_URL } from '../data/pageMeta';
+import { tourRouteImages, tourRouteImageUrls } from '../data/tourImages';
 import { useTours } from '../context/ToursContext';
 import { buildLocalizedPath } from '../utils/locale';
 import { tourRouteHeading, dateRange } from '../utils/tourRouteMeta';
@@ -57,6 +58,9 @@ export default function TourRoutePage({ slug }) {
   const country = TOUR_SEARCH_COUNTRIES.find((c) => `/tours/search/${c.slug}` === route.countryPath);
   const eventCategory = route.type === 'EVENT' ? (route.eventCategory === 'idman' ? 'İdman Turları' : 'Konsertlər') : null;
   const view = {
+    slug: route.slug,
+    // the photo kept on travellab.az (16:9 cut of the post), the page's first <img>
+    photo: tourRouteImages(route.slug),
     heading: tourRouteHeading(route, lang),
     noDates: !next,
     dateText: next ? `${dateRange(next.startDate, next.endDate, lang)}${next.nights ? `, ${t('tourDetail.nightsCount', { n: next.nights })}` : ''}` : null,
@@ -89,7 +93,8 @@ export default function TourRoutePage({ slug }) {
     name: heading,
     ...(content.intro ? { description: content.intro } : {}),
     url: pageUrl,
-    image: route.images.slice(0, 3),
+    // the three cuts kept on travellab.az (16:9, 4:3, 1:1); the post's own links only without them
+    image: tourRouteImageUrls(route.slug) || route.images.slice(0, 3),
     touristType: route.type === 'EVENT' ? 'Event' : 'Leisure',
     provider: { '@type': 'TravelAgency', name: 'Travellab', url: BASE_URL },
     ...(route.places?.length ? { itinerary: { '@type': 'ItemList', itemListElement: route.places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p })) } } : {}),
@@ -133,7 +138,7 @@ export default function TourRoutePage({ slug }) {
   const faq = (content.faq || []).filter((item) => item && item.q && item.a);
   const seoText = paragraphs.length || faq.length ? (
     <>
-      <UpdatedNote date={route.updatedAt} name={heading} />
+      <UpdatedNote date={route.updatedAt} name={heading} image={tourRouteImageUrls(route.slug)} />
       {paragraphs.length > 0 && (
         <SeoBodyText key={route.slug}>
           {paragraphs.map((p, i) => (
@@ -144,13 +149,13 @@ export default function TourRoutePage({ slug }) {
       {faq.length > 0 && <FaqSection tag={t('toursFaq.tag')} title={t('seoFaqTitle')} items={faq} />}
     </>
   ) : (
-    <UpdatedNote date={route.updatedAt} name={heading} />
+    <UpdatedNote date={route.updatedAt} name={heading} image={tourRouteImageUrls(route.slug)} />
   );
 
   return (
     <>
       <TourDetailPage tour={tour} seoText={seoText} route={view} />
-      <RelatedLinks country={route.countryAz} city={(route.places || [])[0] || null} self={`/tours/${route.slug}`} />
+      <RelatedLinks country={route.countryAz} city={(route.places || [])[0] || null} places={route.places || []} self={`/tours/${route.slug}`} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tripLd) }} />
     </>
   );

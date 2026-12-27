@@ -10,6 +10,8 @@ import { getVizaCountryBySlug } from '../data/vizaCountries';
 import { getVizaHub } from '../data/vizaHubs';
 import VizaHubPage from './VizaHubPage';
 import { toAccusative, toGenitive } from '../utils/ruGrammar';
+import UpdatedNote from '../components/UpdatedNote';
+import { adminSeoUpdatedAt } from '../data/seoTexts';
 
 export default function VizaCountryPage() {
   const { t, i18n } = useTranslation();
@@ -60,6 +62,8 @@ export default function VizaCountryPage() {
               { name: t('viza.countryPageBreadcrumb', { country: countryNameAcc }) },
             ]}
           />
+          {/* the day its CRM text last changed, and the same date as dateModified (SEO 2026-12-27) */}
+          <UpdatedNote date={adminSeoUpdatedAt(`/viza/${country.slug}`)} name={t('viza.countryPageBreadcrumb', { country: countryNameAcc })} />
         </div>
       </section>
       <VizaSection initialCountry={country.name} heading={t('viza.countryPageBreadcrumb', { country: countryNameAcc })} />

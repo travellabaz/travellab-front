@@ -8,8 +8,20 @@ export function isBlogPostIndexable(post, lang) {
   if (!post || post.noindex) return false;
   // one language of a post on a general topic (e.g. its RU version) stays out of Google
   if (Array.isArray(post.noindexLangs) && post.noindexLangs.includes(lang)) return false;
-  if (lang === 'en' && !post.enIndexed) return false;
+  // every English page is out of Google (SEO 2026-12-27), a post's too
+  if (lang === 'en') return false;
   return true;
+}
+
+// A post's <title> (SEO 2026-12-27): its own title without " — Travellab", 60 characters at most — a longer one
+// is cut at its "—"/":" before 60, else at the last whole word
+export function blogMetaTitle(title) {
+  const text = String(title || '').trim();
+  if (text.length <= 60) return text;
+  const head = text.slice(0, 61);
+  const sep = Math.max(head.lastIndexOf(' — '), head.lastIndexOf(': '), head.lastIndexOf(' – '));
+  if (sep >= 30) return head.slice(0, sep).trim();
+  return head.slice(0, head.lastIndexOf(' ')).replace(/[\s,;:–—-]+$/, '');
 }
 
 // The author shown to Google: the team that knows the topic, with its page.

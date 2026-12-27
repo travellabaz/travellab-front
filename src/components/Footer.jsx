@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import Link from './LocalizedLink';
 import LogoFull from './LogoFull';
 import { useModals } from '../context/ModalContext';
-import { HUB_LINKS, hubLinksFor } from '../data/hubLinks';
+import { FOOTER_HUB_LINKS, hubLinksFor } from '../data/hubLinks';
 import { useLocation } from 'react-router-dom';
 import { getLocaleFromPathname } from '../utils/locale';
 import { FLIGHT_ROUTES } from '../data/flightRoutes';
@@ -79,7 +79,7 @@ export default function Footer() {
   const { openPrivacy, openTerms, openAuth } = useModals();
   const { t } = useTranslation();
   const year = new Date().getFullYear();
-  const hubs = hubLinksFor(HUB_LINKS, getLocaleFromPathname(useLocation().pathname));
+  const hubs = hubLinksFor(FOOTER_HUB_LINKS, getLocaleFromPathname(useLocation().pathname));
   const footerLang = getLocaleFromPathname(useLocation().pathname);
 
   return (

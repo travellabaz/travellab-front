@@ -1150,6 +1150,9 @@
     "Nyu-York": "New York"
   },
   "flights": {
+    "leadDirect": "{{origin}}–{{destination}} flights from {{price}} AZN, direct flight ~{{duration}}.",
+    "leadIndirect": "{{origin}}–{{destination}} flights from {{price}} AZN, with a connection ~{{duration}}.",
+    "leadPrice": "{{origin}}–{{destination}} flights from {{price}} AZN.",
     "baku": "Baku",
     "heroTitlePlain": "{{origin}}–{{destination}}",
     "heroTitleAccent": "Flights",
@@ -1164,6 +1167,9 @@
     "bodyBasic": "Compare fares of all airlines on the {{origin}}–{{destination}} route in the search above; tickets, hotels and transfers can be booked with Travellab."
   },
   "countries": {
+    "Serbiya": "Serbia",
+    "Qətər": "Qatar",
+    "Finlandiya": "Finland",
     "Almaniya": "Germany",
     "Fransa": "France",
     "İtaliya": "Italy",
@@ -1463,5 +1469,6 @@
     "title": "Related",
     "visa": "{{country}} visa",
     "flight": "{{origin}} – {{destination}} flights"
-  }
+  },
+  "liveTours": {"tour": "Tour", "date": "Dates", "nights": "Nights", "price": "Price", "from": "from {{price}}", "cities": "By city:"}
 }

@@ -31,7 +31,11 @@ import { slugify } from './src/utils/slugify.js';
 import { isTourExpired } from './src/utils/tourDate.js';
 import { isPathIndexedInLang } from './src/data/pageLangs.js';
 import { countryMinPrice } from './src/utils/countryPrice.js';
-import { absoluteImage, blogAuthor, blogDateTime, isBlogPostIndexable, PUBLISHER_LOGO } from './src/data/blog/seo.js';
+import { countryPageMeta, pageRoutes } from './src/utils/liveTours.js';
+import { firstRouteImage, tourRouteImageUrls } from './src/data/tourImages.js';
+import { countryKey } from './src/data/related.js';
+import { hubRoutes } from './src/data/tourHubs.js';
+import { absoluteImage, blogAuthor, blogDateTime, blogMetaTitle, isBlogPostIndexable, PUBLISHER_LOGO } from './src/data/blog/seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(__dirname, 'dist');
@@ -112,6 +116,20 @@ function buildLocalizedPath(bareRoutePath, lang) {
 // changes) — every page gets this unless it's a blog post, which uses
 // its own cover image instead.
 const DEFAULT_OG_IMAGE = `${BASE_URL}/images/hero/balloons.jpg`;
+const VIZA_OG_IMAGE = PAGE_META['/viza']?.image || DEFAULT_OG_IMAGE;
+// a visa page's own image (SEO 2026-12-27): the photo of one of our live routes in that country; a Schengen
+// country without one takes a Schengen country's; else the visa section's
+const SCHENGEN_NAMES = new Set(VIZA_COUNTRIES.filter((c) => c.group === 'schengen').map((c) => c.name));
+function vizaImage(country) {
+  const live = TOUR_ROUTES.live.filter((r) => r.nextDeparture);
+  const own = firstRouteImage(live.filter((r) => countryKey(r.countryAz) === countryKey(country.name)));
+  if (own) return own;
+  if (country.group === 'schengen' || SCHENGEN_NAMES.has(country.name)) {
+    const schengen = firstRouteImage(live.filter((r) => SCHENGEN_NAMES.has(countryKey(r.countryAz))));
+    if (schengen) return schengen;
+  }
+  return VIZA_OG_IMAGE;
+}
 
 // Same endpoint ToursContext.jsx fetches client-side — now backed by a real
 // DB (site-backend's TourSyncJob), so /v1/tours only returns tours whose
@@ -334,9 +352,20 @@ function writeLlmsTxt(pages, lang) {
   const words = LLMS_TEXT[lang];
   const name = (title) => title.replace(/\s*(?:\||—|-)\s*Travellab.*$/i, '').trim();
   const line = (page) => `- [${name(page.title)}](${page.url}): ${page.desc}`;
+  // the sitemap's pages of the language (no EN), each once: a line said twice is left out (SEO 2026-12-27)
+  const said = new Set();
   const section = (heading, filter) => {
-    const rows = [...pages.entries()].filter(([, page]) => filter(page)).sort(([a], [b]) => a.localeCompare(b, 'az'));
-    return rows.length ? [`## ${heading}`, ...rows.map(([, page]) => line(page)), ''] : [];
+    const rows = [...pages.entries()]
+      .filter(([, page]) => filter(page))
+      .sort(([a], [b]) => a.localeCompare(b, 'az'))
+      .map(([, page]) => line(page))
+      .filter((text) => {
+        const key = text.replace(/\]\([^)]*\)/, ']');
+        if (said.has(key)) return false;
+        said.add(key);
+        return true;
+      });
+    return rows.length ? [`## ${heading}`, ...rows, ''] : [];
   };
   const SERVICES = ['/', '/ucuslar', '/tours', '/viza', '/hotels', '/korporativ', '/hediyye-karti', '/labpoint', '/events'];
   const services = SERVICES.filter((p) => pages.has(p)).map((p) => line(pages.get(p)));
@@ -351,7 +380,7 @@ function writeLlmsTxt(pages, lang) {
     ...(services.length ? [`## ${words.sections[0]}`, ...services, ''] : []),
     ...section(words.sections[1], (page) => page.kind === 'vizaCountry' || page.kind === 'vizaHub'),
     ...section(words.sections[2], (page) => page.kind === 'flightRoute'),
-    ...section(words.sections[3], (page) => page.kind === 'tourSearchCountry' || page.kind === 'tourRoute'),
+    ...section(words.sections[3], (page) => page.kind === 'tourSearchCountry' || page.kind === 'tourHub' || page.kind === 'tourRoute'),
   ].join('\n');
   const file = lang === DEFAULT_LANGUAGE ? path.join(distDir, 'llms.txt') : path.join(distDir, lang, 'llms.txt');
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -623,7 +652,7 @@ async function main() {
         image = staticImage ? (staticImage.startsWith('http') ? staticImage : `${BASE_URL}${staticImage}`) : DEFAULT_OG_IMAGE;
       } else if (kind === 'blog') {
         post = localizePost(blogPostBySlug[entry.slug], lang);
-        title = `${post.title} — Travellab`;
+        title = blogMetaTitle(post.title);
         desc = post.metaDescription || post.excerpt;
         image = post.coverImage.startsWith('http') ? post.coverImage : `${BASE_URL}${post.coverImage}`;
       } else if (kind === 'vizaCountry') {
@@ -632,7 +661,7 @@ async function main() {
         const countryNameAcc = toAccusative(countryName, lang);
         title = t('seo.vizaCountryTitle', { country: countryNameAcc });
         desc = t('seo.vizaCountryDesc', { country: countryNameAcc });
-        image = DEFAULT_OG_IMAGE;
+        image = vizaImage(entry.country);
       } else if (kind === 'tourSearchCountry') {
         const countryName = t(`countries.${entry.country.nameAz}`, entry.country.nameAz);
         // "Туры в Турцию", "отели на Мальдивах" — see src/utils/ruGrammar.js
@@ -642,7 +671,10 @@ async function main() {
           ? t('seo.tourSearchCountryTitlePrice', { ...destinationParams(countryName, lang), year: new Date().getFullYear(), ...countryPriced })
           : t('seo.tourSearchCountryTitle', { ...destinationParams(countryName, lang), year: new Date().getFullYear() });
         desc = t('seo.tourSearchCountryDesc', destinationParams(countryName, lang));
-        image = DEFAULT_OG_IMAGE;
+        // AZ/RU: the SEO team's template from the live routes (SEO 2026-12-27)
+        const meta = lang !== 'en' && countryPageMeta(bareRoutePath, lang, new Date().getFullYear());
+        if (meta) ({ title, desc } = meta);
+        image = firstRouteImage(pageRoutes(bareRoutePath)) || DEFAULT_OG_IMAGE;
       } else if (kind === 'tourSubcategory') {
         const place = t(`tourSubcategoryLabels.${entry.sub.name}`, entry.sub.name);
         // the lowest live price in the title (SEO roadmap p.4); without one, the plain title
@@ -661,14 +693,18 @@ async function main() {
       } else if (kind === 'vizaHub') {
         title = entry.hub.title[lang] || entry.hub.title.az;
         desc = '';
-        image = DEFAULT_OG_IMAGE;
+        image = entry.hub.slug === 'sengen' ? vizaImage({ name: 'Fransa', group: 'schengen' }) : VIZA_OG_IMAGE;
       } else if (kind === 'tourHub') {
         title = entry.hub.title[lang] || entry.hub.title.az;
         desc = '';
-        image = DEFAULT_OG_IMAGE;
+        // a city page with no CRM description yet: the live template's (SEO 2026-12-27)
+        if (entry.hub.place && lang !== 'en') desc = countryPageMeta(bareRoutePath, lang, new Date().getFullYear())?.desc || '';
+        // the first live route's 16:9 photo (SEO 2026-12-27), not the shared one
+        image = firstRouteImage(pageRoutes(bareRoutePath)) || firstRouteImage(hubRoutes(entry.hub, TOUR_ROUTES.live)) || DEFAULT_OG_IMAGE;
       } else if (kind === 'tourRoute') {
         ({ title, desc } = tourRouteMeta(entry.route, lang));
-        image = entry.route.image || DEFAULT_OG_IMAGE;
+        // its 16:9 photo kept on travellab.az (scripts/tour-images.mjs); the post's link only without it
+        image = (tourRouteImageUrls(entry.route.slug) || [])[0] || entry.route.image || DEFAULT_OG_IMAGE;
       } else if (kind === 'tour') {
         tour = toursById[entry.tourId];
         title = tour.metaTitle || `${tour.title} — Travellab`;
@@ -704,8 +740,10 @@ async function main() {
 
       // a title and description written in the CRM ("SEO mətnləri") win over the built-in ones
       const adminMeta = seoTextEntry(ADMIN_SEO_TEXTS, bareRoutePath, lang);
-      if (adminMeta?.title) title = adminMeta.title;
-      if (adminMeta?.description) desc = adminMeta.description;
+      // a country page's title and description are the SEO team's live template (SEO 2026-12-27), not the CRM's
+      const templated = kind === 'tourSearchCountry' && lang !== 'en';
+      if (adminMeta?.title && !templated) title = adminMeta.title;
+      if (adminMeta?.description && !templated) desc = adminMeta.description;
       // the SEO team's flight title/description get the fresh Travelpayouts price (their format)
       if (kind === 'flightRoute' && adminMeta) {
         const city = t(`flightCities.${entry.flightRoute.cityKey}`, entry.flightRoute.cityKey);

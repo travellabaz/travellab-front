@@ -466,7 +466,7 @@ export default function KorporativSection() {
           <div className="tl-corp-hero-text">
             <div className="tl-tag">{t('korporativ.heroTag')}</div>
             <h1 className="tl-title tl-corp-hero-title">
-              {t('korporativ.heroTitle1')}<br /><span className="tl-corp-accent">{t('korporativ.heroTitle2')}</span>
+              {t('korporativ.heroTitle1')}{' '}<br /><span className="tl-corp-accent">{t('korporativ.heroTitle2')}</span>
             </h1>
             <p className="tl-corp-hero-desc">{t('korporativ.heroDesc')}</p>
             <a href="#korporativ-form" className="tl-outlink tl-outlink-green">

@@ -17,6 +17,12 @@ export function adminSeoEntry(barePath, lang) {
   return seoTextEntry(SEO_TEXTS, seoTextKey(barePath), lang);
 }
 
+// the day the page's CRM text last changed (the CRM writes it, SEO 2026-12-27), "YYYY-MM-DD" or null
+export function adminSeoUpdatedAt(barePath) {
+  const value = SEO_TEXTS[seoTextKey(barePath)]?.updatedAt;
+  return typeof value === 'string' ? value : null;
+}
+
 export function adminSeoText(barePath, lang) {
   return adminSeoEntry(barePath, lang)?.text || null;
 }

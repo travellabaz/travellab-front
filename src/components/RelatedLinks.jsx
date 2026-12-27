@@ -2,14 +2,19 @@ import { useTranslation } from 'react-i18next';
 import Link from './LocalizedLink';
 import { relatedLinks } from '../data/related';
 import { vizaCountrySlug } from '../data/vizaCountries';
+import { cityHubLinks } from '../data/hubLinks';
+import { countryKey } from '../data/related';
+import { tourRouteHeading } from '../utils/tourRouteMeta';
 
 // "Əlaqəli": the visa, tours and flights of the same country, as plain links in the page's HTML
-export default function RelatedLinks({ country, city = null, self = null }) {
+// places: a route's places, for its city pages (Dubay turları...)
+export default function RelatedLinks({ country, city = null, self = null, places = [] }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const { visa, tours, flights } = relatedLinks({ country, city, self });
   const visaLink = visa && `/viza/${vizaCountrySlug(visa, lang)}` !== self ? visa : null;
-  if (!visaLink && !tours.length && !flights.length) return null;
+  const cities = cityHubLinks({ country: countryKey(country), places: places.length ? places : city ? [city] : [], self }, lang);
+  if (!visaLink && !tours.length && !flights.length && !cities.length) return null;
   return (
     <section className="tl-related">
       <div className="tl-section">
@@ -22,9 +27,14 @@ export default function RelatedLinks({ country, city = null, self = null }) {
               </Link>
             </li>
           )}
+          {cities.map((link) => (
+            <li key={link.to}>
+              <Link to={link.to}>{link.label}</Link>
+            </li>
+          ))}
           {tours.map((route) => (
             <li key={route.slug}>
-              <Link to={`/tours/${route.slug}`}>{lang === 'ru' ? route.nameRu || route.nameAz : route.nameAz}</Link>
+              <Link to={`/tours/${route.slug}`}>{tourRouteHeading(route, lang)}</Link>
             </li>
           ))}
           {flights.map((route) => (

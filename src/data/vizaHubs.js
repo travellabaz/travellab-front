@@ -37,7 +37,6 @@ export const VIZA_HUBS = [
       { country: { az: 'Rusiya', ru: 'Россия' }, stay: { az: 'təqvim ili ərzində 90 gün', ru: '90 дней в календарный год' }, links: [tours('Rusiya turları', 'Туры в Россию', '/tours/moskva-turu'), ticket('Bakı–Moskva bilet', 'билеты Баку–Москва', '/ucuslar/baki-moskva')] },
       { country: { az: 'Serbiya', ru: 'Сербия' }, stay: { az: '90 gün', ru: '90 дней' }, links: [tours('Belqrad turu', 'Тур в Белград', '/tours/belqrad-turu')] },
       { country: { az: 'Albaniya', ru: 'Албания' }, stay: { az: '90 gün', ru: '90 дней' }, links: [tours('Tirana–Ksamil turu', 'Тур Тирана–Ксамиль', '/tours/tirana-ksamil-turu')] },
-      { country: { az: 'Monteneqro', ru: 'Черногория' }, stay: { az: '90 gün', ru: '90 дней' }, links: [tours('Monteneqro turları', 'Туры в Черногорию', '/tours/search/monteneqro')] },
       { country: { az: 'Bosniya və Herseqovina', ru: 'Босния и Герцеговина' }, stay: { az: '90 gün', ru: '90 дней' }, links: [tours('Sarayevo turu', 'Тур в Сараево', '/tours/sarayevo-turu')] },
       { country: { az: 'Belarus', ru: 'Беларусь' }, stay: { az: '90 gün', ru: '90 дней' }, links: [] },
       { country: { az: 'Moldova', ru: 'Молдова' }, stay: { az: '90 gün', ru: '90 дней' }, links: [] },
@@ -46,6 +45,14 @@ export const VIZA_HUBS = [
       { country: { az: 'Ukrayna', ru: 'Украина' }, stay: { az: '90 gün', ru: '90 дней' }, links: [] },
       { country: { az: 'Mərakeş', ru: 'Марокко' }, stay: { az: '90 gün', ru: '90 дней' }, links: [] },
       { country: { az: 'İran', ru: 'Иран' }, stay: { az: '15 gün', ru: '15 дней' }, links: [] },
+    ],
+    // a country that left the list: said under the table, with its visa page (SEO 2026-12-27)
+    notes: [
+      {
+        az: 'Monteneqro artıq vizasız deyil: viza tələb olunur (15.01.2026-dan).',
+        ru: 'Черногория больше не безвизовая: требуется виза (с 15.01.2026).',
+        link: { to: '/viza/monteneqro', label: { az: 'Monteneqro vizası', ru: 'Виза в Черногорию' } },
+      },
     ],
   },
   {

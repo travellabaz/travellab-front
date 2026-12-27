@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOUR_SEARCH_COUNTRIES } from '../src/data/tourSearchCountries.js';
 import { slugify } from '../src/utils/slugify.js';
+import { fixAzName, fixAzText, fixRuName } from '../src/utils/placeNames.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'src/data/generated');
@@ -88,6 +89,12 @@ async function main() {
   const postToRoute = {};
   const archive = {};
   for (const route of routes) {
+    // the names as the dictionary spells them (Malayziya, İstanbul; a RU name in RU, SEO 2026-12-27)
+    if (route.type !== 'EVENT') {
+      route.nameAz = fixAzName(route.nameAz);
+      route.nameRu = fixRuName(route.nameRu, route.nameAz);
+    }
+    if (Array.isArray(route.included)) route.included = route.included.map(fixAzText);
     const contentAz = json(route.contentAz);
     const contentRu = json(route.contentRu);
     // a kept route always has its page: the old /tours/{id} and sub-category pages 301 to it. Until its
@@ -125,9 +132,16 @@ async function main() {
         // the description's facts (tourRouteMeta): the nearest date and a few included items of a checked text
         nextDeparture: (() => {
           const d = uniqueDepartures(route.departures || []).sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)))[0];
-          return d ? { startDate: d.startDate, endDate: d.endDate || null } : null;
+          return d ? { startDate: d.startDate, endDate: d.endDate || null, nights: d.nights || null } : null;
         })(),
-        includedAz: indexed && Array.isArray(contentAz.included) ? contentAz.included.slice(0, 4) : [],
+        // the hotels' stars the post names ("3–5", "4"), and the months of its trips: the title and description
+        stars: (() => {
+          const s = [...new Set((`${route.tour?.description || ''}`.match(/\b([1-5])\s*\*/g) || []).map((x) => Number(x[0])))].sort();
+          return s.length ? (s.length > 1 ? `${s[0]}–${s[s.length - 1]}` : String(s[0])) : null;
+        })(),
+        months: route.months || null,
+        monthsRu: route.monthsRu || null,
+        includedAz: indexed && Array.isArray(contentAz.included) ? contentAz.included.slice(0, 4).map(fixAzText) : [],
         includedRu: indexed && Array.isArray(contentRu.included) ? contentRu.included.slice(0, 4) : [],
         // the slugs this page had before (sinqapur-malayziya-2-turu): each one 301s here
         previousSlugs: route.previousSlugs || [],
@@ -167,6 +181,10 @@ async function main() {
       archive[route.slug] = target;
     }
   }
+  // two pages of one name (Trabzon turu, Monteneqro turu): their titles tell them apart (tourRouteMeta)
+  const sameName = new Map();
+  for (const r of live) sameName.set(`${r.type}|${r.nameAz}`, (sameName.get(`${r.type}|${r.nameAz}`) || 0) + 1);
+  for (const r of live) r.sharedName = sameName.get(`${r.type}|${r.nameAz}`) > 1;
   const index = { fetchedAt: new Date().toISOString(), live, postToRoute, archive };
   fs.writeFileSync(
     path.join(OUT_DIR, 'tourRoutes.js'),

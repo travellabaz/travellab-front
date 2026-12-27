@@ -1,4 +1,6 @@
 import UpdatedNote from '../components/UpdatedNote';
+import LiveTours from '../components/LiveTours';
+import { firstRouteImage } from '../data/tourImages';
 import { useLocation } from 'react-router-dom';
 import { BASE_URL } from '../data/pageMeta';
 import { useTranslation } from 'react-i18next';
@@ -24,6 +26,8 @@ export default function TourHubPage({ hub }) {
   // every route page's data (its current post as a tour); not loaded yet: suspends, like the route page
   // only the routes with an upcoming departure (SEO review 2026-12-15: a past tour looked like one on sale),
   // each card with that departure's lowest price; none left: the hub's "soon" block
+  // the hub's routes with a departure ahead: its cards, and its photo (the first one's, SEO 2026-12-27)
+  const cardRoutes = hubRoutes(hub, LIVE_TOUR_ROUTES).filter((route) => route.nextDeparture);
   const cards = hubRoutes(hub, LIVE_TOUR_ROUTES)
     .filter((route) => route.nextDeparture)
     .map((route) => readFullRoute(route.slug))
@@ -46,7 +50,7 @@ export default function TourHubPage({ hub }) {
               <div className="tl-tag">{t('toursPage.tag')}</div>
               <h1 className="tl-title">{h1}</h1>
               {hubUpdatedAt ? (
-                <UpdatedNote date={hubUpdatedAt} name={h1} />
+                <UpdatedNote date={hubUpdatedAt} name={h1} image={firstRouteImage(cardRoutes) ? [firstRouteImage(cardRoutes)] : null} />
               ) : (
                 // a hub with no route yet: its WebPage (by the site's TravelAgency) all the same (SEO 2026-12-26)
                 <script
@@ -64,6 +68,7 @@ export default function TourHubPage({ hub }) {
               )}
             </div>
           </div>
+          <LiveTours barePath={`/tours/${hub.slug}`} />
           {cards.length > 0 ? (
             <div className="tl-pkg-grid">
               {cards.map(({ tour, price, name }) => (

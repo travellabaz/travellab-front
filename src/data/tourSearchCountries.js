@@ -37,9 +37,20 @@ const COUNTRIES = [
   { nameAz: 'İsveçrə', nameRu: 'Швейцария' },
   { nameAz: 'Şri-Lanka', nameRu: 'Шри-Ланка' },
   { nameAz: 'Yaponiya', nameRu: 'Япония' },
+  // our own routes' countries (SEO 2026-12-27): the page lists our tours of it; Kompas's search shows its
+  // offers only where it sells the country
+  { nameAz: 'İtaliya', nameRu: 'Италия' },
+  { nameAz: 'İspaniya', nameRu: 'Испания' },
+  { nameAz: 'Çexiya', nameRu: 'Чехия' },
+  { nameAz: 'Macarıstan', nameRu: 'Венгрия' },
+  { nameAz: 'Vyetnam', nameRu: 'Вьетнам' },
+  { nameAz: 'Serbiya', nameRu: 'Сербия' },
+  { nameAz: 'Rusiya', nameRu: 'Россия' },
+  { nameAz: 'Qətər', nameRu: 'Катар', slug: 'qetar' },
+  { nameAz: 'Finlandiya', nameRu: 'Финляндия' },
 ];
 
-export const TOUR_SEARCH_COUNTRIES = COUNTRIES.map((c) => ({ ...c, slug: slugify(c.nameAz) }));
+export const TOUR_SEARCH_COUNTRIES = COUNTRIES.map((c) => ({ ...c, slug: c.slug || slugify(c.nameAz) }));
 
 export function getTourSearchCountryBySlug(slug) {
   return TOUR_SEARCH_COUNTRIES.find((c) => c.slug === slug) || null;

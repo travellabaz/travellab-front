@@ -14,6 +14,8 @@ import { photoQueryForCountry } from '../utils/destinationPhotos';
 import { paginationItems } from '../utils/pagination';
 import HotelFilter from '../components/HotelFilter';
 import { destinationParams } from '../utils/ruGrammar';
+import LiveTours from '../components/LiveTours';
+import { countryPageMeta } from '../utils/liveTours';
 
 const RESULTS_PER_PAGE = 12;
 
@@ -51,7 +53,7 @@ const HERO_PHOTOS = [
 // country-specific version instead of duplicating this whole page per
 // country. `initialCountryName` is the matching Russian name, Kompas's own
 // join key against the live destinations list (see OfferSearchFilters.jsx).
-export default function TourSearchPage({ initialCountryName, countryLabel }) {
+export default function TourSearchPage({ initialCountryName, countryLabel, countrySlug = null }) {
   const { t, i18n } = useTranslation();
   const translatedCountryLabel = countryLabel ? t(`countries.${countryLabel}`, countryLabel) : undefined;
   // the CRM text's opening paragraph, written by the SEO team, under the H1 of a country page
@@ -169,7 +171,14 @@ export default function TourSearchPage({ initialCountryName, countryLabel }) {
             </div>
           )}
           <div className="tl-hero-badge">🔍 {translatedCountryLabel || t('tourSearch.liveSearchTag')}</div>
-          <h1>{translatedCountryLabel ? t('tourSearch.countryTitle', destinationParams(translatedCountryLabel, i18n.language)) : t('tourSearch.defaultTitle')}</h1>
+          {/* a country's H1: "Türkiyə turları 2026", "Dubay və BƏƏ turları 2026" (SEO 2026-12-27) */}
+          <h1>
+            {countrySlug && countryPageMeta(`/tours/search/${countrySlug}`, i18n.language === 'ru' ? 'ru' : 'az', new Date().getFullYear())
+              ? countryPageMeta(`/tours/search/${countrySlug}`, i18n.language === 'ru' ? 'ru' : 'az', new Date().getFullYear()).h1
+              : translatedCountryLabel
+                ? t('tourSearch.countryTitle', destinationParams(translatedCountryLabel, i18n.language))
+                : t('tourSearch.defaultTitle')}
+          </h1>
           <p>
             {countryIntro ||
               (translatedCountryLabel ? t('tourSearch.countryDesc', { country: translatedCountryLabel }) : t('tourSearch.defaultDesc'))}
@@ -179,6 +188,7 @@ export default function TourSearchPage({ initialCountryName, countryLabel }) {
 
       <section id="tour-search">
         <div className="tl-section">
+          {countrySlug && <LiveTours barePath={`/tours/search/${countrySlug}`} countryAz={countryLabel} />}
           <OfferSearchFilters destinations={destinations} onSearch={runSearch} loading={loading} initialState={initialState} />
 
           {loading && (

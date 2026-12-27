@@ -48,7 +48,7 @@ export default function HotelsSection({ asH1 = false }) {
         <div className="tl-hotel-card">
           <div>
             <Heading className="tl-title tl-hotel-title">
-              {t('hotels.brand')} —<br /><span className="tl-hotel-title-accent">{t('hotels.titleAccent')}</span>
+              {t('hotels.brand')} —{' '}<br /><span className="tl-hotel-title-accent">{t('hotels.titleAccent')}</span>
             </Heading>
             <p className="tl-hotel-desc">{t('hotels.desc')}</p>
 

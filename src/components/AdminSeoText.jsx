@@ -9,6 +9,7 @@ import Link from './LocalizedLink';
 import { getVizaCountryBySlug, vizaCountrySlug } from '../data/vizaCountries';
 import { getParentBySlug, getSubcategory, tourParentSlug, tourSubSlug } from '../data/tourSubcategories';
 import { BLOG_POSTS, allSlugsOf, postSlugForLocale } from '../data/blog';
+import { liveFaq, pagePlace, pageRoutes } from '../utils/liveTours';
 
 // A link is written with the AZ address; on RU/EN pages it gets the language prefix (LocalizedLink) and,
 // where that language has its own slug (visas, tour subcategories, blog posts), that slug, so it does
@@ -48,11 +49,16 @@ export default function AdminSeoText() {
   const barePath = stripLocalePrefix(useLocation().pathname).replace(/(.)\/$/, '$1') || '/';
   // a country page shows its text's opening paragraph under the H1 (TourSearchPage), the rest here
   const entry = adminEntry && HAS_INTRO_PAGE.test(barePath) ? { ...adminEntry, text: splitIntro(adminEntry.text).rest } : adminEntry;
-  if (!entry || (!entry.text && entry.faq.length === 0)) return null;
+  // a country's, city's or hub's first question is its live price (SEO 2026-12-27), before the CRM's
+  // (a country page without a CRM FAQ has its own FAQ, which starts with it: FaqSection)
+  const ownFaq = /^\/tours\/search\/[^/]+$/.test(barePath) && !(entry?.faq || []).length;
+  const live = ownFaq ? null : liveFaq(pageRoutes(barePath), pagePlace(barePath), lang === 'ru' ? 'ru' : 'az');
+  const faq = [...(live && lang !== 'en' ? [live] : []), ...(entry?.faq || [])];
+  if ((!entry || !entry.text) && faq.length === 0) return null;
   return (
     <>
-      {entry.faq.length > 0 && <FaqSection admin tag={t('toursFaq.tag')} title={t('seoFaqTitle')} items={entry.faq} />}
-      {entry.text && (
+      {faq.length > 0 && <FaqSection admin tag={t('toursFaq.tag')} title={t('seoFaqTitle')} items={faq} />}
+      {entry?.text && (
         <section className="tl-admin-seo">
           <div className="tl-section">
             <SeoBodyText admin>
