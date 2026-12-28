@@ -148,11 +148,26 @@ export function getCategories() {
 
 // Cross-sell picks for the tour product page — one product per distinct
 // category (via groups, so two sizes of the same item never both show,
-// see getProductGroups), reshuffled on every call so a page load doesn't
-// always show the exact same 4 items. Falls short of `count` only if
-// there are fewer than `count` categories with an in-stock group.
-export function getSuggestedCrossSellProducts(count = 4) {
-  const shuffledCategories = [...getCategories()].sort(() => Math.random() - 0.5);
+// see getProductGroups), shuffled by the tour (`seed`): each tour shows its own 4 items, the same in every
+// build, so a page's HTML changes only when the page does (the sitemap's <lastmod>, SEO 2026-12-28).
+// Falls short of `count` only if there are fewer than `count` categories with an in-stock group.
+function seededRandom(seed) {
+  let h = 2166136261;
+  for (const ch of String(seed)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+}
+
+export function getSuggestedCrossSellProducts(count = 4, seed = '') {
+  const random = seededRandom(seed);
+  const shuffledCategories = [...getCategories()]
+    .map((category) => ({ category, key: random() }))
+    .sort((a, b) => a.key - b.key)
+    .map((x) => x.category);
   const usedGroupIds = new Set();
   const picks = [];
   for (const category of shuffledCategories) {
@@ -161,7 +176,7 @@ export function getSuggestedCrossSellProducts(count = 4) {
       (g) => g.inStock && g.categories.includes(category) && !usedGroupIds.has(g.id)
     );
     if (candidates.length === 0) continue;
-    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    const chosen = candidates[Math.floor(random() * candidates.length)];
     usedGroupIds.add(chosen.id);
     picks.push(chosen.defaultVariant);
   }

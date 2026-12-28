@@ -83,7 +83,9 @@ export function tourRouteMeta(route, lang) {
   const included = ((ru ? route.includedRu : route.includedAz) || [])
     .map((item) => lowerFirst(item.trim()))
     .filter((item) => item && !BAGGAGE.test(item) && !FLIGHT_HOTEL.test(item));
-  const hotel = route.stars ? (ru ? `отель ${route.stars}*` : `${route.stars}* otel`) : ru ? 'отель' : 'otel';
+  // the stars only when the hotel's are known ("4"); a range of the post's hotels ("3–5") says nothing (SEO 2026-12-28)
+  const stars = /^[1-5]$/.test(String(route.stars || '')) ? route.stars : null;
+  const hotel = stars ? (ru ? `отель ${stars}*` : `${stars}* otel`) : ru ? 'отель' : 'otel';
   const lead = next && next.startDate ? dateRange(next.startDate, next.endDate, lang) : heading;
   const tail = next && p
     ? ru ? `От ${price(p)}, рассрочка до 24 месяцев. Бронь через WhatsApp.` : `${dan(p)}, 24 ayadək hissəli ödəniş. WhatsApp ilə rezerv.`

@@ -78,7 +78,7 @@ export function useTravelProductsCart(tourId, tourSnapshot) {
   const { packages, setPackageItem, syncPackageTour, tourLines } = useCart();
   const pkg = packages[String(tourId)] || null;
 
-  const suggested = useMemo(() => getSuggestedCrossSellProducts(), [tourId]);
+  const suggested = useMemo(() => getSuggestedCrossSellProducts(4, tourId), [tourId]);
   // Products already in the package (e.g. picked before a reload, when a
   // different random 4 were suggested) always get a card too, first.
   const products = useMemo(() => {

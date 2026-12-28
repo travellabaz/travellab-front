@@ -15,6 +15,8 @@ const AZ_WORDS = [
   [word('Zənzibar'), 'Zanzibar'],
   [word('Alacati'), 'Alaçatı'],
   [word('Şri Lanka'), 'Şri-Lanka'],
+  // Thailand is "Tayland" (what people search, SEO 2026-12-28), with its endings: Taylandın, Taylanda
+  [/(?<![\p{L}])Tailand/gu, 'Tayland'],
 ];
 const AZ_NAMES = {
   'Ras Al Khaimah': 'Ras əl-Xeymə',

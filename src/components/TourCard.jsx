@@ -11,6 +11,7 @@ import { toTourCartItem } from '../utils/tourCartItem';
 import { cdnImage } from '../utils/cdnImage';
 import { tourHref, routeSlugForPost } from '../data/tourRoutes';
 import { tourRouteImages } from '../data/tourImages';
+import { fixAzText } from '../utils/placeNames';
 
 // routePrice (a hub's card of a route page): the nearest departure's price from the route's data instead of
 // the caption's, null for a route between departures (no price, no "expired" badge); undefined: the caption's
@@ -82,9 +83,9 @@ export default function TourCard({ tour, routePrice, imageAlt, imageSrc = null, 
         )}
       </div>
       <div className="tl-pkg-body">
-        <h3 className="tl-pkg-name">{truncate(tour.title, 60)}</h3>
+        <h3 className="tl-pkg-name">{truncate(fixAzText(tour.title), 60)}</h3>
         <div className="tl-pkg-meta" style={{ display: 'block', color: 'var(--tl-gray-600)', lineHeight: 1.5, marginBottom: 14 }}>
-          {truncate(tour.description, 110)}
+          {truncate(fixAzText(tour.description), 110)}
         </div>
         {price && (
           <div className="tl-pkg-price" style={{ display: 'block' }}>

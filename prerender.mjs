@@ -192,7 +192,8 @@ function destinationOfCaption(text) {
   if (!lower) return null;
   for (const country of TOUR_SEARCH_COUNTRIES) {
     const stem = country.nameAz.toLocaleLowerCase('az').slice(0, 5);
-    if (lower.includes(stem) || (DESTINATION_CITIES[country.slug] || []).some((city) => lower.includes(city))) {
+    // a caption may still write Thailand "Tailand" (its slug's spelling)
+    if (lower.includes(stem) || (country.slug === 'tailand' && lower.includes('tailand')) || (DESTINATION_CITIES[country.slug] || []).some((city) => lower.includes(city))) {
       return `/tours/search/${country.slug}`;
     }
   }
@@ -816,7 +817,10 @@ async function main() {
       } else if (kind === 'tourRoute') {
         breadcrumbItems.push({ name: t('nav.tours'), url: `${BASE_URL}${buildLocalizedPath('/tours', lang)}` });
         if (entry.route.countryPath && entry.route.countryPath !== '/tours') {
-          breadcrumbItems.push({ name: entry.route.countryAz, url: `${BASE_URL}${buildLocalizedPath(entry.route.countryPath, lang)}` });
+          // the country page's own name (Tayland, Таиланд), not the post's spelling
+          const crumbCountry = TOUR_SEARCH_COUNTRIES.find((c) => `/tours/search/${c.slug}` === entry.route.countryPath);
+          const crumbName = crumbCountry ? t(`countries.${crumbCountry.nameAz}`, crumbCountry.nameAz) : entry.route.countryAz;
+          breadcrumbItems.push({ name: crumbName, url: `${BASE_URL}${buildLocalizedPath(entry.route.countryPath, lang)}` });
         }
         breadcrumbItems.push({ name: tourRouteHeading(entry.route, lang), url: pageUrl });
      } else if (kind === 'tour') {
@@ -960,19 +964,22 @@ async function main() {
         const defaultAlternate = entry.langs.includes(DEFAULT_LANGUAGE)
           ? `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${entryBarePath(entry, DEFAULT_LANGUAGE)}" />`
           : '';
-        return `  <url>\n    <loc>${loc}</loc>\n${alternates}${defaultAlternate}\n  </url>`;
+        return { loc, xml: `${alternates}${defaultAlternate}` };
       })
     );
+  // <lastmod>: the day the page's HTML last changed (title, description, text, its tours), see scripts/indexnow.mjs
+  const lastmod = await writeIndexNowFiles(distDir, BASE_URL, urlEntries.map((u) => u.loc));
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-    urlEntries.join('\n') +
+    urlEntries
+      .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n${lastmod[u.loc] ? `    <lastmod>${lastmod[u.loc]}</lastmod>\n` : ''}${u.xml}\n  </url>`)
+      .join('\n') +
     `\n</urlset>\n`;
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap);
   writeLlmsTxt(llmsPages.az, 'az');
   writeLlmsTxt(llmsPages.ru, 'ru');
   console.log(`wrote dist/sitemap.xml (${urlEntries.length} URL entries, ${activeTours.length} live tours)`);
-  await writeIndexNowFiles(distDir, BASE_URL, urlEntries.map((u) => u.match(/<loc>([^<]+)<\/loc>/)[1]));
 
   // Prices exactly as this build shows them — site-backend's
   // ShopProductCatalog resolves a tour request's Shop items from this

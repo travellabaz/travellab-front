@@ -30,7 +30,7 @@ const COUNTRIES = [
   { nameAz: 'Birləşmiş Ərəb Əmirlikləri', nameRu: 'ОАЭ' },
   { nameAz: 'Sinqapur', nameRu: 'Сингапур' },
   { nameAz: 'Amerika Birləşmiş Ştatları', nameRu: 'США' },
-  { nameAz: 'Tailand', nameRu: 'Таиланд' },
+  { nameAz: 'Tayland', nameRu: 'Таиланд', slug: 'tailand' },
   { nameAz: 'Türkiyə', nameRu: 'Турция' },
   { nameAz: 'Özbəkistan', nameRu: 'Узбекистан' },
   { nameAz: 'Monteneqro', nameRu: 'Черногория' },

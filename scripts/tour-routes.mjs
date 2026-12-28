@@ -95,7 +95,9 @@ async function main() {
       route.nameRu = fixRuName(route.nameRu, route.nameAz);
     }
     if (Array.isArray(route.included)) route.included = route.included.map(fixAzText);
-    const contentAz = json(route.contentAz);
+    // the page's AZ text spells Thailand as people search it (SEO 2026-12-28)
+    const azRaw = json(route.contentAz);
+    const contentAz = azRaw && JSON.parse(JSON.stringify(azRaw).replace(/(?<![\p{L}])Tailand/gu, 'Tayland'));
     const contentRu = json(route.contentRu);
     // a kept route always has its page: the old /tours/{id} and sub-category pages 301 to it. Until its
     // texts pass the check (SEO review 2026-12) it is 200 with noindex, out of the sitemap, and shows only
