@@ -554,6 +554,35 @@
         }
       ]
     },
+    "ru": {
+      "text": "İstanbul turları il boyu satılan, qısa və sərfəli səyahətlərdəndir: birbaşa uçuş təxminən 3 saat çəkir, Türkiyəyə viza lazım deyil, şəhər isə həm tarixi, həm də alış-veriş üçün maraqlıdır. Bu səhifədə Travellab-ın aktual İstanbul turları tarix və qiymətlə göstərilir. Qiymətlər avtomatik yenilənir.\n\n## İstanbul turuna nələr daxildir?\nTurlarımızda adətən gediş-dönüş aviabilet, otel və transfer olur. Bəzi turlara səhər yeməyi, Boğaz gəzintisi və ya şəhər turu da daxildir. Bir çox turlarımız İstanbulu Kapadokya, Trabzon və ya Antalya ilə birləşdirir. Hər turun dəqiq tərkibi onun səhifəsində yazılıb.\n\n## Türkiyəyə viza lazımdır?\nXeyr. Azərbaycan vətəndaşları Türkiyəyə vizasız gedib 90 günə qədər qala bilər. Ətraflı siyahı vizasız ölkələr səhifəsindədir.\n\n## İstanbula nə vaxt getmək yaxşıdır?\nİstanbul il boyu maraqlıdır. Ən rahat aylar aprel–iyun və sentyabr–noyabrdır: hava mülayim olur, gəzmək asandır. Yayda şəhər isti və izdihamlı olur, qışda isə otellər adətən daha sərfəli olur. Yeni il və Novruz tətillərində turlar tez dolur.\n\n## İstanbulda nə görmək olar?\n- Sultanəhməd: Ayasofya, Sultanəhməd (Göy) məscidi, Topqapı sarayı.\n- Böyük bazar və Misir çarşısı: alış-veriş və ədviyyatlar.\n- Boğaz gəzintisi: gəmi ilə Avropa və Asiya sahilləri boyunca.\n- Qalata qülləsi və İstiklal küçəsi.\n- Ortaköy, Bəbək və Çamlıca təpəsi.\n- Adalar (Prens adaları): şəhərdən gəmi ilə yarım günlük gəzinti.\n\n## İstanbuldan başqa Türkiyədə hara?\nKapadokya, Antalya, Trabzon, Bodrum və İzmir turlarımız da var. Hamısını Türkiyə turları səhifəsində görə bilərsiniz. Yalnız aviabilet lazımdırsa, Bakı–İstanbul aviabiletləri səhifəsinə baxın.\n\n## Necə sifariş etmək olar?\nTuru seçin və \"Ətraflı\" düyməsini basın və ya WhatsApp-a yazın: +994 51 343 36 65. Ödənişi Bolkart, Tamkart və BirKart ilə 24 ayadək hissələrə bölmək olar, hər sifarişlə Labpoint bonusları toplanır.",
+      "faq": [
+        {
+          "q": "İstanbula viza lazımdır?",
+          "a": "Xeyr, Azərbaycan vətəndaşları Türkiyəyə vizasız gedib 90 günə qədər qala bilər."
+        },
+        {
+          "q": "Bakıdan İstanbula uçuş nə qədər çəkir?",
+          "a": "Birbaşa uçuş təxminən 3 saatdır."
+        },
+        {
+          "q": "İstanbula nə vaxt getmək yaxşıdır?",
+          "a": "Aprel–iyun və sentyabr–noyabr ən rahat aylardır."
+        },
+        {
+          "q": "İstanbul turunu Kapadokya ilə birləşdirmək olar?",
+          "a": "Bəli, İstanbul–Kapadokya turlarımız var."
+        },
+        {
+          "q": "Tura nələr daxildir?",
+          "a": "Adətən aviabilet, otel və transfer. Dəqiq tərkib turun səhifəsində yazılıb."
+        },
+        {
+          "q": "Hissəli ödəmək olar?",
+          "a": "Bəli, 24 ayadək."
+        }
+      ]
+    },
     "updatedAt": "2026-12-28"
   },
   "/tours/idman-turlari": {
