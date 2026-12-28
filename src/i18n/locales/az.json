@@ -27,7 +27,7 @@
     "tours": "Turlar",
     "labpoint": "Labpoint",
     "events": "Tədbirlər",
-    "viza": "Viza",
+    "viza": "Viza dəstəyi",
     "shop": "Travellab Shop",
     "cart": "Səbət",
     "wishlist": "Seçilmişlər",
@@ -75,7 +75,8 @@
     "popular": "Populyar istiqamətlər",
     "phone": "Telefon",
     "popularFlights": "Populyar aviabiletlər",
-    "vizaService": "Viza xidməti"
+    "vizaService": "Viza dəstəyi",
+    "vizaCountry": "{{country}} viza dəstəyi"
   },
   "hero": {
     "homeTitlePlain": "Turizm və səyahət agentliyi Travellab —",
@@ -635,9 +636,10 @@
     "waMessage": "Salam! {{country}} vizası ilə bağlı müraciət etdim.\nAd: {{name}} {{surname}}\nTelefon: {{phone}}\nNəfər sayı: {{pax}}\nGediş tarixi: {{date}}",
     "waMessageNote": "\nQeyd: {{note}}",
     "pageTag": "Ölkələr",
-    "pageTitle": "Viza xidməti",
+    "pageTitle": "Viza dəstəyi",
     "countryPageFaqTitle": "{{country}} Vizası Haqqında Nə Bilmək Lazımdır?",
     "countryPageBreadcrumb": "{{country}} vizası",
+    "countryPageH1": "{{country}} vizası — viza dəstəyi",
     "countryNotFound": "Bu ölkə tapılmadı",
     "seeAllCountries": "Bütün ölkələrə bax"
   },
@@ -1465,7 +1467,7 @@
   "updatedNote": "Yenilənib",
   "related": {
     "title": "Əlaqəli",
-    "visa": "{{country}} vizası",
+    "visa": "{{country}} viza dəstəyi",
     "flight": "{{origin}} – {{destination}} aviabiletləri"
   },
   "liveTours": {"tour": "Tur", "date": "Tarix", "nights": "Gecə", "price": "Qiymət", "from": "{{price}}-dan", "cities": "Şəhərlər üzrə:"}

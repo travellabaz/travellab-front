@@ -57,7 +57,9 @@ export const VIZA_HUBS = [
   },
   {
     slug: 'sengen',
-    h1: { az: 'Şengen vizası 2026: sənədlər, rüsum və müraciət qaydası', ru: 'Шенгенская виза 2026: документы, сбор и порядок подачи' },
+    h1: { az: 'Şengen vizası 2026: viza dəstəyi, sənədlər və rüsum', ru: 'Шенгенская виза 2026: визовая поддержка, документы и сбор' },
+    // the page's Service schema (SEO 2026-12-28); the visa-free countries' page has none
+    service: { az: 'Şengen viza dəstəyi', ru: 'Визовая поддержка: шенгенская виза' },
     title: { az: 'Şengen Vizası 2026 — Sənədlər, Rüsum, Müddət | Travellab', ru: 'Шенгенская виза 2026 — документы, сбор, сроки | Travellab' },
     intro: {
       az: 'Şengen vizası (C tipli qısamüddətli viza) ilə 29 Avropa ölkəsinə səyahət etmək olar: istənilən 180 gün ərzində cəmi 90 günə qədər. Azərbaycan vətəndaşları üçün konsul rüsumu 35 avrodur — bu, Aİ ilə Azərbaycan arasında vizaların sadələşdirilməsi sazişi ilə müəyyən edilib. Travellab Şengen vizası üzrə viza xidməti göstərir: hansı ölkəyə müraciət etmək lazım olduğunu müəyyən edirik, sənədləri hazırlayırıq, görüş vaxtını təşkil edirik və müraciət prosesini izləyirik.',
@@ -91,6 +93,7 @@ export const VIZA_HUBS = [
   {
     slug: 'e-viza-olkeleri',
     h1: { az: 'Azərbaycan vətəndaşları üçün e-viza ölkələri', ru: 'Страны с электронной визой для граждан Азербайджана' },
+    service: { az: 'E-viza dəstəyi', ru: 'Визовая поддержка: электронная виза' },
     title: { az: 'E-viza Ölkələri 2026 — Azərbaycan Pasportu ilə | Travellab', ru: 'Электронная виза 2026 — список стран | Travellab' },
     intro: {
       az: 'Bir çox ölkəyə viza almaq üçün səfirliyə getmək lazım deyil: vizanı onlayn, elektron formada (e-viza) almaq olar. Müraciət internet üzərindən verilir, təsdiq e-poçtla gəlir, sərhəddə isə çap olunmuş e-vizanı və pasportu təqdim edirsiniz. Aşağıda Azərbaycan vətəndaşlarına (adi pasport) e-viza və ya elektron icazə verən populyar turistik ölkələr toplanıb. Travellab bu ölkələr üzrə viza xidməti göstərir: müraciəti düzgün doldururuq, sənədləri yoxlayırıq və nəticəni izləyirik.',

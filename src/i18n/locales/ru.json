@@ -27,7 +27,7 @@
     "tours": "Туры",
     "labpoint": "Labpoint",
     "events": "Мероприятия",
-    "viza": "Виза",
+    "viza": "Визовая поддержка",
     "shop": "Travellab Shop",
     "cart": "Корзина",
     "wishlist": "Избранное",
@@ -75,7 +75,8 @@
     "popular": "Популярные направления",
     "phone": "Телефон",
     "popularFlights": "Популярные авиабилеты",
-    "vizaService": "Визовая поддержка"
+    "vizaService": "Визовая поддержка",
+    "vizaCountry": "Визовая поддержка: {{country}}"
   },
   "hero": {
     "homeTitlePlain": "Турагентство Travellab —",
@@ -635,9 +636,10 @@
     "waMessage": "Здравствуйте! Хочу подать заявку на визу в {{country}}.\nИмя: {{name}} {{surname}}\nТелефон: {{phone}}\nКоличество человек: {{pax}}\nДата выезда: {{date}}",
     "waMessageNote": "\nПримечание: {{note}}",
     "pageTag": "Страны",
-    "pageTitle": "Визовые услуги",
+    "pageTitle": "Визовая поддержка",
     "countryPageFaqTitle": "Что нужно знать о визе в {{country}}",
     "countryPageBreadcrumb": "Виза в {{country}}",
+    "countryPageH1": "Виза в {{country}} — визовая поддержка",
     "countryNotFound": "Эта страна не найдена",
     "seeAllCountries": "Смотреть все страны"
   },
@@ -1477,7 +1479,7 @@
   "updatedNote": "Обновлено",
   "related": {
     "title": "Связанные страницы",
-    "visa": "Виза: {{country}}",
+    "visa": "Визовая поддержка: {{country}}",
     "flight": "Авиабилеты {{origin}} – {{destination}}"
   },
   "liveTours": {"tour": "Тур", "date": "Даты", "nights": "Ночей", "price": "Цена", "from": "от {{price}}", "cities": "По городам:"}

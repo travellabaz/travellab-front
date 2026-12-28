@@ -8,6 +8,9 @@ import { BLOG_POSTS, postSlugForLocale, isPostAvailableInLocale } from '../data/
 import { getVizaCountryBySlug, vizaCountrySlug } from '../data/vizaCountries';
 import UpdatedNote from '../components/UpdatedNote';
 import { adminSeoUpdatedAt } from '../data/seoTexts';
+import VizaServiceLd from '../components/VizaServiceLd';
+import { BASE_URL } from '../data/pageMeta';
+import { buildLocalizedPath } from '../utils/locale';
 
 const SEARCH_SLUGS = new Set(TOUR_SEARCH_COUNTRIES.map((c) => c.slug));
 
@@ -45,6 +48,7 @@ export default function VizaHubPage({ hub }) {
         <div className="tl-section">
           <Breadcrumb items={[{ name: t('tourDetail.home'), to: '/' }, { name: t('nav.viza'), to: '/viza' }, { name: pick(hub.h1) }]} />
           <h1 className="tl-title" style={{ marginTop: 12 }}>{pick(hub.h1)}</h1>
+          {hub.service && <VizaServiceLd name={pick(hub.service)} url={`${BASE_URL}${buildLocalizedPath(`/viza/${hub.slug}`, lang)}`} />}
           <UpdatedNote date={adminSeoUpdatedAt(`/viza/${hub.slug}`)} name={pick(hub.h1)} />
           <p className="tl-viza-hub-intro">{pick(hub.intro)}</p>
 

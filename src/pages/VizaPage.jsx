@@ -6,7 +6,9 @@ import VisaGalleryMarquee from '../sections/VisaGalleryMarquee';
 import FaqSection from '../components/FaqSection';
 import { VIZA_FAQ } from '../data/vizaFaq';
 import { VIZA_COUNTRIES, vizaCountrySlug } from '../data/vizaCountries';
-import { getLocaleFromPathname } from '../utils/locale';
+import { getLocaleFromPathname, buildLocalizedPath } from '../utils/locale';
+import VizaServiceLd from '../components/VizaServiceLd';
+import { BASE_URL } from '../data/pageMeta';
 
 export default function VizaPage() {
   const { t } = useTranslation();
@@ -18,6 +20,7 @@ export default function VizaPage() {
           <div>
             <div className="tl-tag">{t('viza.pageTag')}</div>
             <h1 className="tl-title">{t('viza.pageTitle')}</h1>
+            <VizaServiceLd name={t('viza.pageTitle')} url={`${BASE_URL}${buildLocalizedPath('/viza', lang)}`} />
           </div>
         </div>
         <div className="tl-blog-filter">

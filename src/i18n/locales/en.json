@@ -27,7 +27,7 @@
     "tours": "Tours",
     "labpoint": "Labpoint",
     "events": "Events",
-    "viza": "Visa",
+    "viza": "Visa support",
     "shop": "Travellab Shop",
     "cart": "Cart",
     "wishlist": "Wishlist",
@@ -75,7 +75,8 @@
     "popular": "Popular destinations",
     "phone": "Phone",
     "popularFlights": "Popular flights",
-    "vizaService": "Visa services"
+    "vizaService": "Visa support",
+    "vizaCountry": "{{country}} visa support"
   },
   "hero": {
     "homeTitlePlain": "Travellab Travel Agency —",
@@ -635,9 +636,10 @@
     "waMessage": "Hello! I'd like to apply for a {{country}} visa.\nName: {{name}} {{surname}}\nPhone: {{phone}}\nNumber of travelers: {{pax}}\nDeparture date: {{date}}",
     "waMessageNote": "\nNote: {{note}}",
     "pageTag": "Countries",
-    "pageTitle": "Visa Services",
+    "pageTitle": "Visa support",
     "countryPageFaqTitle": "What to Know About a {{country}} Visa",
     "countryPageBreadcrumb": "{{country}} visa",
+    "countryPageH1": "{{country}} visa — visa support",
     "countryNotFound": "This country was not found",
     "seeAllCountries": "See all countries"
   },
@@ -1469,7 +1471,7 @@
   "updatedNote": "Updated",
   "related": {
     "title": "Related",
-    "visa": "{{country}} visa",
+    "visa": "{{country}} visa support",
     "flight": "{{origin}} – {{destination}} flights"
   },
   "liveTours": {"tour": "Tour", "date": "Dates", "nights": "Nights", "price": "Price", "from": "from {{price}}", "cities": "By city:"}

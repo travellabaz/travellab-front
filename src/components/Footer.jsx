@@ -168,7 +168,7 @@ export default function Footer() {
           <div className="tl-footer-links-list">
             {VIZA_COUNTRIES.map((country) => (
               <Link key={country.slug} to={`/viza/${vizaCountrySlug(country, footerLang)}`}>
-                {t(`countries.${country.name}`, country.name)}
+                {t('footer.vizaCountry', { country: t(`countries.${country.name}`, country.name) })}
               </Link>
             ))}
           </div>

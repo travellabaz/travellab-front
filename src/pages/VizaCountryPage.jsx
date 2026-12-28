@@ -6,12 +6,18 @@ import VizaSection from '../sections/VizaSection';
 import FaqSection from '../components/FaqSection';
 import Breadcrumb from '../components/Breadcrumb';
 import SeoBodyText from '../components/SeoBodyText';
-import { getVizaCountryBySlug } from '../data/vizaCountries';
+import { getVizaCountryBySlug, vizaCountrySlug } from '../data/vizaCountries';
 import { getVizaHub } from '../data/vizaHubs';
 import VizaHubPage from './VizaHubPage';
 import { toAccusative, toGenitive } from '../utils/ruGrammar';
 import UpdatedNote from '../components/UpdatedNote';
 import { adminSeoUpdatedAt } from '../data/seoTexts';
+import VizaServiceLd from '../components/VizaServiceLd';
+import { BASE_URL } from '../data/pageMeta';
+import { buildLocalizedPath } from '../utils/locale';
+
+// the countries whose H1 stays "BƏƏ vizası", without "viza dəstəyi" (SEO 2026-12-28)
+const PLAIN_H1 = new Set(['birlesmis-ereb-emirlikleri', 'rusiya']);
 
 export default function VizaCountryPage() {
   const { t, i18n } = useTranslation();
@@ -66,7 +72,15 @@ export default function VizaCountryPage() {
           <UpdatedNote date={adminSeoUpdatedAt(`/viza/${country.slug}`)} name={t('viza.countryPageBreadcrumb', { country: countryNameAcc })} />
         </div>
       </section>
-      <VizaSection initialCountry={country.name} heading={t('viza.countryPageBreadcrumb', { country: countryNameAcc })} />
+      {/* "Almaniya vizası — viza dəstəyi" (SEO 2026-12-28), except the pages whose H1 stays as it was */}
+      <VizaSection
+        initialCountry={country.name}
+        heading={t(PLAIN_H1.has(country.slug) ? 'viza.countryPageBreadcrumb' : 'viza.countryPageH1', { country: countryNameAcc })}
+      />
+      <VizaServiceLd
+        name={t('related.visa', { country: countryName })}
+        url={`${BASE_URL}${buildLocalizedPath(`/viza/${vizaCountrySlug(country, i18n.language)}`, i18n.language)}`}
+      />
       <FaqSection
         tag={t('toursFaq.tag')}
         title={t('viza.countryPageFaqTitle', { country: countryNameAcc })}
