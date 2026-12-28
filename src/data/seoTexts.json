@@ -524,6 +524,38 @@
     },
     "updatedAt": "2026-12-26"
   },
+  "/tours/dubay-turlari": {
+    "az": {
+      "text": "Dubay turları Azərbaycandan ən çox seçilən istiqamətlərdən biridir: uçuş cəmi təxminən 3 saat çəkir, Azərbaycan vətəndaşları üçün viza tələb olunmur və qışda da hava istidir. Bu səhifədə Travellab-ın bütün aktual Dubay turları tarix və qiymətlə göstərilir. Qiymətlər tur yeniləndikcə avtomatik dəyişir.\n\n## Dubay turuna nələr daxildir?\nTurlarımızın əksəriyyətində gediş-dönüş aviabilet, otel və hava limanı transferi var. Bəzi turlara səhər yeməyi, şəhər turu və ya səhra safarisi də daxildir. Hər turun dəqiq tərkibi və otelin adı turun öz səhifəsində yazılıb. Əlavə ekskursiya, Burc Xəlifə biletləri və ya Abu-Dabiyə gəzinti istəsəniz, menecerimiz əlavə edir.\n\n## Dubaya viza lazımdır?\nXeyr. Azərbaycan vətəndaşları Birləşmiş Ərəb Əmirliklərinə turist məqsədilə vizasız gedib 90 günə qədər qala bilər. Pasport səfərin bitməsindən sonra ən azı 6 ay etibarlı olmalıdır. Ətraflı məlumat BƏƏ vizası səhifəsindədir.\n\n## Dubaya nə vaxt getmək daha yaxşıdır?\nƏn rahat mövsüm noyabrdan aprelə qədərdir: gündüz hava isti, amma yorucu deyil, dənizdə çimmək olur. Yayda (iyun–sentyabr) hava çox isti olur, ancaq bu aylarda otel qiymətləri adətən aşağı düşür. Yeni il və Novruz tətillərində Dubay turları tez satılır, ona görə yerləri əvvəlcədən rezerv etmək məsləhətdir.\n\n## Dubayda nə görmək olar?\n- Burc Xəlifə və Dubay Mall: dünyanın ən hündür binası və ən böyük ticarət mərkəzlərindən biri.\n- Dubay fəvvarələri: hər axşam musiqili şou.\n- Palm Cumeyra və Atlantis: süni ada, çimərliklər və su parkı.\n- Səhra safarisi: cip turu, dəvə gəzintisi və axşam şousu.\n- Köhnə Dubay: Dubay Krik, qızıl və ədviyyat bazarları.\n- Abu-Dabi: Şeyx Zayed məscidi və Louvre Abu-Dabi, Dubaydan təxminən 1,5 saatlıq yoldur.\n\n## Dubaydan başqa hansı şəhərlər?\nBƏƏ-də yeddi əmirlik var. Turlarımızda ən çox Dubay, Abu-Dabi və Ras-əl-Xeymə olur. Bütün istiqamətlərə Dubay və BƏƏ turları səhifəsindən baxa bilərsiniz. Yalnız aviabilet lazımdırsa, Bakı–Dubay aviabiletləri səhifəsindən qiymətləri müqayisə edin.\n\n## Necə sifariş etmək olar?\nTuru seçin və \"Ətraflı\" düyməsini basın və ya WhatsApp-a yazın: +994 51 343 36 65. Menecer tarix, otel və nəfər sayına görə dəqiq qiyməti göndərir. Ödənişi Bolkart, Tamkart və BirKart ilə 24 ayadək hissələrə bölmək olar, hər sifarişlə Labpoint bonusları toplanır.",
+      "faq": [
+        {
+          "q": "Dubaya viza lazımdır?",
+          "a": "Xeyr, Azərbaycan vətəndaşları BƏƏ-yə vizasız gedib 90 günə qədər qala bilər."
+        },
+        {
+          "q": "Bakıdan Dubaya uçuş nə qədər çəkir?",
+          "a": "Birbaşa uçuş təxminən 3 saatdır."
+        },
+        {
+          "q": "Dubaya nə vaxt getmək yaxşıdır?",
+          "a": "Noyabrdan aprelə qədər hava ən rahatdır."
+        },
+        {
+          "q": "Tura nələr daxildir?",
+          "a": "Adətən aviabilet, otel və transfer. Dəqiq tərkib hər turun səhifəsində yazılıb."
+        },
+        {
+          "q": "Dubay turunu hissəli ödəmək olar?",
+          "a": "Bəli, Bolkart, Tamkart və BirKart ilə 24 ayadək."
+        },
+        {
+          "q": "Fərdi tarixə Dubay turu hazırlaya bilərsiniz?",
+          "a": "Bəli, istədiyiniz tarix və otelə görə menecerimiz ayrıca tur hazırlayır."
+        }
+      ]
+    },
+    "updatedAt": "2026-12-28"
+  },
   "/tours/idman-turlari": {
     "az": {
       "description": "Futbol matçlarına və idman yarışlarına turlar: oyun bileti, uçuş və otel bir paketdə. Yerinizi rezerv edin.",
