@@ -394,6 +394,38 @@
     },
     "updatedAt": "2026-12-15"
   },
+  "/tours/antalya-turlari": {
+    "az": {
+      "text": "Antalya turları dəniz istirahəti üçün ən populyar seçimlərdən biridir: birbaşa uçuş təxminən 3 saat çəkir, Türkiyəyə viza lazım deyil, otellərin çoxu ailə istirahəti üçün nəzərdə tutulub. Bu səhifədə Travellab-ın aktual Antalya turları tarix və qiymətlə göstərilir. Qiymətlər avtomatik yenilənir.\n\n## Antalya turuna nələr daxildir?\nAdətən gediş-dönüş aviabilet, otel və transfer. Antalyada bir çox otel \"hər şey daxil\" sistemi ilə işləyir. Turunuzun qidalanma növü və otelin adı turun səhifəsində yazılıb. Fərqli otel və ya ulduz sayı istəsəniz, menecerimiz variantları göndərir.\n\n## Antalyaya nə vaxt getmək yaxşıdır?\nDəniz mövsümü mayın sonundan oktyabra qədər davam edir. İyul–avqust ən isti və ən bahalı aylardır. Sentyabr və oktyabr isə həm su isti, həm də qiymətlər daha sərfəli olduğu üçün ailələr arasında populyardır. Ətraflı Antalyaya nə vaxt getmək yazımızda.\n\n## Antalyada harada qalmaq olar?\n- Antalya şəhəri (Konyaaltı, Lara): şəhər həyatı və uzun çimərliklər.\n- Belek: böyük otellər, qolf sahələri, ailə istirahəti.\n- Kemer: dağlar və dənizin yanında sakit istirahət.\n- Side və Alanya: tarixi yerlər, canlı gecə həyatı.\n- Tekirova və Çamyuva: daha sakit, təbiət içində otellər.\n\n## Türkiyəyə viza lazımdır?\nXeyr. Azərbaycan vətəndaşları Türkiyəyə vizasız gedib 90 günə qədər qala bilər.\n\n## Antalyadan başqa hansı kurortlar?\nBodrum, Marmaris, Fethiye və Alanya turlarımız da var. Hamısını Türkiyə turları səhifəsində görə bilərsiniz. Yalnız aviabilet lazımdırsa, Bakı–Antalya aviabiletləri səhifəsinə baxın.\n\n## Necə sifariş etmək olar?\nTuru seçin və ya WhatsApp-a yazın: +994 51 343 36 65. Ödənişi Bolkart, Tamkart və BirKart ilə 24 ayadək hissələrə bölmək olar.",
+      "faq": [
+        {
+          "q": "Antalyaya nə vaxt getmək yaxşıdır?",
+          "a": "Dəniz mövsümü mayın sonundan oktyabra qədərdir. Sentyabr–oktyabr həm isti, həm sərfəlidir."
+        },
+        {
+          "q": "Bakıdan Antalyaya uçuş nə qədər çəkir?",
+          "a": "Birbaşa uçuş təxminən 3 saatdır."
+        },
+        {
+          "q": "Turlarda \"hər şey daxil\" otellər var?",
+          "a": "Bəli, Antalyada bir çox otel bu sistemlə işləyir. Qidalanma növü turun səhifəsində yazılıb."
+        },
+        {
+          "q": "Türkiyəyə viza lazımdır?",
+          "a": "Xeyr, 90 günə qədər vizasız qalmaq olar."
+        },
+        {
+          "q": "Uşaqlarla getmək üçün hansı bölgə yaxşıdır?",
+          "a": "Belek, Lara və Kemer ailə istirahəti üçün daha uyğundur."
+        },
+        {
+          "q": "Hissəli ödəmək olar?",
+          "a": "Bəli, 24 ayadək."
+        }
+      ]
+    },
+    "updatedAt": "2026-12-28"
+  },
   "/tours/avropa-turlari": {
     "az": {
       "title": "Avropa Turları 2026 — Paris, Roma, Praqa | Travellab",
