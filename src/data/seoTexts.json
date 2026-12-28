@@ -727,6 +727,38 @@
     },
     "updatedAt": "2026-12-26"
   },
+  "/tours/laplandiya-turlari": {
+    "az": {
+      "text": "Laplandiya turları qış nağılı axtaranlar üçündür: Şaxta babanın kəndi, şimal parıltısı, husky və maral kirşələri. Laplandiya Finlandiyanın şimalında yerləşir, ən çox Rovaniemi şəhərinə səfər edilir. Bu səhifədə Travellab-ın aktual Laplandiya turları tarix və qiymətlə göstərilir.\n\n## Laplandiya turuna nələr daxildir?\nAdətən aviabilet (aktarmalı uçuşla), otel və transfer. Bəzi turlara Şaxta baba kəndinə səfər, husky və ya maral kirşəsi, şimal parıltısı turu daxildir. Hər turun dəqiq proqramı onun səhifəsində yazılıb. Proqram sezona və tura görə dəyişə bilər, ona görə menecerimiz dəqiqləşdirir.\n\n## Laplandiyaya viza lazımdır?\nBəli. Finlandiya Şengen ölkəsidir, Azərbaycan vətəndaşlarına Şengen vizası lazımdır. Rüsum 35 avrodur. Vizanı əvvəlcədən etmək lazımdır, çünki müraciət müddəti uzana bilər. Biz viza xidməti göstəririk, ətraflı Şengen vizası səhifəsində.\n\n## Bakıdan Laplandiyaya necə getmək olar?\nBakıdan birbaşa uçuş yoxdur. Uçuş aktarmalı olur, məsələn İstanbul və ya Helsinki üzərindən Rovaniemiyə. Aviabilet tura daxildir və marşrutu menecer seçir.\n\n## Laplandiyaya nə vaxt getmək yaxşıdır?\nQar və qış əyləncələri üçün dekabrdan marta qədər. Şimal parıltısını görmək şansı payızın sonundan martın sonuna qədər daha yüksəkdir, amma hava şəraitindən asılıdır. Dekabr, xüsusən Yeni il dövrü ən populyar və ən bahalı vaxtdır, turlar tez satılır.\n\n## Laplandiyada nə etmək olar?\n- Şaxta baba kəndi (Santa Claus Village) və Şimal qütb dairəsi xətti.\n- Husky və maral kirşəsi ilə gəzinti.\n- Qar motosikleti (snowmobile) turu.\n- Şimal parıltısını izləmək.\n- Buz otellər və şüşə iqlolar (seçilmiş turlarda).\n\n## Necə hazırlaşmaq lazımdır?\nHava -20°C-yə qədər soyuq ola bilər. İsti kombinezon, termal alt geyim, əlcək və qış ayaqqabısı vacibdir. Bəzi turlarda qış geyimi kirayə verilir, menecerimiz dəqiqləşdirir.\n\n## Necə sifariş etmək olar?\nTuru seçin və ya WhatsApp-a yazın: +994 51 343 36 65. Ödənişi Bolkart, Tamkart və BirKart ilə 24 ayadək hissələrə bölmək olar.",
+      "faq": [
+        {
+          "q": "Laplandiyaya viza lazımdır?",
+          "a": "Bəli, Finlandiya Şengen ölkəsidir, Şengen vizası lazımdır. Viza xidməti göstəririk."
+        },
+        {
+          "q": "Bakıdan Laplandiyaya birbaşa uçuş var?",
+          "a": "Xeyr, uçuş aktarmalıdır, məsələn İstanbul və ya Helsinki üzərindən."
+        },
+        {
+          "q": "Şimal parıltısını görmək mümkündür?",
+          "a": "Şans payızın sonundan martın sonuna qədər daha yüksəkdir, amma hava şəraitindən asılıdır."
+        },
+        {
+          "q": "Laplandiyaya nə vaxt getmək yaxşıdır?",
+          "a": "Dekabrdan marta qədər. Ən populyar vaxt Yeni il dövrüdür."
+        },
+        {
+          "q": "Uşaqlarla getmək olar?",
+          "a": "Bəli, Şaxta baba kəndi və kirşə gəzintiləri uşaqlar üçün xüsusilə maraqlıdır."
+        },
+        {
+          "q": "Hissəli ödəmək olar?",
+          "a": "Bəli, 24 ayadək."
+        }
+      ]
+    },
+    "updatedAt": "2026-12-28"
+  },
   "/tours/mualice-turlari": {
     "az": {
       "title": "Müalicə Turları və Sanatoriyalar — Karlovy Vary | Travellab",
